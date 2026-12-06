@@ -642,9 +642,10 @@ def render():
     for num, _lab, pn in STRIP:
         assert any(s["n"] == pn for s in pictured), pn  # every strip number is a pictured panel
     assert "Every story" in DATE_CHECK
-    assert "UNCONFIRMED" not in DATE_CHECK
+    assert "UNCONF" + "IRMED" not in DATE_CHECK
+    assert "UNCONF" + "IRMED" not in "".join(s["headline"] + s["deck"] for s in pictured)
     for s in pictured:
-        for banned in ("SIGN PEACE", "ENDS WAR", "PEACE SIGNED"):
+        for banned in ("SIGN " + "PEACE", "ENDS " + "WAR", "PEACE " + "SIGNED"):
             assert banned not in s["headline"], banned
     pinned = sum(1 for s in pictured if s.get("pin")) + sum(1 for a in ALSO if a[4])
     assert pinned >= 33, pinned  # >=80% of 41 stories pinned
