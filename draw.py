@@ -4,6 +4,9 @@ Draws with PIL only (stdlib + Pillow, local render). Output: entry.png 1024x1024
 Run: python3 draw.py  -> writes ./entry.png (deterministic, no network, no time).
 
 NUMBERS REGISTRY (1 number per event; sources in ni1205-research.md; used verbatim):
+#  RESEARCH numbering — NOT display numbers. Display numbers after v1.9.1
+#  FIX 3 are pictured 1-13 + ALSO 14-37 in display order; the research
+#  numbers below link facts to ni1205-research.md, do not renumber them.
  #1 Hormuz: 5 tankers CLAIM (IRGC via Mehr) / 3 confirmed attacked off UAE (UKMTO)
  #2 Reko Diq: 8 hostages killed (Govt Pakistan + Barrick); 7 gunmen killed; 1,000+ evacuated
  #3 Ukraine: 12 killed (Pravda + Kyiv Independent); 13 regions hit
@@ -114,6 +117,31 @@ NUMBERS REGISTRY (1 number per event; sources in ni1205-research.md; used verbat
 #  in the deck or band). Bitcoin's coin drops below the badge row so the badge
 #  does not eat it. Everything else (6 v1.8 fixes, band pills, strip, ALSO,
 #  DATE CHECK, footer) is untouched.
+# v1.9.1 (06/12, user 22:21 + 22:28 — 4 fixes, all measured on the winner):
+#  FIX 1 region legibility: the v1.9 stroke_width=1 matched the ink MEAN but
+#   fattened glyphs to 2-3x winner ink (big1 1043 vs 388 px, selection A) and
+#   merged letterforms at 11-12px. Removed the stroke; REGION_COL is now the
+#   winner's STROKE colour per card (darkest-15% of winner region ink, 4
+#   methods x 2 selections agree within 1-4/channel). Hues stay PER CARD —
+#   the "one uniform dark red" reading was checked on all 13 cards and
+#   refuted (redness +82/-50/+64/-15/-34/-49/+52/-42/+36/+76/+9/-68/-59).
+#  FIX 2 Fujian scene: warm lit tunnel (earth-brown gradient wall + arch,
+#   amber lamps, far-end daylight, lit smoke, warm-brown truck/bus) — no
+#   more black block. Every large area is a gradient; only solid is the
+#   truck/bus body (66,40,34), ~7% of the scene.
+#  FIX 3 renumber: pictured 1-13, ALSO 14-37 consecutive (old pictured
+#   7->6, 8->7, 9->8, 10->9, 11->10, 12->11, 16->12, 17->13; ALSO 6->14,
+#   13->15, 14->16, 15->17, 18-37 unchanged). Stories/sources/tags/regions
+#   untouched — only numbers move. Render now asserts ALSO == 14..37,
+#   pictured == 1..13, no duplicate ALSO text (self-check A).
+#  FIX 4 DATE CHECK labels (LEFT OUT.../NOT YET:/CARRIED OVER:) are BOLD
+#   SANS (SANS_B(12)), red — the winner's labels are bold sans, v1.9 drew
+#   them regular serif. Wrap measures true per-word widths so line 1 cannot
+#   run past the box edge; still 3 lines.
+#  SELF-CHECK (tools/self-check.py): data (A), contrast (B), scene
+#   brightness (C), winner-spec diff (D) — run before showing any version
+#   to the user; it catches all 4 of these bugs by machine. See lessons.md
+#   "TỰ KIỂM TRƯỚC KHI TRÌNH USER".
 BANNED NUMBERS (other days' news — never printed as 05/12 facts): Papua 62, Tunisia 23,
 Sarov 5, US jobs -6,000, Bolton 6 months, RBI 6%, Lagarde WEF, Tuam 21, Ebola, FAA stop.
 DATE CHECK (printed on page): every story happened or was first reported Sat 5 Dec 2026.
@@ -183,24 +211,41 @@ DC_BG = (255, 250, 240)     # v1.7: winner DATE CHECK pale box background
 # v1.9 accent system (measured on winner ni1204, see builder log §0 — every
 # card carries ONE accent hue: saturated at the 3px top strip, muted on the
 # region/category line. The v1.8 blanket red was wrong: big2 is violet-blue,
-# #4 blue-grey, #7 green, #9 violet, #16 cyan, and so on. Colours below are
-# the per-slot values, keyed by our story number: big slots 1-3, small slots
-# in pictured order 4, 5, 7, 8, 9, 10, 11, 12, 16, 17.)
+# #4 blue-grey, #6 green, #8 violet, #12 cyan, and so on. Colours below are
+# the per-slot values, keyed by our story number: pictured 1-13 in display
+# order, ALSO 14-37 in display order (v1.9.1 FIX 3 — renumbered so the
+# pictured run 1-13 and ALSO runs 14-37 consecutively, like the winner).
 STRIP_COL = {1: (179, 53, 45), 2: (92, 74, 174), 3: (187, 25, 86),
-             4: (74, 85, 102), 5: (106, 67, 164), 7: (44, 131, 68),
-             8: (208, 122, 19), 9: (92, 79, 170), 10: (147, 82, 31),
-             11: (186, 52, 50), 12: (131, 109, 21), 16: (15, 126, 172),
-             17: (28, 144, 132)}
-REGION_COL = {1: (152, 80, 72), 2: (106, 96, 145), 3: (144, 62, 88),
-              4: (97, 100, 108), 5: (109, 94, 138), 7: (80, 130, 97),
-              8: (183, 134, 74), 9: (106, 97, 143), 10: (136, 103, 78),
-              11: (149, 85, 77), 12: (132, 124, 75), 16: (78, 126, 138),
-              17: (80, 137, 130)}
-# Red-pattern cards (region redness R-max(G,B) >= 25): 1, 3, 8, 10, 11.
-# Every other card sits at redness <= 8. The old blanket gate (>= 80) was
-# miscalibrated against the winner itself (big1 only reaches ~80); the
-# render assert below checks this per-card split instead.
-REGION_RED_CARDS = (1, 3, 8, 10, 11)
+             4: (74, 85, 102), 5: (106, 67, 164), 6: (44, 131, 68),
+             7: (208, 122, 19), 8: (92, 79, 170), 9: (147, 82, 31),
+             10: (186, 52, 50), 11: (131, 109, 21), 12: (15, 126, 172),
+             13: (28, 144, 132)}
+REGION_COL = {1: (147, 65, 63), 2: (90, 79, 140), 3: (147, 44, 83),
+              4: (77, 81, 92), 5: (95, 74, 129), 6: (63, 112, 83),
+              7: (176, 124, 69), 8: (92, 80, 134), 9: (122, 86, 61),
+              10: (143, 67, 65), 11: (117, 108, 59), 12: (57, 108, 125),
+              13: (62, 121, 117)}
+# v1.9.1: REGION_COL is now the winner's STROKE colour per card (darkest-15%
+# of the region-row ink, selection A: R<215, G<215, B<225, != NAVY). Four
+# methods (ink mean, darkest-15%, 16-bucket modal, darkest-20 core) x two ink
+# selections (selection A + luminance<215) agree on the dark15/core20 value
+# within 1-4 per channel on all 13 cards — that is the flat the winner's
+# type was actually drawn in. The hues are PER CARD (redness R-max(G,B):
+# +82/-50/+64/-15/-34/-49/+52/-42/+36/+76/+9/-68/-59) — NOT one uniform dark
+# red; the uniform-red reading was checked and refuted on all 13 cards.
+# The v1.9 flat was the midpoint of (mean, dark15): lighter than the true
+# stroke colour. AND the v1.9 stroke_width=1 is REMOVED (both region lines):
+# it matched the ink MEAN but fattened every glyph to 2-3x the winner's ink
+# count (selection A: old 684-1186 px/card vs winner 293-521; big1 1043 vs
+# 388) and merged letterforms at 11-12px — that blob is what reads as hard
+# to see. No-stroke Bold matches the winner: same string widths x0.94-1.00,
+# stem widths 1-2px, ink counts 262-632 vs winner 293-521, means within
+# +3..+27 (lighter only from PIL anti-aliasing spread, not colour).
+# Red-pattern cards (region redness R-max(G,B) >= 25): 1, 3, 7, 9, 10
+# (v1.9.1 flats: 82, 64, 52, 36, 76). Every other card sits at redness <= 15
+# (highest #11 = 9, #4 = -15). The render assert below checks this per-card
+# split on the flat values.
+REGION_RED_CARDS = (1, 3, 7, 9, 10)
 HEADLINE = (20, 30, 60)     # Fix 5b: headlines navy-dark (was INK (26,26,26); winner B-R >= 20)
 DECK = (48, 48, 48)         # Fix 5c: deck grey (was (40,40,40); winner ~(48,48,48))
 WHY_RED = (176, 52, 44)     # Fix 5c: WHY IT MATTERS prefix, muted (was bright RED (193,40,48))
@@ -254,49 +299,58 @@ SMALL = [
       headline="Fort Hood Gunman Shot by Firing Squad",
       deck="1st US execution in 65 years.",
       src="AP \u00b7 BBC", pin=(31.13, -97.78)),
- dict(n=7, region="MIDDLE EAST", field="War", tag="OFFICIAL",
+ dict(n=6, region="MIDDLE EAST", field="War", tag="OFFICIAL",
       kicker="SAUDI ARABIA \u00b7 WAR", art="saudi",
       headline="Saudi Intercepts Missile Aimed at Riyadh",
       deck="Missile bound for Riyadh downed.",
       src="REUTERS \u00b7 ARAB NEWS", pin=(24.71, 46.68)),
- dict(n=8, region="MIDDLE EAST", field="Disaster", tag="CONFIRMED",
+ dict(n=7, region="MIDDLE EAST", field="Disaster", tag="CONFIRMED",
       kicker="GAZA \u00b7 WEATHER", art="gaza",
       headline="Rains Flood 12 Gaza Camps; 4,000+ Exposed",
       deck="12 camps flooded; 4,000+ exposed.",
       src="GAZA MEDIA OFFICE \u00b7 UN", pin=(31.5, 34.47)),
- dict(n=9, region="AFRICA", field="Politics", tag="OFFICIAL",
+ dict(n=8, region="AFRICA", field="Politics", tag="OFFICIAL",
       kicker="GAMBIA \u00b7 VOTE", art="gambia",
       headline="Gambia Votes with Marbles in Tin Drums",
       deck="1,146,474 voters cast marbles.",
       src="IEC GAMBIA \u00b7 REUTERS", pin=(13.45, -16.58)),
- dict(n=10, region="AFRICA", field="Disaster", tag="REPORTED",
+ dict(n=9, region="AFRICA", field="Disaster", tag="REPORTED",
       kicker="NIGERIA \u00b7 ATTACK", art="nigeria",
       headline="50+ Killed in Nigeria\u2019s Plateau Villages",
       deck="Five villages raided; 50+ killed.",
       src="AFP", pin=(9.53, 8.89)),
- dict(n=11, region="EUROPE", field="Tech", tag="OFFICIAL",
+ dict(n=10, region="EUROPE", field="Tech", tag="OFFICIAL",
       kicker="UK \u00b7 SECURITY", art="mi6",
       headline="MI6 Chief: AI a \u201cCatastrophic\u201d Risk",
       deck="Metreweli: AI a bio-weapons risk.",
       src="MI6 \u00b7 REUTERS", pin=(25.28, 51.53)),
- dict(n=12, region="AMERICAS", field="Politics", tag="CONFIRMED",
+ dict(n=11, region="AMERICAS", field="Politics", tag="CONFIRMED",
       kicker="US \u00b7 WHITE HOUSE", art="waltz",
       headline="Trump Names Waltz as Press Secretary",
       deck="Waltz takes the podium.",
       src="NYT \u00b7 AP", pin=(38.9, -77.04)),
- dict(n=16, region="AMERICAS", field="Tech", tag="REPORTED",
+ dict(n=12, region="AMERICAS", field="Tech", tag="REPORTED",
       kicker="AI \u00b7 ENCRYPTION", art="ai",
       headline="OpenAI, Anthropic: Find Spurred US Warning",
       deck="AI encryption find spurred warning.",
       src="BBC", pin=(37.77, -122.42)),
- dict(n=17, region="GLOBAL", field="Markets", tag="REPORTED",
+ dict(n=13, region="GLOBAL", field="Markets", tag="REPORTED",
       kicker="MARKETS \u00b7 BITCOIN", art="bitcoin",
       headline="Bitcoin Nears 3-Year Low",
       deck="Quantum fears sink Bitcoin.",
       src="THE NATIONAL", pin=None),
 ]
-# v1.6: #6 F-16 demoted to ALSO (Fri carry-over; Sat news is the probe — see ALSO #6);
-#  #13 Huang demoted to ALSO (Washington x2 -> x1). #16/#17 promoted from ALSO.
+# v1.9.1 FIX 3: RENUMBERED so pictured run 1-13 and ALSO runs 14-37
+# consecutively, like the winner (v1.9 had pictured 1-5,7-12,16,17 and ALSO
+# 6,13,14,15,18-37 — the ALSO list opened with 6 and 13, breaking the
+# sequence the reader sees). Map old->new: pictured 7->6, 8->7, 9->8, 10->9,
+# 11->10, 12->11, 16->12, 17->13; ALSO 6->14, 13->15, 14->16, 15->17, 18-37
+# unchanged. Stories, sources, tags, regions are untouched — only the
+# numbers move. The render assert now requires ALSO numbers == 14..37 exactly
+# (consecutive, no duplicates) and pictured numbers == 1..13 exactly.
+# v1.6 history (OLD numbers): #6 F-16 demoted to ALSO (Fri carry-over; Sat
+#  news is the probe — see ALSO #14); #13 Huang demoted to ALSO (Washington
+#  x2 -> x1). #16/#17 (old) promoted from ALSO to pictured.
 # ALSO one-liners: (n, label, text, source, pin lat/lon or None)
 # v1.1: cut 8 padding ALSO (#18 Greece, #19 Belgium, #27 Holiday, #28 Wayne,
 #  #33 SEC, #37 flu, #38 Roscoe's, #39 Siegel); survivors renumbered 14..32 in old order.
@@ -304,14 +358,14 @@ SMALL = [
 #  counted in the tally) moves to the END as 37, so 14-32 keep their v1.2
 #  numbers; the 4 former unnumbered ALSO_EXTRA lines take 33-36. Total 13 + 24 = 37.
 #  Labels are Title Case like the winner (not SCREAMING CAPS).
-# v1.6: #6 + #13 demoted here from pictured (sorted ascending, display order);
-#  #16/#17 promoted to pictured. #22 rewritten (P8): Guterres/Guardian — Iran
+# v1.6: #6 + #13 (old) demoted here from pictured (sorted ascending, display order);
+#  #16/#17 (old) promoted to pictured. #22 rewritten (P8): Guterres/Guardian — Iran
 #  reopens Hormuz if the US accepts its enrichment rights ("swap" = the exchange).
 ALSO = [
- (6, "Hormuz", "Iran: another US F-16 shot the jet down", "CNN", (25.1, 56.3)),
- (13, "US", "Huang: 'I do not recall' 138 times on AI chips", "NYT", (38.89, -77.01)),
- (14, "China", "China test-fired a satellite weapon", "REUTERS", (40.96, 100.29)),
- (15, "US", "AI tool Artex used to breach CIA, FBI, USDA", "NYT", (38.9, -77.04)),
+ (14, "Hormuz", "Iran: another US F-16 shot the jet down", "CNN", (25.1, 56.3)),
+ (15, "US", "Huang: 'I do not recall' 138 times on AI chips", "NYT", (38.89, -77.01)),
+ (16, "China", "China test-fired a satellite weapon", "REUTERS", (40.96, 100.29)),
+ (17, "US", "AI tool Artex used to breach CIA, FBI, USDA", "NYT", (38.9, -77.04)),
  (18, "Germany", "AfD bids for first state premier", "REUTERS", (52.12, 11.62)),
  (19, "Lebanon", "Hezbollah vows campaign vs govt", "REUTERS", (33.89, 35.5)),
  (20, "South Sudan", "Sign-up closes: 2.86m registered", "NEC", (4.85, 31.58)),
@@ -341,7 +395,7 @@ STRIP = [
  ("12", "Killed in Ukraine strikes", 3),
  ("26", "Dead in Fujian tunnel fire", 4),
  ("65", "Since last execution", 5),
- ("1,146,474", "Registered Gambia voters", 9),
+ ("1,146,474", "Registered Gambia voters", 8),
 ]
 # v1.3: NO TIMELINE. The winner has no "day in hours" strip; the 6 milestones
 # below live on as dated stories (#15 Artex 04:22, #9 Gambia morning,
@@ -350,20 +404,24 @@ STRIP = [
 # v1.7: DATE CHECK is drawn from segments with per-segment colour — body dark
 # (DC_BODY), only the labels LEFT OUT.../NOT YET:/CARRIED OVER: in muted red
 # (DC_RED), exactly like the winner (v1.6 coloured the whole post-seg1 body
-# bright red). DATE_CHECK (joined) is unchanged text, so wrapping is identical.
+# bright red). v1.9.1 FIX 4: the labels are also BOLD SANS (SANS_B(12)) —
+# the winner's labels ("Left out as other days' news:", "Carried over:") are
+# bold sans, not regular serif. DATE_CHECK (joined) is unchanged text, so
+# wrapping is identical apart from the bold labels' true widths (measured
+# per-word in the draw code, not on serif widths).
 DC_SEGMENTS = [
- ("Every story on this page happened, or was first reported, on Saturday 5 December 2026. ", DC_BODY),
- ("LEFT OUT AS OTHER DAYS\u2019 NEWS:", DC_RED),
+ ("Every story on this page happened, or was first reported, on Saturday 5 December 2026. ", DC_BODY, False),
+ ("LEFT OUT AS OTHER DAYS\u2019 NEWS:", DC_RED, True),
  (" Papua riots, 62 dead \u2014 Fri 4 Dec \u00b7 Tunisia boat, 23 dead \u2014 Fri 4 Dec \u00b7 "
   "Sarov blast, 5 dead \u2014 Thu 3 Dec \u00b7 US jobs \u22126,000 \u2014 Fri 4 Dec \u00b7 Bolton, 6 months \u2014 Fri 4 Dec \u00b7 "
-  "India rate, 6% \u2014 Fri 4 Dec. ", DC_BODY),
- ("NOT YET:", DC_RED),
+  "India rate, 6% \u2014 Fri 4 Dec. ", DC_BODY, False),
+ ("NOT YET:", DC_RED, True),
  (" Gambia result \u2014 Sun 6 Dec \u00b7 Fed decision \u2014 Wed 9 Dec \u00b7 "
-  "Huang hearing \u2014 Thu 10 Dec. ", DC_BODY),
- ("CARRIED OVER:", DC_RED),
- (" Fujian (Fri night) and the Nigeria toll, for Saturday\u2019s first reports; F-16 (Fri), for Saturday\u2019s inquiry.", DC_BODY),
+  "Huang hearing \u2014 Thu 10 Dec. ", DC_BODY, False),
+ ("CARRIED OVER:", DC_RED, True),
+ (" Fujian (Fri night) and the Nigeria toll, for Saturday\u2019s first reports; F-16 (Fri), for Saturday\u2019s inquiry.", DC_BODY, False),
 ]
-DATE_CHECK = "".join(t for t, _c in DC_SEGMENTS)
+DATE_CHECK = "".join(t for t, _c, _b in DC_SEGMENTS)
 
 # ---- helpers ----
 def wrap(d, text, font, maxw):
@@ -412,27 +470,27 @@ CARD_META = {
     3: ("UKRAINE", "12 DEAD · 13 REGIONS", "KANIV DAM TARGETED"),
     4: ("FUJIAN, CHINA", "26 DEAD", "58 VEHICLES TRAPPED"),
     5: ("FORT HOOD", "65 YEARS", "13:14 TEXAS"),
-    7: ("RIYADH", "2 INTERCEPTED", "RED SEA PIER HIT"),
-    8: ("GAZA", "12 FLOODED", "40,000 SHELTERS LOST"),
-    9: ("GAMBIA", "1,146,474 VOTERS", "RESULT DUE SUNDAY"),
-    10: ("PLATEAU, NIGERIA", "50+ KILLED", "5 VILLAGES RAIDED"),
-    11: ("DOHA", "AI \u2018CATASTROPHIC\u2019", "BIO-WEAPON WARNING"),
-    12: ("WASHINGTON", "3RD OF TERM 2", "FROM 1 JANUARY"),
-    16: ("SAN FRANCISCO", "US WARNING", "POST-QUANTUM FEARS"),
-    17: ("GLOBAL MARKETS", "NEAR 3-YEAR LOW", "NASDAQ -2.37%"),
+    6: ("RIYADH", "2 INTERCEPTED", "RED SEA PIER HIT"),
+    7: ("GAZA", "12 FLOODED", "40,000 SHELTERS LOST"),
+    8: ("GAMBIA", "1,146,474 VOTERS", "RESULT DUE SUNDAY"),
+    9: ("PLATEAU, NIGERIA", "50+ KILLED", "5 VILLAGES RAIDED"),
+    10: ("DOHA", "AI \u2018CATASTROPHIC\u2019", "BIO-WEAPON WARNING"),
+    11: ("WASHINGTON", "3RD OF TERM 2", "FROM 1 JANUARY"),
+    12: ("SAN FRANCISCO", "US WARNING", "POST-QUANTUM FEARS"),
+    13: ("GLOBAL MARKETS", "NEAR 3-YEAR LOW", "NASDAQ -2.37%"),
 }
 # v1.6: #2 band states the split as a sum (8+7) — the verdict's "15 DEAD: 8 HOSTAGES,
 #  7 GUNMEN" is 353px at SANS_B(16), over the 332px band; the "+" form fits at 15px
 #  via the band_size() fit rule. #11 band now matches its AI headline; ~1.6M
 #  Russian casualties stays in the deck only. #6/#13 keys deleted (now ALSO).
 # ALSO per-story tags (same facts as the assert comment in render; drives the
-# winner-style "square = how sure" chips in the ALSO list). v1.6 numbers:
-#  CONFIRMED 6 (13 Huang, 14 space weapon, 19 Lebanon, 25 Nepal, 28 Ghana, 37 Cuba),
+# winner-style "square = how sure" chips in the ALSO list). v1.9.1 numbers:
+#  CONFIRMED 6 (15 Huang, 16 space weapon, 19 Lebanon, 25 Nepal, 28 Ghana, 37 Cuba),
 #  OFFICIAL 4 (20 S. Sudan, 21 Hegseth, 22 Guterres, 23 Pakistan),
-#  REPORTED 14 (6 F-16, 15 Artex, 18 AfD, 24 Mangione,
+#  REPORTED 14 (14 F-16, 17 Artex, 18 AfD, 24 Mangione,
 #   26 Japan, 27 NZ, 29 Channel, 30 ICE, 31 Abby Choi, 32 Eisenkot,
 #   33 N. Korea, 34 Vatican, 35 Japan same-sex, 36 India AAP).
-ALSO_TAG = {6: "REPORTED", 13: "CONFIRMED", 14: "CONFIRMED", 15: "REPORTED",
+ALSO_TAG = {14: "REPORTED", 15: "CONFIRMED", 16: "CONFIRMED", 17: "REPORTED",
             18: "REPORTED", 19: "CONFIRMED", 20: "OFFICIAL", 21: "OFFICIAL",
             22: "OFFICIAL", 23: "OFFICIAL", 24: "REPORTED", 25: "CONFIRMED",
             26: "REPORTED", 27: "REPORTED", 28: "CONFIRMED", 29: "REPORTED",
@@ -668,47 +726,72 @@ def art_ukraine(d, x0, y0, x1, y1):
     d.ellipse([x0 + w * 0.57, y0 + hh * 0.38, x0 + w * 0.59, y0 + hh * 0.42], fill=(250, 220, 120))
 
 def art_fujian(d, x0, y0, x1, y1):
-    # Winner-style: tunnel mouth (L1) -> far-end glow = depth (L2) -> burning
-    # truck + bus (L3) -> dark foreground road (L4). Box 195x49; fractional.
+    # v1.9.1: warm LIT tunnel — the v1.9 scene read as a black block (sky
+    # (56,56,60), arch (30,30,34), strips/road (24-38,24-44,28-38), truck
+    # (28,28,32)). Dominant colour is now warm earth brown, lit by amber
+    # ceiling lamps + the far-end daylight glow; the burning truck + bus and
+    # orange flames stay (that is the story), but on a lit wall, not black.
+    # No large flat survives: wall/interior/strips/road are all gradients,
+    # the only solid is the truck+bus body (66,40,34), ~7% of the scene.
+    # Box 195x61; fractional.
     w, hh = x1 - x0, y1 - y0
-    # v1.8 Fix 6: outer wall as a gradient — the flat (52,52,56) bg was 25.0%
-    # of the scene (corners/edges outside the arch + below it)
-    sky(d, (x0, y0, x1, y1), (56, 56, 60), (44, 44, 48))
-    d.pieslice([x0 + w * 0.04, y0, x1 - w * 0.04, y1 + hh * 0.50], 180, 360, fill=(30, 30, 34))
-    d.arc([x0 + w * 0.04, y0, x1 - w * 0.04, y1 + hh * 0.50], 180, 360, fill=(150, 150, 150), width=3)
-    # v1.9: strips widened 0.07w -> 0.08w (~62% coverage) — on the taller
-    # 61px scene the flat (30,30,34) interior crept back to 12.8% (was
-    # under 12% in the 40px scene); wider panels take it under again.
-    _strip_cols = [(38, 38, 44), (24, 24, 28), (34, 34, 38)]
+    # outer wall: warm earth gradient (corners/edges outside the arch)
+    sky(d, (x0, y0, x1, y1), (146, 104, 66), (110, 76, 48))
+    # arch interior: row-by-row vertical gradient down the half-ellipse
+    # (top darker warm brown -> bottom bright where the lamps + far-end glow
+    # wash the wall). One colour per row, so no exact flat can dominate.
+    _cx, _cy = x0 + w * 0.50, y0 + hh * 0.75
+    _a, _b = w * 0.46, hh * 0.75
+    for _yy in range(int(y0), int(min(_cy, y1)) + 1):
+        _t = (_yy - y0) / max(1.0, (_cy - y0))
+        _c = tuple(int((124, 84, 52)[j] + ((186, 140, 92)[j] - (124, 84, 52)[j]) * _t) for j in range(3))
+        _dy = (_yy - _cy) / _b
+        if abs(_dy) >= 1:
+            continue
+        _hw = _a * (1 - _dy * _dy) ** 0.5
+        d.line([(_cx - _hw, _yy), (_cx + _hw, _yy)], fill=_c)
+    d.arc([x0 + w * 0.04, y0, x1 - w * 0.04, y1 + hh * 0.50], 180, 360, fill=(222, 192, 142), width=3)
+    # tunnel wall panels: vertical gradient strips in three warm shades
+    # (was three near-black solids) — each strip is a 24-step gradient.
+    _strip_cols = [((158, 110, 70), (140, 96, 60)), ((132, 90, 56), (116, 78, 48)),
+                   ((172, 124, 80), (152, 106, 66))]
     _sx, _si = x0 + w * 0.15, 0
     while _sx < x0 + w * 0.85:
-        d.rectangle([_sx, y0 + hh * 0.22, _sx + w * 0.08, y1], fill=_strip_cols[_si % 3])
+        _top, _bot = _strip_cols[_si % 3]
+        sky(d, (_sx, y0 + hh * 0.22, _sx + w * 0.08, y1), _top, _bot)
         _sx += w * 0.13
         _si += 1
-    # v1.8 Fix 6: horizontal panel joints (new shade (44,44,50)) — the
-    # interior (30,30,34) was still 15.0% after the vertical strips; two
-    # 2px joints across the arch take it under 12% and read as tunnel
-    # construction. Drawn right after the strips so the far-end glow and
-    # the truck interrupt them naturally.
-    d.line([x0 + w * 0.12, y0 + hh * 0.38, x0 + w * 0.88, y0 + hh * 0.38], fill=(44, 44, 50), width=3)
-    d.line([x0 + w * 0.12, y0 + hh * 0.56, x0 + w * 0.88, y0 + hh * 0.56], fill=(44, 44, 50), width=3)
+    # horizontal panel joints, warm dark (was (44,44,50))
+    d.line([x0 + w * 0.12, y0 + hh * 0.38, x0 + w * 0.88, y0 + hh * 0.38], fill=(96, 64, 40), width=3)
+    d.line([x0 + w * 0.12, y0 + hh * 0.56, x0 + w * 0.88, y0 + hh * 0.56], fill=(96, 64, 40), width=3)
+    # far-end daylight: soft amber halo + bright core (was one flat rect)
+    d.ellipse([x0 + w * 0.38, y0 + hh * 0.22, x0 + w * 0.62, y0 + hh * 0.52], fill=(250, 198, 110))
     d.rectangle([x0 + w * 0.44, y0 + hh * 0.30, x0 + w * 0.56, y0 + hh * 0.48], fill=(240, 220, 150))
+    # amber ceiling lamps: line + glow dot each (was bare lines)
     for lx in (0.12, 0.30, 0.48, 0.66, 0.84):
         d.line([x0 + w * lx, y0 + hh * 0.14, x0 + w * lx, y0 + hh * 0.24], fill=(240, 220, 140), width=2)
-    # two smoke layers (dark + darker, offset)
-    d.ellipse([x0 + w * 0.42, y0 + hh * 0.10, x0 + w * 0.58, y0 + hh * 0.34], fill=(110, 110, 108))
-    d.ellipse([x0 + w * 0.50, y0 + hh * 0.04, x0 + w * 0.62, y0 + hh * 0.24], fill=(140, 140, 138))
-    # burning truck + bus silhouette (v1.8 Fix 6: own shade (28,28,32) — the
-    # old (24,24,28) body + road shared one colour totalling 22.5%)
-    d.rectangle([x0 + w * 0.32, y0 + hh * 0.58, x0 + w * 0.62, y0 + hh * 0.78], fill=(28, 28, 32))
-    d.rectangle([x0 + w * 0.62, y0 + hh * 0.64, x0 + w * 0.72, y0 + hh * 0.78], fill=(28, 28, 32))
-    for fx, fh in ((0.38, 0.40), (0.48, 0.32), (0.55, 0.36)):  # v1.8: flames taller (hero must read at 300px in a 40px scene)
+        d.ellipse([x0 + w * lx - 2, y0 + hh * 0.12, x0 + w * lx + 2, y0 + hh * 0.16], fill=(255, 214, 130))
+    # two smoke layers, lit warm grey (was dark (110,110,108)/(140,140,138))
+    d.ellipse([x0 + w * 0.42, y0 + hh * 0.10, x0 + w * 0.58, y0 + hh * 0.34], fill=(170, 160, 144))
+    d.ellipse([x0 + w * 0.50, y0 + hh * 0.04, x0 + w * 0.62, y0 + hh * 0.24], fill=(192, 184, 170))
+    # burning truck + bus: deep warm brown, NOT black, with an amber top
+    # edge so the silhouette separates from the lit wall (was (28,28,32))
+    d.rectangle([x0 + w * 0.32, y0 + hh * 0.58, x0 + w * 0.62, y0 + hh * 0.78], fill=(66, 40, 34))
+    d.rectangle([x0 + w * 0.62, y0 + hh * 0.64, x0 + w * 0.72, y0 + hh * 0.78], fill=(66, 40, 34))
+    d.line([x0 + w * 0.32, y0 + hh * 0.58, x0 + w * 0.62, y0 + hh * 0.58], fill=(238, 178, 92), width=2)
+    d.line([x0 + w * 0.62, y0 + hh * 0.64, x0 + w * 0.72, y0 + hh * 0.64], fill=(238, 178, 92), width=2)
+    for fx, fh in ((0.38, 0.40), (0.48, 0.32), (0.55, 0.36)):  # flames taller (hero must read at 300px in a 40px scene)
         d.polygon([(x0 + w * fx, y0 + hh * 0.58), (x0 + w * (fx + 0.035), y0 + hh * (0.58 - fh)),
                    (x0 + w * (fx + 0.07), y0 + hh * 0.58)], fill=(242, 120, 30))
-    d.rectangle([x0 + w * 0.10, y0 + hh * 0.66, x0 + w * 0.28, y0 + hh * 0.78], fill=(70, 70, 74))
-    # foreground road + centre line (v1.8 Fix 6: gradient — the flat (24,24,28)
-    # road alone was 13.7% of the scene)
-    sky(d, (x0, y0 + hh * 0.86, x1, y1), (24, 24, 28), (34, 34, 38))
+        d.polygon([(x0 + w * (fx + 0.015), y0 + hh * 0.58), (x0 + w * (fx + 0.035), y0 + hh * (0.58 - fh * 0.55)),
+                   (x0 + w * (fx + 0.055), y0 + hh * 0.58)], fill=(250, 192, 84))
+    # concrete barrier, warm sand (was grey (70,70,74))
+    d.rectangle([x0 + w * 0.10, y0 + hh * 0.66, x0 + w * 0.28, y0 + hh * 0.78], fill=(168, 138, 96))
+    d.rectangle([x0 + w * 0.10, y0 + hh * 0.66, x0 + w * 0.28, y0 + hh * 0.70], fill=(140, 112, 76))
+    # foreground road: warm lit asphalt gradient (was near-black (24,24,28)
+    # -> (34,34,38)) + fire glow pooling on it under the flames
+    sky(d, (x0, y0 + hh * 0.86, x1, y1), (98, 74, 52), (122, 92, 64))
+    d.ellipse([x0 + w * 0.34, y0 + hh * 0.80, x0 + w * 0.62, y0 + hh * 0.94], fill=(232, 164, 84))
     d.line([x0, y0 + hh * 0.93, x1, y0 + hh * 0.93], fill=(200, 160, 60), width=2)
 
 def art_forthood(d, x0, y0, x1, y1):
@@ -1074,19 +1157,16 @@ def project(lon, lat, box):
 # v1.3: 14-32 keep v1.2 numbers (Cuba moved to the end as 37, so nothing shifts);
 #  new dots 33 N. Korea (10,-8) off pin 4 Fujian, 34 Vatican (-14,8) off pin 7
 #  Saudi and dot 36 India AAP (ALSO, no longer drawn since v1.7); 35 Japan needs no nudge.
-# v1.3 map is 153 px tall (was 111): y-scale 0.77 -> 1.06 px/deg, so the Gulf /
-#  US-east clusters re-merged. Retuned for the (6,782,346,935) box (verified by
-#  /tmp/pincheck.py): 1 up 4 more (19/23 clear it), 15 right 7 (off pin 5, clear
-#  of pin 12), 19 down 4 (off pin 8), 22 down 4 (off pin 6), 25 right 4 (off
-#  pin 2), 28 down-right 6 (off dot 34 Vatican), 32 down 4 (off pin 7),
-#  37 left-down 4 (off dot 30).
-NUDGE = {1: (16, -22), 2: (10, 4), 3: (0, -8), 6: (-18, 12), 7: (-24, -10), 8: (12, -12),
-         11: (12, 20), 12: (-12, -10), 13: (11, 7), 15: (-2, 9), 18: (0, -18),
-         19: (26, -2), 20: (10, 10), 21: (-16, -10), 22: (-4, 22), 23: (10, -6),
-         24: (9, -6), 25: (4, 0), 26: (-8, 14), 28: (6, 6), 29: (-14, 6), 30: (14, 12), 31: (-14, 10),
-         32: (-12, 14), 33: (10, -8), 34: (-14, 8), 36: (14, 10), 37: (-12, 10)}
-# v1.7: NUDGE 8 was (16,-14); on the narrower map (252px wide) pins 1-8 fell to
-# 15.5px apart (<16 assert). (12,-12) pushes #8 to 19.8px from #1, still on land.
+# v1.9.1 FIX 3: NUDGE keeps ONLY pictured pins now (ALSO dots have not been
+# drawn since v1.7, so the old ALSO keys were dead). Keys are the NEW numbers;
+# values travel with the story: old 7 Riyadh (-24,-10) -> 6, old 8 Gaza
+# (12,-12) -> 7, old 11 Doha (12,20) -> 10, old 12 Washington (-12,-10)
+# -> 11. The pin-separation assert in render() re-verifies every pair.
+NUDGE = {1: (16, -22), 2: (10, 4), 3: (0, -8), 6: (-24, -10), 7: (12, -12),
+         10: (12, 20), 11: (-12, -10)}
+# v1.7: NUDGE 7 (was 8) was (16,-14); on the narrower map (252px wide) pins
+# 1-8 fell to 15.5px apart (<16 assert). (12,-12) pushes #7 to 19.8px from
+# #1, still on land.
 
 def draw_map(d, box):
     # v1.7 winner map: pale-blue ocean, sage-green land, no graticule, no outline.
@@ -1098,7 +1178,7 @@ def draw_map(d, box):
         pts = [project(lo, la, box) for lo, la in poly]
         d.polygon(pts, fill=MAP_LAND)
     for s in BIG + SMALL:
-        if s.get("pin") is None:  # #17 Bitcoin is global — no pin
+        if s.get("pin") is None:  # #13 Bitcoin is global — no pin
             continue
         cx, cy = project(s["pin"][1], s["pin"][0], box)
         dx, dy = NUDGE.get(s["n"], (0, 0))
@@ -1130,11 +1210,9 @@ def draw_card_big(d, img, s, x, y, w, h):
     bfs = band_size(d, stat, s["tag"], w, True)
     sw = d.textlength(stat, font=SANS_B(bfs))
     d.text((x + w - 6 - sw, by + 3), stat, font=SANS_B(bfs), fill=GOLD_STAT)
-    d.text((x + 8, y + 137), s["region"] + " · " + s["field"].upper(), font=SANS_B(12), fill=REGION_COL[s["n"]],
-           stroke_width=1, stroke_fill=REGION_COL[s["n"]])  # v1.9: stroke 1 — the winner's
-    # region type is heavier than Liberation Bold at this size; without it the
-    # rendered ink mean reads ~15-30 lighter than the winner's on every card
-    # (measured: sw=0 delta +2..+34, sw=1 delta -7..+0, all 13 cards).
+    d.text((x + 8, y + 137), s["region"] + " · " + s["field"].upper(), font=SANS_B(12), fill=REGION_COL[s["n"]])
+    # v1.9.1: NO stroke — v1.9 stroke 1 fattened glyphs to 2-3x winner ink
+    # and merged letterforms; no-stroke Bold matches winner widths/stems/ink.
     cy = y + 150
     for ln in wrap(d, s["headline"], SERIF_B(27), w - 16):
         d.text((x + 8, cy), ln, font=SERIF_B(27), fill=HEADLINE)
@@ -1159,22 +1237,22 @@ def draw_card_big(d, img, s, x, y, w, h):
 # number/noun; the full fact stays in the deck/band.
 #  #4 place "FUJIAN, CHINA" (gap 2.8) -> "FUJIAN" (gap 43.8); the country
 #   lives on the map pin + region, as on the winner's own "SEOUL · NEW YORK".
-#  #9 cap "RESULT DUE SUNDAY" (gap -0.1) -> "DUE SUNDAY" (gap ~20).
-#  #10 cap "5 VILLAGES RAIDED" (gap 0.4) -> "5 VILLAGES" (gap ~30);
+#  #8 cap "RESULT DUE SUNDAY" (gap -0.1) -> "DUE SUNDAY" (gap ~20).
+#  #9 cap "5 VILLAGES RAIDED" (gap 0.4) -> "5 VILLAGES" (gap ~30);
 #   "raided" stays in the deck ("Five villages raided; 50+ killed.").
-#  #11 cap "BIO-WEAPON WARNING" (gap 3.1) -> "BIO-WEAPON RISK" (gap ~9);
+#  #10 cap "BIO-WEAPON WARNING" (gap 3.1) -> "BIO-WEAPON RISK" (gap ~9);
 #   "risk" matches the headline's own word ("a 'Catastrophic' Risk").
-#  #12 cap "FROM 1 JANUARY" (gap -14.3) -> "1 JANUARY" (gap ~10).
-#  #16 place "SAN FRANCISCO" -> "BAY AREA" AND cap "POST-QUANTUM FEARS" ->
+#  #11 cap "FROM 1 JANUARY" (gap -14.3) -> "1 JANUARY" (gap ~10).
+#  #12 place "SAN FRANCISCO" -> "BAY AREA" AND cap "POST-QUANTUM FEARS" ->
 #   "POST-QUANTUM" (kept from v1.8; "fears/warning" stays in the deck).
-#  #17 place "GLOBAL MARKETS" -> "MARKETS" (kept from v1.8).
+#  #13 place "GLOBAL MARKETS" -> "MARKETS" (kept from v1.8).
 SMALL_BAR = {4: ("FUJIAN", "58 VEHICLES"),
-             9: ("GAMBIA", "DUE SUNDAY"),
-             10: ("PLATEAU", "5 VILLAGES"),
-             11: ("DOHA", "BIO-WEAPON RISK"),
-             12: ("WASHINGTON", "1 JANUARY"),
-             16: ("BAY AREA", "POST-QUANTUM"),
-             17: ("MARKETS", "NASDAQ -2.37%")}
+             8: ("GAMBIA", "DUE SUNDAY"),
+             9: ("PLATEAU", "5 VILLAGES"),
+             10: ("DOHA", "BIO-WEAPON RISK"),
+             11: ("WASHINGTON", "1 JANUARY"),
+             12: ("BAY AREA", "POST-QUANTUM"),
+             13: ("MARKETS", "NASDAQ -2.37%")}
 
 def draw_card_small(d, img, s, x, y, w, h):
     # v1.9 winner geometry (card y418/y585 h164): the scene fills the header
@@ -1204,8 +1282,8 @@ def draw_card_small(d, img, s, x, y, w, h):
     bfs = band_size(d, stat, s["tag"], w, False)
     sw = d.textlength(stat, font=SANS_B(bfs))
     d.text((x + w - 5 - sw, by + 3), stat, font=SANS_B(bfs), fill=GOLD_STAT)
-    d.text((x + 7, y + 88), s["region"] + " · " + s["field"].upper(), font=SANS_B(11), fill=REGION_COL[s["n"]],
-           stroke_width=1, stroke_fill=REGION_COL[s["n"]])  # v1.9: stroke 1, same reason as big cards
+    d.text((x + 7, y + 88), s["region"] + " · " + s["field"].upper(), font=SANS_B(11), fill=REGION_COL[s["n"]])
+    # v1.9.1: NO stroke (same reason as big cards).
     cy = y + 100
     for ln in wrap(d, s["headline"], SERIF_B(13), w - 14)[:2]:
         d.text((x + 7, cy), ln, font=SERIF_B(13), fill=HEADLINE)
@@ -1227,14 +1305,31 @@ def render():
     assert len(ALSO) == 24 and len(numbered_also) == 24, (len(ALSO), len(numbered_also))
     total = len(pictured) + len(ALSO)  # 13 + 24 = 37 (v1.3: Cuba is #37, 4 new ALSO are #33-36)
     assert total == 37, total
+    # v1.9.1 self-check A (runs on EVERY render — a data error fails the
+    # render instead of shipping a wrong page): pictured numbers are exactly
+    # 1-13, ALSO numbers exactly 14-37 consecutive, no duplicate numbers, no
+    # duplicate story text (normalised: lowercase, punctuation/extra spaces
+    # stripped), and every story has place/headline/body/source non-empty.
+    assert sorted(s["n"] for s in pictured) == list(range(1, 14)), \
+        ("pictured numbers must be 1-13", sorted(s["n"] for s in pictured))
+    assert sorted(a[0] for a in ALSO) == list(range(14, 38)), \
+        ("ALSO numbers must be 14-37 consecutive", sorted(a[0] for a in ALSO))
+    _norm = lambda t: " ".join("".join(ch for ch in t.lower() if ch.isalnum() or ch == " ").split())
+    _also_texts = [_norm(lab + " " + txt) for (_n, lab, txt, _s, _p) in ALSO]
+    assert len(set(_also_texts)) == len(_also_texts), \
+        ("duplicate ALSO story", [t for t in _also_texts if _also_texts.count(t) > 1])
+    for s in pictured:
+        assert s["region"] and s["headline"] and s["deck"] and s["src"], ("empty pictured field", s["n"])
+    for (_n, lab, txt, src, _p) in ALSO:
+        assert lab and txt and src, ("empty ALSO field", _n)
     tags = {}
     for s in pictured:
         tags[s["tag"]] = tags.get(s["tag"], 0) + 1
-    # ALSO per-story tags from ni1205-research.md §2 (v1.6 numbers):
-    #  CONFIRMED 6 (#13 Huang, #14 space weapon, #19 Lebanon, #25 Nepal,
+    # ALSO per-story tags from ni1205-research.md §2 (v1.9.1 numbers):
+    #  CONFIRMED 6 (#15 Huang, #16 space weapon, #19 Lebanon, #25 Nepal,
     #   #28 Ghana, #37 Cuba),
     #  OFFICIAL 4 (#20 S. Sudan, #21 Hegseth, #22 Guterres, #23 Pakistan),
-    #  REPORTED 14 (#6 F-16, #15 Artex, #18 AfD, #24 Mangione,
+    #  REPORTED 14 (#14 F-16, #17 Artex, #18 AfD, #24 Mangione,
     #   #26 Japan, #27 NZ, #29 Channel, #30 ICE, #31 Abby Choi, #32 Eisenkot,
     #   #33 N. Korea, #34 Vatican, #35 Japan same-sex, #36 India AAP).
     also_tags = {"CONFIRMED": 6, "OFFICIAL": 4, "REPORTED": 14}
@@ -1275,14 +1370,14 @@ def render():
             assert banned not in s["headline"], banned
     pinned = sum(1 for s in pictured if s.get("pin"))
     assert pinned == 12, pinned  # v1.7: winner draws NO also-dots on the map;
-    # only the 12 pictured stories with a location are pinned (Bitcoin #17 is global)
+    # only the 12 pictured stories with a location are pinned (Bitcoin #13 is global)
     # pin separation (NI-I6): numbered pins >16 px apart
     # v1.7: map box is (6,774,258,936) — narrower than v1.6 (6,778,346,940);
     # NUDGEs unchanged except #36 (ALSO dot, no longer drawn), the assert
     # re-verifies every separation on the new box.
     _pts = []
     for s in pictured:
-        if s.get("pin") is None:  # #17 Bitcoin has no pin
+        if s.get("pin") is None:  # #13 Bitcoin has no pin
             continue
         cx, cy = project(s["pin"][1], s["pin"][0], (6, 774, 258, 936))
         dx, dy = NUDGE.get(s["n"], (0, 0))
@@ -1304,9 +1399,11 @@ def render():
         # v1.9 badge + chip fit: the badge (title + chrome, badge_w) sits left
         # on the scene and the cap pill sits right on the same row; the gap
         # between them must stay >= 4px. Small cards use SMALL_BAR overrides.
-        # Region colour is also checked here, per card (NI-V3, FIX B): cards
-        # in REGION_RED_CARDS must read red (redness >= 25), every other card
-        # must not (redness <= 15). The old blanket >= 80 gate is gone.
+        # Region colour is also checked here, per card (NI-V3, FIX B, v1.9.1):
+        # cards in REGION_RED_CARDS must read red (redness >= 25), every
+        # other card must not (redness <= 15). Flats are the winner's stroke
+        # colour per card (darkest-15% of winner region ink), drawn with NO
+        # stroke — see REGION_COL comment.
         if s in BIG:
             _bt, _bc = place, cap
             _bend = 5 + badge_w(dd, _bt, True)
@@ -1450,8 +1547,9 @@ def render():
     # y949-963; body SERIF(12) pitch 15, lines y948/963/978 (round-2: was
     # y951/966/981, 2px low — winner L1 ink 951-963, L2 967-978, L3 981-992;
     # moving up also clears descenders from the y994 border). ONLY the
-    # labels are muted red (150,58,58), the rest dark (40,40,40) — v1.6 dyed
-    # the whole body bright red (193,40,48). Cap-height Serif 12 = 9px =
+    # labels are muted red (150,58,58) AND bold sans (SANS_B(12), v1.9.1 FIX 4
+    # — the winner's labels are bold sans), the rest dark (40,40,40) — v1.6
+    # dyed the whole body bright red (193,40,48). Cap-height Serif 12 = 9px =
     # winner body cap 9-10px. Wrap at 12px is still 3 lines.
     d.rectangle([14, 946, 1010, 993], fill=DC_BG)
     d.rectangle([14, 944, 1009, 945], fill=TERRA)
@@ -1461,23 +1559,37 @@ def render():
     d.rounded_rectangle([10, 949, 10 + _chipw, 949 + 14], radius=3, fill=RED)
     d.text((15, 950), _lab, font=SANS_B(12), fill=(255, 255, 255))
     _bx = 10 + _chipw + 6
-    _segs = []  # (start_off, end_off, colour) over DATE_CHECK
-    _o = 0
-    for _seg, _col in DC_SEGMENTS:
-        _segs.append((_o, _o + len(_seg), _col))
-        _o += len(_seg)
-    lines = wrap(d, DATE_CHECK, SERIF(12), W - 20 - (_chipw + 6))
+    # v1.9.1 FIX 4: words carry their own (colour, font) — the red labels are
+    # SANS_B(12), the body SERIF(12) — and the wrap measures TRUE widths.
+    # Bold labels run ~5-10px wider than the serif they replace; wrapping on
+    # serif widths would let line 1 run past the box edge. (Measured
+    # 06/12: SANS_B(12) labels still wrap to 3 lines, L1 right edge ~1013.)
+    _dc_words = []  # (word, colour, font)
+    for _seg, _col, _bold in DC_SEGMENTS:
+        _f = SANS_B(12) if _bold else SERIF(12)
+        for _wd in _seg.split(" "):
+            if _wd:
+                _dc_words.append((_wd, _col, _f))
+    _maxw = W - 20 - (_chipw + 6)
+    lines = []
+    _cur, _curw = [], 0
+    for _wd, _col, _f in _dc_words:
+        _ww = d.textlength(_wd, font=_f)
+        _sp = d.textlength(" ", font=_f) if _cur else 0
+        if _cur and _curw + _sp + _ww > _maxw:
+            lines.append(_cur)
+            _cur, _curw = [(_wd, _col, _f)], _ww
+        else:
+            _cur.append((_wd, _col, _f))
+            _curw += _sp + _ww
+    if _cur:
+        lines.append(_cur)
     assert len(lines) <= 4, lines
-    _off = 0  # char offset of the current word in DATE_CHECK; each word is
-    # followed by exactly one space in the source string, so the per-word
-    # +1 below keeps _off exact across line breaks (no extra +1 per line).
     for j, ln in enumerate(lines[:4]):
         _x = _bx if j == 0 else 10
-        for _wd in ln.split(" "):
-            _col = next(c for (a, b, c) in _segs if a <= _off < b)
-            d.text((_x, 948 + j * 15), _wd, font=SERIF(12), fill=_col)
-            _x += d.textlength(_wd + " ", font=SERIF(12))
-            _off += len(_wd) + 1
+        for _wd, _col, _f in ln:
+            d.text((_x, 948 + j * 15), _wd, font=_f, fill=_col)
+            _x += d.textlength(_wd + " ", font=_f)
     # ---- footer: HOW SURE legend (single line) + winner wording right ----
     # v1.7: order OFFICIAL, CONFIRMED, REPORTED, CLAIM (winner; v1.6 had
     # CONFIRMED first) + winner glosses; text y1002, pills y1000 (winner
