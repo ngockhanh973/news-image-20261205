@@ -185,7 +185,7 @@ TIMELINE = [
  ("17:18", "Reko Diq siege ends; 8 hostages dead"),
  ("19:14", "Hasan executed \u2014 13:14 Texas"),
  ("20:46", "Mangione seeks 25-year max"),
- ("EVENING", "IRGC: 5 tankers hit; Reko Diq ends"),
+ ("EVENING", "IRGC: 5 tankers hit"),
 ]
 DATE_CHECK = ("Every story on this page happened, or was first reported, on Saturday 5 December 2026. "
  "LEFT OUT AS OTHER DAYS\u2019 NEWS: Papua riots, 62 dead \u2014 Fri 4 Dec \u00b7 Tunisia boat, 23 dead \u2014 Fri 4 Dec \u00b7 "
