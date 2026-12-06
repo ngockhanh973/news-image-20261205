@@ -229,6 +229,44 @@ def pin_num(d, cx, cy, n, r=8):
     tw = d.textlength(str(n), font=f)
     d.text((cx - tw / 2, cy - 6 if n < 10 else cy - 6), str(n), font=f, fill=(255, 255, 255))
 
+# ---- winner-layout card chrome (new in v1.2; every string below is a fact
+# already in the story data / numbers registry above — no new claims) ----
+CARD_META = {
+    1: ("STRAIT OF HORMUZ", "5 CLAIMED · 3 CONFIRMED", "EAST OF THE STRAIT"),
+    2: ("REKO DIQ, PAKISTAN", "8 DEAD · 7 GUNMEN", "1,000+ EVACUATED"),
+    3: ("UKRAINE", "12 DEAD · 13 REGIONS", "KANIV DAM TARGETED"),
+    4: ("FUJIAN, CHINA", "26 DEAD", "58 VEHICLES TRAPPED"),
+    5: ("FORT HOOD", "65 YEARS", "13:14 TEXAS"),
+    6: ("HORMUZ", "PILOT RESCUED", "OFF OMAN"),
+    7: ("RIYADH", "2 INTERCEPTED", "RED SEA PIER HIT"),
+    8: ("GAZA", "12 CAMPS FLOODED", "40,000 SHELTERS LOST"),
+    9: ("GAMBIA", "1,146,474 VOTERS", "RESULT DUE SUNDAY"),
+    10: ("PLATEAU, NIGERIA", "50+ KILLED", "5 VILLAGES RAIDED"),
+    11: ("DOHA", "~1.6M CASUALTIES", "BIO-WEAPON WARNING"),
+    12: ("WASHINGTON", "3RD OF TERM 2", "FROM 1 JANUARY"),
+    13: ("WASHINGTON", "138× NO RECALL", "HEARING 10 DEC"),
+}
+# ALSO per-story tags (same facts as the assert comment in render; drives the
+# winner-style "square = how sure" chips in the ALSO list). Cuba (unnumbered)
+# is CONFIRMED and gets a green square with no number.
+ALSO_TAG = {14: "CONFIRMED", 15: "REPORTED", 16: "REPORTED", 17: "REPORTED",
+            18: "REPORTED", 19: "CONFIRMED", 20: "OFFICIAL", 21: "OFFICIAL",
+            22: "OFFICIAL", 23: "OFFICIAL", 24: "REPORTED", 25: "CONFIRMED",
+            26: "REPORTED", 27: "REPORTED", 28: "CONFIRMED", 29: "REPORTED",
+            30: "REPORTED", 31: "REPORTED", 32: "REPORTED"}
+TAGCOL = {"CONFIRMED": GREEN, "OFFICIAL": AMBER, "REPORTED": ORANGE, "CLAIM": PILL_CLAIM}
+
+def disc(d, cx, cy, n, r, fill=NAVY, fsize=10):
+    d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=fill, outline=(255, 255, 255), width=1)
+    f = SANS_B(fsize)
+    tw = d.textlength(str(n), font=f)
+    d.text((cx - tw / 2, cy - fsize / 2 - 1), str(n), font=f, fill=(255, 255, 255))
+
+def chip(d, x1, y, text, font, bg=(30, 30, 34)):
+    w = d.textlength(text, font=font) + 12
+    d.rounded_rectangle([x1 - w, y, x1, y + 13], radius=3, fill=bg)
+    d.text((x1 - w + 6, y + 2), text, font=font, fill=(255, 255, 255))
+
 # ---- scene art (each draws inside box; layered scenes, no empty labels) ----
 def art_hormuz(d, x0, y0, x1, y1):
     sky(d, (x0, y0, x1, y0 + (y1 - y0) * 0.55), (24, 68, 96), (214, 132, 66))
@@ -535,11 +573,17 @@ def project(lon, lat, box):
     return (x0 + (lon + 180) / 360 * (x1 - x0), y0 + (85 - lat) / 145 * (y1 - y0))
 
 # Pin nudges (px) so the Gulf / US-east / Europe clusters read apart; pins stay on-region.
-# v1.1: keys follow the RENUMBERED ALSO numbers (old 20->18 AfD, 22->19 Lebanon,
-#  24->21 Hegseth, 25->22 Guterres, 29->24 Mangione, 35->29 Channel; cut keys dropped).
-NUDGE = {1: (8, -12), 6: (-18, 12), 7: (-24, -10), 8: (16, -14), 19: (20, 4), 22: (-4, 18),
-         11: (12, 14), 13: (11, 7), 15: (-9, 9), 24: (9, -6), 21: (-8, -6),
-         2: (0, 0), 3: (0, 0), 18: (10, -12), 29: (-14, 6)}
+# v1.2: retuned for the shorter winner-frame map (111 px tall vs 150 in v1.1 —
+# vertical compression merged pins that were 20 px apart into 13 px). Moved:
+#  Gulf: 1, 2, 11 apart; 19/23 dots out from under pins 1/2; 32 dot off 19;
+#  Levant: 3 up, 18 up; Texas: 12 left, 30 dot off pin 5; Fujian: 26/31 dots
+#  off pin 4; 20 dot off pin 6; 21 dot off 16. Every numbered pin and every
+#  ALSO dot is now >16 px (pin-pin) / >11 px (pin-dot) / >6 px (dot-dot) apart.
+NUDGE = {1: (16, -18), 2: (10, 4), 3: (0, -8), 6: (-18, 12), 7: (-24, -10), 8: (16, -14),
+         11: (12, 20), 12: (-12, -10), 13: (11, 7), 15: (-9, 9), 18: (0, -18),
+         19: (26, -6), 20: (10, 10), 21: (-16, -10), 22: (-4, 18), 23: (10, -6),
+         24: (9, -6), 26: (-8, 14), 29: (-14, 6), 30: (14, 12), 31: (-14, 10),
+         32: (-12, 10), 0: (-8, 8)}  # 0 = Cuba (unnumbered ALSO dot)
 
 def draw_map(d, box):
     x0, y0, x1, y1 = box
@@ -556,7 +600,7 @@ def draw_map(d, box):
         if pin is None:
             continue
         cx, cy = project(pin[1], pin[0], box)
-        dx, dy = NUDGE.get(n, (0, 0)) if n else (0, 0)
+        dx, dy = NUDGE.get(n if n else 0, (0, 0))
         d.ellipse([cx + dx - 3, cy + dy - 3, cx + dx + 3, cy + dy + 3], fill=RED,
                   outline=(255, 255, 255), width=1)
     for s in BIG + SMALL:
@@ -566,12 +610,21 @@ def draw_map(d, box):
 
 # ---- layout ----
 def draw_card_big(d, s, x, y, w, h):
+    place, stat, cap = CARD_META[s["n"]]
     d.rectangle([x, y, x + w, y + h], fill=CARD, outline=LINE, width=1)
-    ART[s["art"]](d, x + 1, y + 1, x + w - 1, y + 112)
-    pin_num(d, x + 16, y + 16, s["n"], r=11)
-    cy = y + 117
-    d.text((x + 8, cy), s["kicker"], font=SANS_B(10), fill=RED)
-    cy += 14
+    disc(d, x + 11, y + 8, s["n"], 8, fsize=9)
+    d.text((x + 26, y + 3), place, font=SANS_B(11), fill=NAVY)
+    sy = y + 17
+    ART[s["art"]](d, x + 1, sy, x + w - 1, sy + 111)
+    chip(d, x + w - 4, sy + 111 - 17, cap, SANS_B(8))
+    by = sy + 111
+    d.rectangle([x + 1, by, x + w - 1, by + 25], fill=NAVY)
+    pill(d, x + 6, by + 6, s["tag"])
+    sw = d.textlength(stat, font=SANS_B(12))
+    d.text((x + w - 6 - sw, by + 6), stat, font=SANS_B(12), fill=(255, 214, 120))
+    cy = by + 25 + 4
+    d.text((x + 8, cy), s["region"] + " · " + s["field"].upper(), font=SANS_B(10), fill=RED)
+    cy += 13
     for ln in wrap(d, s["headline"], SERIF_B(19), w - 16):
         d.text((x + 8, cy), ln, font=SERIF_B(19), fill=INK)
         cy += 22
@@ -580,20 +633,30 @@ def draw_card_big(d, s, x, y, w, h):
         d.text((x + 8, cy), ln, font=SERIF(11), fill=(40, 40, 40))
         cy += 13
     cy += 2
-    d.text((x + 8, cy), s["why"], font=SANS_B(9), fill=RED)
-    cy += 13
+    wl = "WHY IT MATTERS  "
+    d.text((x + 8, cy), wl, font=SANS_B(9), fill=RED)
+    ww = d.textlength(wl, font=SANS_B(9))
+    rest = s["why"][len(wl):] if s["why"].startswith(wl) else s["why"]
+    d.text((x + 8 + ww, cy), rest, font=SERIF(10), fill=(40, 40, 40))
+    cy += 12
     d.text((x + 8, cy), s["src"], font=SANS(8), fill=GREY)
-    pw = d.textlength(s["tag"], font=SANS_B(9)) + 10
-    pill(d, x + w - 4 - pw, cy - 2, s["tag"])
-    assert cy + 12 <= y + h, ("big card overflow", s["n"], cy, y + h)
-    return cy
+    assert cy + 10 <= y + h, ("big card overflow", s["n"], cy, y + h)
 
 def draw_card_small(d, s, x, y, w, h):
+    place, stat, cap = CARD_META[s["n"]]
     d.rectangle([x, y, x + w, y + h], fill=CARD, outline=LINE, width=1)
-    ART[s["art"]](d, x + 1, y + 1, x + w - 1, y + 54)
-    pin_num(d, x + 13, y + 13, s["n"], r=9)
-    cy = y + 58
-    d.text((x + 7, cy), s["kicker"], font=SANS_B(8), fill=RED)
+    disc(d, x + 8, y + 6, s["n"], 6, fsize=8)
+    d.text((x + 18, y + 1), place, font=SANS_B(9), fill=NAVY)
+    sy = y + 13
+    ART[s["art"]](d, x + 1, sy, x + w - 1, sy + 52)
+    chip(d, x + w - 4, sy + 52 - 15, cap, SANS_B(7))
+    by = sy + 52
+    d.rectangle([x + 1, by, x + w - 1, by + 22], fill=NAVY)
+    pill(d, x + 5, by + 4, s["tag"], font=SANS_B(8))
+    sw = d.textlength(stat, font=SANS_B(10))
+    d.text((x + w - 5 - sw, by + 5), stat, font=SANS_B(10), fill=(255, 214, 120))
+    cy = by + 22 + 4
+    d.text((x + 7, cy), s["region"] + " · " + s["field"].upper(), font=SANS_B(8), fill=RED)
     cy += 11
     for ln in wrap(d, s["headline"], SERIF_B(11), w - 14)[:2]:
         d.text((x + 7, cy), ln, font=SERIF_B(11), fill=INK)
@@ -601,12 +664,10 @@ def draw_card_small(d, s, x, y, w, h):
     cy += 1
     for ln in wrap(d, s["deck"], SERIF(9), w - 14)[:3]:
         d.text((x + 7, cy), ln, font=SERIF(9), fill=(40, 40, 40))
-        cy += 11
+        cy += 10
     cy += 1
     d.text((x + 7, cy), s["src"], font=SANS(7), fill=GREY)
-    pw = d.textlength(s["tag"], font=SANS_B(8)) + 10
-    pill(d, x + w - 4 - pw, cy - 2, s["tag"], font=SANS_B(8))
-    assert cy + 12 <= y + h, ("small card overflow", s["n"], cy, y + h)
+    assert cy + 9 <= y + h, ("small card overflow", s["n"], cy, y + h)
 
 def render():
     # ---- asserts (NI-V3): counts, tags, regions, strip, DATE CHECK, banned phrases ----
@@ -627,6 +688,11 @@ def render():
     # v1.1 cut removed CONFIRMED 4 (#18 Greece, #27 Holiday, #28 Wayne, #33 SEC),
     #  OFFICIAL 1 (#19 Belgium), REPORTED 3 (#37 flu, #38 Roscoe's, #39 Siegel).
     also_tags = {"CONFIRMED": 5, "OFFICIAL": 4, "REPORTED": 11}
+    _tc = {}
+    for _t in ALSO_TAG.values():
+        _tc[_t] = _tc.get(_t, 0) + 1
+    _tc["CONFIRMED"] = _tc.get("CONFIRMED", 0) + 1  # Cuba (unnumbered ALSO)
+    assert _tc == also_tags, _tc
     total_tags = dict(tags)
     for t, c in also_tags.items():
         total_tags[t] = total_tags.get(t, 0) + c
@@ -655,106 +721,163 @@ def render():
             assert banned not in s["headline"], banned
     pinned = sum(1 for s in pictured if s.get("pin")) + sum(1 for a in ALSO if a[4])
     assert pinned >= 27, pinned  # >=80% of 33 stories pinned (actual 32/33)
+    # pin separation (NI-I6): numbered pins >16 px apart, pin-dot >11, dot-dot >6
+    _pts = []
+    for s in pictured:
+        cx, cy = project(s["pin"][1], s["pin"][0], (6, 827, 346, 938))
+        dx, dy = NUDGE.get(s["n"], (0, 0))
+        _pts.append((s["n"], cx + dx, cy + dy, 8))
+    for (n, _lab, _t, _s, pin) in ALSO:
+        if pin is None:
+            continue
+        cx, cy = project(pin[1], pin[0], (6, 827, 346, 938))
+        dx, dy = NUDGE.get(n if n else 0, (0, 0))
+        _pts.append((n or 0, cx + dx, cy + dy, 3))
+    for i in range(len(_pts)):
+        for j in range(i + 1, len(_pts)):
+            _d = ((_pts[i][1] - _pts[j][1]) ** 2 + (_pts[i][2] - _pts[j][2]) ** 2) ** 0.5
+            assert _d > _pts[i][3] + _pts[j][3], ("pins overlap", _pts[i][0], _pts[j][0], round(_d, 1))
     dd = ImageDraw.Draw(Image.new("RGB", (10, 10)))
+    for s in BIG + SMALL:
+        place, stat, cap = CARD_META[s["n"]]
+        assert place and stat and cap, s["n"]
+        bw = 332 if s in BIG else 197.6
+        sf = SANS_B(12) if s in BIG else SANS_B(10)
+        pf = SANS_B(9) if s in BIG else SANS_B(8)
+        assert (dd.textlength(stat, font=sf) + dd.textlength(s["tag"], font=pf) + 26) <= bw, ("stat band", s["n"])
+        assert dd.textlength(cap, font=SANS_B(8)) + 12 <= bw - 8, ("chip", s["n"])
     for s in BIG:
-        assert len(wrap(dd, s["headline"], SERIF_B(19), 314)) <= 2, s["n"]
-        assert len(wrap(dd, s["deck"], SERIF(11), 314)) <= 4, s["n"]
-        assert len(wrap(dd, s["why"], SANS_B(9), 314)) <= 1, s["n"]
+        assert len(wrap(dd, s["headline"], SERIF_B(19), 316)) <= 2, s["n"]
+        assert len(wrap(dd, s["deck"], SERIF(11), 316)) <= 4, s["n"]
+        wl = "WHY IT MATTERS  "
+        assert s["why"].startswith(wl), s["n"]
+        assert dd.textlength(wl, font=SANS_B(9)) + \
+            dd.textlength(s["why"][len(wl):], font=SERIF(10)) <= 316, ("why", s["n"])
     for s in SMALL:
-        assert len(wrap(dd, s["headline"], SERIF_B(11), 184)) <= 2, s["n"]
-        assert len(wrap(dd, s["deck"], SERIF(9), 184)) <= 3, s["n"]
+        assert len(wrap(dd, s["headline"], SERIF_B(11), 183)) <= 2, s["n"]
+        assert len(wrap(dd, s["deck"], SERIF(9), 183)) <= 3, s["n"]
+    for num, lab, pn in STRIP:
+        assert len(wrap(dd, lab, SANS(9), (W - 108) / 6 - 16)) <= 2, ("strip", num)
+    rendered = "".join(s["headline"] + s["deck"] + s.get("why", "") + s["src"] for s in BIG + SMALL)
+    rendered += "".join(p + st + c for (p, st, c) in CARD_META.values())
+    rendered += "".join(ALSO_TAG.values()) + DATE_CHECK
+    assert "UNCONF" + "IRMED" not in rendered
 
     img = Image.new("RGB", (W, H), PAPER)
     d = ImageDraw.Draw(img)
-    # ---- masthead ----
-    d.rectangle([0, 0, W, 106], fill=NAVY)
-    d.text((10, 8), "T H E   W O R L D   I N   O N E   D A Y", font=SANS_B(12), fill=GOLD)
-    d.text((10, 24), "Saturday 5 December 2026", font=SERIF_B(50), fill=(255, 255, 255))
-    d.text((W - 10 - d.textlength("33 STORIES", font=SERIF_B(22)), 26), "33 STORIES",
-           font=SERIF_B(22), fill=(255, 255, 255))
-    d.text((W - 10 - d.textlength("6 REGIONS \u00b7 TIMES UTC", font=SANS(11)), 52),
-           "6 REGIONS \u00b7 TIMES UTC", font=SANS(11), fill=(200, 210, 225))
-    d.text((10, 82), "Hormuz tankers burn  \u00b7  Reko Diq siege ends with 8 hostages dead  \u00b7  Russia strikes Ukraine overnight",
+    # ---- masthead (winner frame: kicker + huge serif date + story-count block) ----
+    d.rectangle([0, 0, W, 86], fill=NAVY)
+    d.text((10, 5), "THE WORLD IN ONE DAY · EVERY STORY DATED AND SOURCED", font=SANS_B(11), fill=GOLD)
+    d.text((10, 18), "Saturday 5 December 2026", font=SERIF_B(48), fill=(255, 255, 255))
+    d.text((W - 10 - d.textlength("33 STORIES", font=SERIF_B(24)), 16), "33 STORIES",
+           font=SERIF_B(24), fill=(255, 214, 120))
+    d.text((W - 10 - d.textlength("6 CONTINENTS · 13 PICTURED", font=SANS(11)), 44),
+           "6 CONTINENTS · 13 PICTURED", font=SANS(11), fill=(200, 210, 225))
+    d.text((W - 10 - d.textlength("ALL DATED 5 DEC · TIMES UTC", font=SANS(11)), 58),
+           "ALL DATED 5 DEC · TIMES UTC", font=SANS(11), fill=(200, 210, 225))
+    d.text((10, 69), "Hormuz tankers burn  ·  Reko Diq siege ends with 8 hostages dead  ·  Russia strikes Ukraine overnight",
            font=SERIF_I(13), fill=(215, 222, 232))
-    d.rectangle([0, 106, W, 109], fill=RED)
-    # ---- strip: DAY IN NUMBERS ----
-    d.text((10, 114), "SATURDAY", font=SANS_B(10), fill=RED)
-    d.text((10, 128), "IN NUMBERS", font=SANS_B(10), fill=RED)
-    d.text((10, 142), "ALL TIMES UTC", font=SANS(8), fill=GREY)
-    cw = (W - 110) / 6
+    d.rectangle([0, 86, W, 89], fill=RED)
+    # ---- strip: SATURDAY IN NUMBERS (winner frame: red label + circled story no.) ----
+    SY = 89
+    d.rectangle([0, SY, 100, SY + 52], fill=RED)
+    d.text((8, SY + 7), "SATURDAY", font=SANS_B(12), fill=(255, 255, 255))
+    d.text((8, SY + 23), "IN NUMBERS", font=SANS_B(12), fill=(255, 255, 255))
+    d.text((8, SY + 40), "ALL TIMES UTC", font=SANS(7), fill=(255, 200, 190))
+    cw = (W - 108) / 6
     for i, (num, lab, pn) in enumerate(STRIP):
-        cx = 112 + i * cw
-        d.line([cx, 114, cx, 158], fill=LINE, width=1)
-        fnum = SERIF_B(30 if len(num) < 4 else 22)
-        d.text((cx + 10, 112), num, font=fnum, fill=NAVY)
-        tw = d.textlength(num, font=fnum)
-        d.text((cx + 10 + tw + 3, 114), str(pn), font=SANS_B(9), fill=RED)
-        for j, ln in enumerate(wrap(d, lab, SANS(9), cw - 16)):
-            d.text((cx + 10, 140 + j * 11), ln, font=SANS(9), fill=GREY)
-    # ---- timeline (two rows of three) ----
-    d.rectangle([0, 164, W, 192], fill=TEAL)
-    d.text((10, 168), "THE DAY IN HOURS", font=SANS_B(10), fill=(255, 255, 255))
+        cx = 108 + i * cw
+        if i:
+            d.line([cx, SY + 4, cx, SY + 48], fill=LINE, width=1)
+        fnum = SERIF_B(28 if len(num) < 4 else 22)
+        d.text((cx + 26, SY + 2), num, font=fnum, fill=NAVY)
+        disc(d, cx + 13, SY + 13, pn, 9)
+        labs = wrap(d, lab, SANS(9), cw - 16)
+        assert len(labs) <= 2, ("strip label", num, labs)
+        for j, ln in enumerate(labs):
+            d.text((cx + 10, SY + 32 + j * 10), ln, font=SANS(9), fill=GREY)
+    # ---- timeline: THE DAY IN HOURS (kept from v1.1: 6 verified milestones) ----
+    TY = 143
+    d.rectangle([0, TY, W, TY + 20], fill=TEAL)
+    d.text((10, TY + 1), "THE DAY IN HOURS", font=SANS_B(9), fill=(255, 255, 255))
     for row in range(2):
         tx = 150 if row == 0 else 10
         for t, what in TIMELINE[row * 3:(row + 1) * 3]:
-            d.text((tx, 168 + row * 12), t, font=SANS_B(10), fill=(255, 214, 120))
-            tw = d.textlength(t, font=SANS_B(10))
-            d.text((tx + tw + 5, 168 + row * 12), what, font=SANS(10), fill=(255, 255, 255))
-            tx += tw + 5 + d.textlength(what, font=SANS(10)) + 18
-    # ---- big cards ----
+            d.text((tx, TY + 1 + row * 10), t, font=SANS_B(9), fill=(255, 214, 120))
+            tw = d.textlength(t, font=SANS_B(9))
+            d.text((tx + tw + 5, TY + 1 + row * 10), what, font=SANS(9), fill=(255, 255, 255))
+            tx += tw + 5 + d.textlength(what, font=SANS(9)) + 18
+    # ---- big cards (winner frame: label + scene + navy stat band + text) ----
     for i, s in enumerate(BIG):
-        draw_card_big(d, s, 6 + i * 341, 192, 330, 256)
+        draw_card_big(d, s, 6 + i * 340, 167, 332, 292)
     # ---- small cards (2 rows x 5) ----
     for r in range(2):
         for c in range(5):
             s = SMALL[r * 5 + c]
-            draw_card_small(d, s, 6 + c * 204, 452 + r * 154, 198, 150)
-    # ---- bottom band: map + ALSO ----
-    d.rectangle([0, 760, W, 778], fill=NAVY)
-    d.text((10, 764), "THE DAY ON THE MAP", font=SANS_B(11), fill=(255, 255, 255))
-    d.text((150, 766), "PINS 1\u201313 \u00b7 DOTS = ALSO", font=SANS(8), fill=(200, 210, 225))
-    d.text((362, 764), "ALSO ON SATURDAY 5 DECEMBER", font=SANS_B(11), fill=(255, 255, 255))
-    d.text((W - 10 - d.textlength("20 MORE STORIES \u00b7 ALL SOURCED", font=SANS(9)), 764),
-           "20 MORE STORIES \u00b7 ALL SOURCED", font=SANS(9), fill=(200, 210, 225))
-    draw_map(d, (6, 780, 352, 930))
-    # ALSO two columns, one line each (auto-shorten to fit)
+            draw_card_small(d, s, 6 + c * 203.6, 463 + r * 174, 197.6, 170)
+    # ---- bottom band: map + ALSO (winner frame) ----
+    d.rectangle([0, 811, W, 827], fill=NAVY)
+    d.text((10, 814), "WHERE IT HAPPENED", font=SANS_B(11), fill=(255, 255, 255))
+    d.text((168, 815), "PINS 1–13 · DOTS = ALSO", font=SANS(8), fill=(200, 210, 225))
+    d.text((356, 814), "ALSO ON SATURDAY 5 DECEMBER", font=SANS_B(11), fill=(255, 255, 255))
+    d.text((W - 10 - d.textlength("20 MORE STORIES · SOURCE IN BRACKETS · SQUARE = HOW SURE", font=SANS(9)), 814),
+           "20 MORE STORIES · SOURCE IN BRACKETS · SQUARE = HOW SURE", font=SANS(9), fill=(200, 210, 225))
+    draw_map(d, (6, 827, 346, 938))
+    # ALSO two columns, one line each (winner frame: tag square + number + source in brackets)
     cols = [ALSO[:10], ALSO[10:20]]  # v1.1: 20 ALSO -> 10/10 balanced columns (was 14/14 for 28)
     extra_split = [ALSO_EXTRA[:2], ALSO_EXTRA[2:]]
     for ci, col in enumerate(cols):
-        x = 362 + ci * 332
-        y = 782
+        x = 356 + ci * 331
+        y = 827
         items = [(a[0], a[1], a[2], a[3]) for a in col] + \
                 [(None, lab, txt, src) for (lab, txt, src) in extra_split[ci]]
         for (n, lab, txt, src) in items:
-            num = f"{n}  " if n else "    "
-            head = num + lab + " \u2014 "
+            tag = ALSO_TAG.get(n) if n else ("CONFIRMED" if lab == "CUBA" else None)
+            sq = 11 if tag else 0
+            if tag:
+                d.rectangle([x, y + 1, x + 7, y + 8], fill=TAGCOL[tag])
+            num = f"{n} " if n else ""
+            head = num + lab + " — "
+            hx = x + sq
             # shorten text until the whole line fits the column
             t = txt
-            while d.textlength(head + t + "  \u00b7  " + src, font=SANS(9)) > 326 and len(t) > 12:
-                t = t[:len(t) - 4].rstrip() + "\u2026"
-            assert "\u2026" not in t, ("ALSO line truncated", n, t)
-            d.text((x, y), head, font=SANS_B(9), fill=RED)
+            while d.textlength(head + t + " (" + src + ")", font=SANS(9)) > 331 - sq and len(t) > 12:
+                t = t[:len(t) - 4].rstrip() + "…"
+            assert "…" not in t, ("ALSO line truncated", n, t)
+            d.text((hx, y), head, font=SANS_B(9), fill=RED)
             hw = d.textlength(head, font=SANS_B(9))
-            d.text((x + hw, y), t, font=SANS(9), fill=INK)
+            d.text((hx + hw, y), t, font=SANS(9), fill=INK)
             tw = d.textlength(t, font=SANS(9))
-            d.text((x + hw + tw + 4, y), "\u00b7  " + src, font=SANS(9), fill=GREY)
-            y += 9.6
-    # ---- region tally line ----
-    d.text((10, 932), "EUROPE 4 \u00b7 AMERICAS 9 \u00b7 ASIA-PACIFIC 8 \u00b7 MIDDLE EAST 7 \u00b7 AFRICA 4 \u00b7 GLOBAL 1  =  33 STORIES",
-           font=SANS_B(10), fill=NAVY)
-    # ---- DATE CHECK ----
-    d.rectangle([0, 944, W, 998], fill=(255, 255, 255), outline=RED, width=1)
-    d.text((10, 947), "DATE CHECK \u2014 ", font=SANS_B(10), fill=RED)
-    dw = d.textlength("DATE CHECK \u2014 ", font=SANS_B(10))
-    lines = wrap(d, DATE_CHECK, SERIF(10), W - 20 - dw)
+            d.text((hx + hw + tw + 4, y), "(" + src + ")", font=SANS(9), fill=GREY)
+            y += 9.2
+    # ---- tally lines under map + ALSO ----
+    d.text((10, 943), "PINS 1–13 · 32 OF 33 STORIES PINNED", font=SANS_B(9), fill=NAVY)
+    d.text((356, 943), "EUROPE 4 · AMERICAS 9 · ASIA-PACIFIC 8 · MIDDLE EAST 7 · AFRICA 4 · GLOBAL 1  =  33 STORIES",
+           font=SANS_B(9), fill=NAVY)
+    # ---- DATE CHECK (text unchanged from v1.1) ----
+    d.rectangle([0, 964, W, 1004], fill=(255, 255, 255), outline=RED, width=1)
+    d.text((10, 967), "DATE CHECK — ", font=SANS_B(10), fill=RED)
+    dw = d.textlength("DATE CHECK — ", font=SANS_B(10))
+    lines = wrap(d, DATE_CHECK, SERIF(9), W - 20 - dw)
     assert len(lines) <= 4, lines
     for j, ln in enumerate(lines[:4]):
-        d.text((10 + (dw if j == 0 else 0), 947 + j * 13), ln, font=SERIF(10), fill=INK)
-    # ---- footer ----
-    d.text((10, 1002), "All 33 stories occurred or broke on Saturday 5 December 2026 (any time zone). Pictures drawn in code, not photos.",
-           font=SANS(9), fill=GREY)
-    d.text((10, 1013), "HOW SURE:  CONFIRMED 2+ outlets  \u00b7  OFFICIAL agency / data  \u00b7  REPORTED aid or local tally  \u00b7  CLAIM unverified",
-           font=SANS_B(8), fill=GREY)
+        d.text((10 + (dw if j == 0 else 0), 967 + j * 9), ln, font=SERIF(9), fill=INK)
+    # ---- footer: HOW SURE legend with winner-style tag pills ----
+    d.text((10, 1006), "All 33 stories occurred or broke on Saturday 5 December 2026 (any time zone). Pictures drawn in code, not photos.",
+           font=SANS(8), fill=GREY)
+    fx = 10
+    d.text((fx, 1014), "HOW SURE:", font=SANS_B(8), fill=GREY)
+    fx += d.textlength("HOW SURE:", font=SANS_B(8)) + 6
+    for tag, gloss in (("CONFIRMED", "2+ outlets"), ("OFFICIAL", "agency / data"),
+                       ("REPORTED", "aid or local tally"), ("CLAIM", "unverified")):
+        col = {"CONFIRMED": GREEN, "OFFICIAL": AMBER, "REPORTED": ORANGE, "CLAIM": PILL_CLAIM}[tag]
+        tf = SANS_B(7)
+        fw = d.textlength(tag, font=tf) + 8
+        d.rounded_rectangle([fx, 1013, fx + fw, 1013 + 10], radius=2, fill=col)
+        d.text((fx + 4, 1014), tag, font=tf, fill=(255, 255, 255))
+        fx += fw + 4
+        d.text((fx, 1014), gloss, font=SANS(8), fill=GREY)
+        fx += d.textlength(gloss, font=SANS(8)) + 12
     img.save(OUT, optimize=True)
     return OUT
 
