@@ -1048,22 +1048,26 @@ def render():
             tw = d.textlength(" " + t, font=SANS(12))
             d.text((hx + nw + lw + tw, y), " (" + src + ")", font=SANS(12), fill=GREY)
             y += 13.4
-    # ---- tally lines (no winner equivalent: squeezed into the winner's empty y936-943
+    # ---- tally line (no winner equivalent: squeezed into the winner's empty y936-943
     # gap at 8px; required by NI-N3/NI-N15) ----
-    d.text((10, 937), "PINS 1–13 · 36 OF 37 STORIES PINNED", font=SANS_B(8), fill=NAVY)
+    # v1.5: PINS caption under the map ("PINS 1–13 · 36 OF 37 STORIES PINNED") DELETED
+    # per user 19:18 — the map header at y756 already says "PINS 1–13 · DOTS = ALSO";
+    # the left strip under the map stays empty like the winner's y936-943 gap.
     d.text((356, 937), "EUROPE 6 · AMERICAS 9 · ASIA-PACIFIC 10 · MIDDLE EAST 7 · AFRICA 4 · GLOBAL 1 = 37 STORIES",
            font=SANS_B(8), fill=NAVY)
     # ---- DATE CHECK (winner frame: box y944-994, fill (255,250,240), red outline) ----
-    # v1.4: label 12px, body 11px (winner body is 12px, but 12px needs 4 lines at
-    # pitch 13 = 52px > the 50px box, and 3 lines would force dropping required
-    # items — 11px fits the full required text in 3 lines at pitch 12).
-    d.rectangle([9, 944, 1014, 994], fill=(255, 250, 240), outline=RED, width=1)
+    # v1.5: body SERIF(12), pitch 13 — measured wrap at 12px is still 3 lines
+    # (897.5/901.5/846.0 px vs 907.5 avail), NOT 4 as v1.4 feared, so no item is cut.
+    # Cap-height Serif 12 = 9px = winner body cap 9-10px. Box bottom extended 994->1000
+    # (uses the 994-1002 gap before the footer at y1002); top stays y944 so the box
+    # never touches the region tally at y937.
+    d.rectangle([9, 944, 1014, 1000], fill=(255, 250, 240), outline=RED, width=1)
     d.text((10, 948), "DATE CHECK — ", font=SANS_B(12), fill=RED)
     dw = d.textlength("DATE CHECK — ", font=SANS_B(12))
-    lines = wrap(d, DATE_CHECK, SERIF(11), W - 20 - dw)
+    lines = wrap(d, DATE_CHECK, SERIF(12), W - 20 - dw)
     assert len(lines) <= 4, lines
     for j, ln in enumerate(lines[:4]):
-        d.text((10 + (dw if j == 0 else 0), 948 + j * 12), ln, font=SERIF(11), fill=INK)
+        d.text((10 + (dw if j == 0 else 0), 948 + j * 13), ln, font=SERIF(12), fill=INK)
     # ---- footer: HOW SURE legend (single line) + winner wording right ----
     # v1.4 winner glyphs: "HOW SURE:" bold 12, pill text bold 11, gloss 12, right 12.
     fx = 10
