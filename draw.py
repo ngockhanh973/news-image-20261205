@@ -1275,7 +1275,11 @@ def draw_card_small(d, img, s, x, y, w, h):
     d.rounded_rectangle([x + 5, y + 8, x + 5 + _bw, y + 24], radius=3, fill=NAVY)
     disc(d, x + 18, y + 16, s["n"], 7, fill=(255, 255, 255), fsize=8, numfill=NAVY, outline=NAVY)
     d.text((x + 28, y + 13), place, font=SANS_B(11), fill=(255, 255, 255))
-    chip(d, x + w - 4, y + 11, cap, SANS_B(9))  # on the scene, top-right
+    # v1.9.2: winner ni1204 has a cap chip on only 2/10 small cards (#8 Sarov,
+    # #13 Sydney — the last card of each small row). The other 8 small cards
+    # have a bare scene. Keep the (red) chip only on #8 and #13.
+    if s["n"] in (8, 13):
+        chip(d, x + w - 4, y + 11, cap, SANS_B(9))  # on the scene, top-right
     by = y + 61
     d.rectangle([x + 1, by, x + w - 1, by + 19], fill=NAVY)
     pill(d, x + 5, by + 3, s["tag"], font=SANS_B(9))
