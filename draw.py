@@ -52,6 +52,19 @@ P13 lead headlines SERIF_B 23 -> 27 (cap 15 -> 18); #1/#3 shortened to stay 2 li
 P12 pins: no nudge change (P1 re-spread suffices; assert re-verifies separation).
 NI-N15 stays 40.5%: region tally is over ALL 37 stories, so pictured<->ALSO swaps
 cannot move it — only replacing a story could (P14, user decides).
+v1.6 LAYOUT (06/12, user feedback 19:36-19:39): scenes 35-40% of card height
+(big 85->89/252 = 35.3%, small 49->60/169 = 35.5%), H-gutters 8->10px (big
+w330, small w194), V-gutter row1->row2 0->10px (row2 y595), big->row1 gap 2->8px
+(big h258->252), masthead navy 0-89 -> 0-88 + red rule 90-92 -> 92-93 (2px,
+winner-exact), map (6,782,346,935) -> (6,778,346,940) h162 (+9, pins spread),
+bottom header 754 -> 764 (fills the y768-777 empty band), ALSO y776 -> 778
+pitch 13.4 -> 13.2, DATE CHECK red box border DELETED (winner has no box —
+the 1006px red lines at y944/y1000 were the "red line still there"; label is
+now a red chip + white text like the winner, and the LEFT OUT / CARRIED OVER
+body lines are red like the winner's). #2 headline shortened to stay 2 lines
+at the narrower 314px big text width ("REKO DIQ SIEGE: 8 HOSTAGES KILLED").
+Text tightened to fund the taller scenes (big: band 21, headline pitch 24,
+deck 15 kept, WHY +10; small: band 18, headline pitch 11, deck 14 kept).
 """
 import os
 from PIL import Image, ImageDraw, ImageFont
@@ -98,7 +111,7 @@ BIG = [
       src="IRGC VIA IRNA \u00b7 AP \u00b7 AFP", pin=(26.5, 56.3)),
  dict(n=2, region="ASIA-PACIFIC", field="War", tag="CONFIRMED",
       kicker="PAKISTAN \u00b7 SIEGE", art="rekodiq",
-      headline="REKO DIQ SIEGE ENDS: 8 HOSTAGES KILLED",
+      headline="REKO DIQ SIEGE: 8 HOSTAGES KILLED",
       deck="Baloch gunmen seized the camp; 8 dead \u2014 1 Australian, 2 S. African, 5 Pakistani; 7 gunmen killed.",
       why="WHY IT MATTERS  The largest undeveloped copper-gold mine.",
       src="GOVT OF PAKISTAN \u00b7 BARRICK \u00b7 BBC", pin=(29.1, 61.9)),
@@ -212,7 +225,12 @@ STRIP = [
 # below live on as dated stories (#15 Artex 04:22, #9 Gambia morning,
 # #2 Reko Diq 17:18, #5 Fort Hood 13:14 Texas, #24 Mangione 20:46,
 # #1 Hormuz evening) and are NOT rendered anywhere else.
-DATE_CHECK = ("Every story on this page happened, or was first reported, on Saturday 5 December 2026. "
+# v1.6 layout: seg1 (black, like winner's line 1) vs the rest (red, like the
+# winner's "Left out..." / "Carried over..." lines). DATE_CHECK keeps its name
+# for the render asserts; the body is drawn word-by-word so a line that straddles
+# the segment boundary colours each word correctly.
+DC_SEG1 = ("Every story on this page happened, or was first reported, on Saturday 5 December 2026. ")
+DATE_CHECK = (DC_SEG1 +
  "LEFT OUT AS OTHER DAYS\u2019 NEWS: Papua riots, 62 dead \u2014 Fri 4 Dec \u00b7 Tunisia boat, 23 dead \u2014 Fri 4 Dec \u00b7 "
  "Sarov blast, 5 dead \u2014 Thu 3 Dec \u00b7 US jobs \u22126,000 \u2014 Fri 4 Dec \u00b7 Bolton, 6 months \u2014 Fri 4 Dec \u00b7 "
  "India rate, 6% \u2014 Fri 4 Dec. NOT YET: Gambia result \u2014 Sun 6 Dec \u00b7 Fed decision \u2014 Wed 9 Dec \u00b7 "
@@ -897,31 +915,32 @@ def draw_map(d, box):
 
 # ---- layout ----
 def draw_card_big(d, s, x, y, w, h):
-    # v1.4 winner glyph sizes (card y156-414): label 16, scene 85, band 24,
-    # region 12, headline 27px/2 lines pitch 25 (starts y306 abs, v1.6 P13:
-    # 23 -> 27, cap 15 -> 18; #1/#3 headlines shortened to stay 2 lines),
-    # deck 14px/<=2 lines pitch 15, WHY 11+12, source 11, band stat 16 (15
-    # for #2 via band_size), chip 10, place 12.
+    # v1.4 winner glyph sizes (card y156-408): label 16, scene 89 (v1.6 layout:
+    # 35.3% of h252), band 21, region 12, headline 27px/2 lines pitch 24
+    # (starts y304 abs; v1.6 P13: 23 -> 27, cap 15 -> 18; #1/#3 headlines
+    # shortened to stay 2 lines, #2 shortened in v1.6 layout for the 314px
+    # text width), deck 14px/<=2 lines pitch 15, WHY 11+12, source 11,
+    # band stat 16 (15 for #2 via band_size), chip 10, place 12.
     place, stat, cap = CARD_META[s["n"]]
     d.rectangle([x, y, x + w, y + h], fill=CARD, outline=LINE, width=1)
     disc(d, x + 11, y + 8, s["n"], 8, fsize=9)
     d.text((x + 26, y + 3), place, font=SANS_B(12), fill=NAVY)
     sy = y + 16
-    ART[s["art"]](d, x + 1, sy, x + w - 1, sy + 85)
+    ART[s["art"]](d, x + 1, sy, x + w - 1, sy + 89)
     chip(d, x + w - 4, sy + 2, cap, SANS_B(10))  # winner: chip top-right of scene
-    by = sy + 85
-    d.rectangle([x + 1, by, x + w - 1, by + 24], fill=NAVY)
+    by = sy + 89
+    d.rectangle([x + 1, by, x + w - 1, by + 21], fill=NAVY)
     pill(d, x + 6, by + 5, s["tag"])
     bfs = band_size(d, stat, s["tag"], w, True)
     sw = d.textlength(stat, font=SANS_B(bfs))
     d.text((x + w - 6 - sw, by + 2), stat, font=SANS_B(bfs), fill=(255, 214, 120))
     cy = by + 26
     d.text((x + 8, cy), s["region"] + " · " + s["field"].upper(), font=SANS_B(12), fill=RED)
-    cy += 13
-    cy += 10  # winner headline starts y306 on a y156 card
+    cy += 12
+    cy += 5  # winner headline starts y306 on a y156 card
     for ln in wrap(d, s["headline"], SERIF_B(27), w - 16):
         d.text((x + 8, cy), ln, font=SERIF_B(27), fill=INK)
-        cy += 25
+        cy += 24
     cy += 2
     for ln in wrap(d, s["deck"], SERIF(14), w - 16)[:2]:
         d.text((x + 8, cy), ln, font=SERIF(14), fill=(40, 40, 40))
@@ -932,38 +951,37 @@ def draw_card_big(d, s, x, y, w, h):
     ww = d.textlength(wl, font=SANS_B(11))
     rest = s["why"][len(wl):] if s["why"].startswith(wl) else s["why"]
     d.text((x + 8 + ww, cy), rest, font=SERIF(12), fill=(40, 40, 40))
-    cy += 12
+    cy += 10
     d.text((x + 8, cy), s["src"], font=SANS(11), fill=GREY)
     assert cy + 10 <= y + h, ("big card overflow", s["n"], cy, y + h)
 
 def draw_card_small(d, s, x, y, w, h):
-    # v1.4 winner glyph sizes (card h167): label 13, scene 49, band 20,
-    # region 11, headline 13px/2 lines pitch 14, deck 12px/<=2 lines pitch 14,
-    # source 11, band stat 12, chip 9, place 11, pill 9.
+    # v1.4 winner glyph sizes (card h169): label 13, scene 60 (v1.6 layout:
+    # 35.5% of h169), band 18, region 11, headline 13px/2 lines pitch 11
+    # (caps-only, 3px gap), deck 12px/<=2 lines pitch 14, source 11,
+    # band stat 12, chip 9, place 11, pill 9.
     place, stat, cap = CARD_META[s["n"]]
     d.rectangle([x, y, x + w, y + h], fill=CARD, outline=LINE, width=1)
     disc(d, x + 8, y + 6, s["n"], 6, fsize=8)
     d.text((x + 18, y + 1), place, font=SANS_B(11), fill=NAVY)
     sy = y + 13
-    ART[s["art"]](d, x + 1, sy, x + w - 1, sy + 49)
+    ART[s["art"]](d, x + 1, sy, x + w - 1, sy + 60)
     chip(d, x + w - 4, sy + 2, cap, SANS_B(9))  # winner: chip top-right of scene
-    by = sy + 49
-    d.rectangle([x + 1, by, x + w - 1, by + 20], fill=NAVY)
+    by = sy + 60
+    d.rectangle([x + 1, by, x + w - 1, by + 18], fill=NAVY)
     pill(d, x + 5, by + 4, s["tag"], font=SANS_B(9))
     bfs = band_size(d, stat, s["tag"], w, False)
     sw = d.textlength(stat, font=SANS_B(bfs))
     d.text((x + w - 5 - sw, by + 3), stat, font=SANS_B(bfs), fill=(255, 214, 120))
     cy = by + 26
     d.text((x + 7, cy), s["region"] + " · " + s["field"].upper(), font=SANS_B(11), fill=RED)
-    cy += 11
+    cy += 9
     for ln in wrap(d, s["headline"], SERIF_B(13), w - 14)[:2]:
         d.text((x + 7, cy), ln, font=SERIF_B(13), fill=INK)
-        cy += 14
-    cy += 1
+        cy += 11
     for ln in wrap(d, s["deck"], SERIF(12), w - 14)[:2]:
         d.text((x + 7, cy), ln, font=SERIF(12), fill=(40, 40, 40))
         cy += 14
-    cy += 1
     d.text((x + 7, cy), s["src"], font=SANS(11), fill=GREY)
     assert cy + 9 <= y + h, ("small card overflow", s["n"], cy, y + h)
 
@@ -1025,17 +1043,19 @@ def render():
     pinned = sum(1 for s in pictured if s.get("pin")) + sum(1 for a in ALSO if a[4])
     assert pinned >= 30, pinned  # >=80% of 37 stories pinned (actual 36/37; only Bitcoin #17 has no pin)
     # pin separation (NI-I6): numbered pins >16 px apart, pin-dot >11, dot-dot >6
+    # v1.6 layout: map box is (6,778,346,940), h162 (was 153) — y-scale 1.055 ->
+    # 1.117 px/deg; NUDGEs unchanged, the assert re-verifies every separation.
     _pts = []
     for s in pictured:
         if s.get("pin") is None:  # v1.6: #17 Bitcoin has no pin
             continue
-        cx, cy = project(s["pin"][1], s["pin"][0], (6, 782, 346, 935))
+        cx, cy = project(s["pin"][1], s["pin"][0], (6, 778, 346, 940))
         dx, dy = NUDGE.get(s["n"], (0, 0))
         _pts.append((s["n"], cx + dx, cy + dy, 8))
     for (n, _lab, _t, _s, pin) in ALSO:
         if pin is None:
             continue
-        cx, cy = project(pin[1], pin[0], (6, 782, 346, 935))
+        cx, cy = project(pin[1], pin[0], (6, 778, 346, 940))
         dx, dy = NUDGE.get(n, (0, 0))
         _pts.append((n, cx + dx, cy + dy, 3))
     for i in range(len(_pts)):
@@ -1046,22 +1066,22 @@ def render():
     for s in BIG + SMALL:
         place, stat, cap = CARD_META[s["n"]]
         assert place and stat and cap, s["n"]
-        bw = 332 if s in BIG else 196
+        bw = 330 if s in BIG else 194  # v1.6 layout: H-gutters 8 -> 10px
         bfs = band_size(dd, stat, s["tag"], bw, s in BIG)  # v1.6 P10 fit rule
         pf = SANS_B(9)  # v1.4: pills 9px on both card sizes
         assert (dd.textlength(stat, font=SANS_B(bfs)) + dd.textlength(s["tag"], font=pf) + 26) <= bw, ("stat band", s["n"])
         cf = SANS_B(10) if s in BIG else SANS_B(9)  # v1.4 winner chips
         assert dd.textlength(cap, font=cf) + 12 <= bw - 8, ("chip", s["n"])
     for s in BIG:
-        assert len(wrap(dd, s["headline"], SERIF_B(27), 316)) <= 2, s["n"]  # v1.6 P13
-        assert len(wrap(dd, s["deck"], SERIF(14), 316)) <= 2, s["n"]  # v1.4 winner shape: <=2
+        assert len(wrap(dd, s["headline"], SERIF_B(27), 314)) <= 2, s["n"]  # v1.6 P13
+        assert len(wrap(dd, s["deck"], SERIF(14), 314)) <= 2, s["n"]  # v1.4 winner shape: <=2
         wl = "WHY IT MATTERS  "
         assert s["why"].startswith(wl), s["n"]
         assert dd.textlength(wl, font=SANS_B(11)) + \
-            dd.textlength(s["why"][len(wl):], font=SERIF(12)) <= 316, ("why", s["n"])
+            dd.textlength(s["why"][len(wl):], font=SERIF(12)) <= 314, ("why", s["n"])
     for s in SMALL:
-        assert len(wrap(dd, s["headline"], SERIF_B(13), 182)) <= 2, s["n"]  # v1.4: headline 13px
-        assert len(wrap(dd, s["deck"], SERIF(12), 182)) <= 2, s["n"]  # v1.4 winner shape: <=2
+        assert len(wrap(dd, s["headline"], SERIF_B(13), 180)) <= 2, s["n"]  # v1.4: headline 13px
+        assert len(wrap(dd, s["deck"], SERIF(12), 180)) <= 2, s["n"]  # v1.4 winner shape: <=2
     for num, lab, pn in STRIP:
         assert len(wrap(dd, lab, SANS(9), (W - 108) / 6 - 16)) <= 2, ("strip", num)
     rendered = "".join(s["headline"] + s["deck"] + s.get("why", "") + s["src"] for s in BIG + SMALL)
@@ -1071,12 +1091,14 @@ def render():
 
     img = Image.new("RGB", (W, H), PAPER)
     d = ImageDraw.Draw(img)
-    # ---- masthead (winner frame: navy 0-89 + red rule 90-92; "37 stories" WHITE) ----
+    # ---- masthead (winner frame: navy 0-88 + red rule 92-93; "37 stories" WHITE) ----
+    # v1.6 layout: navy 0-89 -> 0-88, rule 90-92 (3px) -> 92-93 (2px) — winner-exact
+    # (winner navy ends y88, red rule y92-93, 3px paper gap 89-91).
     # v1.4 winner glyphs (PIL cap-height, see builder log): date serif bold 48 at
     # y13 (glyphs y23-65, as winner); "37" serif bold 30 at y12 + " stories" 34
     # at y8 (shared baseline 39, glyphs y18-39, x-height 16 as winner);
     # sub-lines sans 12 at y44/58.
-    d.rectangle([0, 0, W, 89], fill=NAVY)
+    d.rectangle([0, 0, W, 88], fill=NAVY)
     d.text((10, 5), "THE WORLD IN ONE DAY · EVERY STORY DATED AND SOURCED", font=SANS_B(11), fill=GOLD)
     d.text((10, 13), "Saturday 5 December 2026", font=SERIF_B(48), fill=(255, 255, 255))
     _w37 = d.textlength("37", font=SERIF_B(30))
@@ -1090,7 +1112,7 @@ def render():
            "ALL DATED 5 DEC · TIMES UTC", font=SANS(12), fill=GOLD)
     d.text((10, 66), "Hormuz tankers burn  ·  Reko Diq siege ends with 8 hostages dead  ·  Russia strikes Ukraine overnight",
            font=SERIF_I(16), fill=(215, 222, 232))
-    d.rectangle([0, 90, W, 92], fill=RED)
+    d.rectangle([0, 92, W, 93], fill=RED)
     # ---- strip: SATURDAY IN NUMBERS (winner frame: red label + circled story no.) ----
     SY = 96
     d.rectangle([0, SY, 100, SY + 56], fill=RED)
@@ -1114,28 +1136,31 @@ def render():
             d.text((cx + 10, SY + 38 + j * 10), ln, font=SANS(9), fill=GREY)
     # ---- v1.3: NO TIMELINE. Winner has no "day in hours" strip; the 6 milestones
     # live on as dated stories (#15, #9, #2, #5, #24, #1). Space goes to map + scenes.
-    # ---- big cards (winner frame: y156 h258, x 6/346/686 w332) ----
+    # ---- big cards (v1.6 layout: y156 h252, x 6/346/686 w330, H-gutter 10px) ----
     for i, s in enumerate(BIG):
-        draw_card_big(d, s, 6 + i * 340, 156, 332, 258)
-    # ---- small cards (2 rows x 5; winner frame: y416/583 h167, x 6/210/414/618/822 w196) ----
+        draw_card_big(d, s, 6 + i * 340, 156, 330, 252)
+    # ---- small cards (2 rows x 5; v1.6 layout: y416/595 h169, x 6/210/414/618/822 w194,
+    # H-gutter 10px, V-gutter row1->row2 10px; big->row1 gap 8px) ----
     for r in range(2):
         for c in range(5):
             s = SMALL[r * 5 + c]
-            draw_card_small(d, s, 6 + c * 204, 416 + r * 167, 196, 167)
+            draw_card_small(d, s, 6 + c * 204, 416 + r * 179, 194, 169)
     # ---- bottom band: map + ALSO (winner frame; NO navy header bar) ----
-    d.text((10, 754), "WHERE IT HAPPENED", font=SANS_B(13), fill=RED)
-    d.text((168, 756), "PINS 1–13 · DOTS = ALSO", font=SANS(13), fill=GREY)
-    d.text((356, 754), "ALSO ON SATURDAY 5 DECEMBER", font=SANS_B(13), fill=RED)
-    d.text((W - 10 - d.textlength("24 MORE STORIES · SOURCE IN BRACKETS · SQUARE = HOW SURE", font=SANS(12)), 755),
+    # v1.6 layout: header y754 -> 764 (row2 now ends y764; the old y768-777 empty
+    # band is filled by the header + the taller map below it).
+    d.text((10, 764), "WHERE IT HAPPENED", font=SANS_B(13), fill=RED)
+    d.text((168, 766), "PINS 1–13 · DOTS = ALSO", font=SANS(13), fill=GREY)
+    d.text((356, 764), "ALSO ON SATURDAY 5 DECEMBER", font=SANS_B(13), fill=RED)
+    d.text((W - 10 - d.textlength("24 MORE STORIES · SOURCE IN BRACKETS · SQUARE = HOW SURE", font=SANS(12)), 765),
            "24 MORE STORIES · SOURCE IN BRACKETS · SQUARE = HOW SURE", font=SANS(12), fill=GREY)
-    draw_map(d, (6, 782, 346, 935))
-    # ALSO two columns x 12 rows, pitch 13.4 from y776 (winner frame: square + navy
+    draw_map(d, (6, 778, 346, 940))  # v1.6 layout: h162 (was 153), top 778 = ALSO start
+    # ALSO two columns x 12 rows, pitch 13.2 from y778 (winner frame: square + navy
     # number + red label + text + (source), 12px, NO " — " separator). v1.4: every
     # one-liner hand-trimmed to fit 331px at 12px — no "…" truncation allowed.
     cols = [ALSO[:12], ALSO[12:24]]
     for ci, col in enumerate(cols):
         x = 356 + ci * 331
-        y = 776
+        y = 778
         for (n, lab, txt, src, _pin) in col:
             tag = ALSO_TAG[n]
             d.rectangle([x, y + 1, x + 7, y + 8], fill=TAGCOL[tag])
@@ -1152,7 +1177,7 @@ def render():
             d.text((hx + nw + lw, y), " " + t, font=SANS(12), fill=INK)
             tw = d.textlength(" " + t, font=SANS(12))
             d.text((hx + nw + lw + tw, y), " (" + src + ")", font=SANS(12), fill=GREY)
-            y += 13.4
+            y += 13.2
     # ---- tally line (no winner equivalent: squeezed into the winner's empty y936-943
     # gap at 8px; required by NI-N3/NI-N15) ----
     # v1.5: PINS caption under the map ("PINS 1–13 · 36 OF 37 STORIES PINNED") DELETED
@@ -1160,19 +1185,32 @@ def render():
     # the left strip under the map stays empty like the winner's y936-943 gap.
     d.text((356, 937), "EUROPE 6 · AMERICAS 9 · ASIA-PACIFIC 10 · MIDDLE EAST 7 · AFRICA 4 · GLOBAL 1 = 37 STORIES",
            font=SANS_B(8), fill=NAVY)
-    # ---- DATE CHECK (winner frame: box y944-994, fill (255,250,240), red outline) ----
-    # v1.5: body SERIF(12), pitch 13 — measured wrap at 12px is still 3 lines
-    # (897.5/901.5/846.0 px vs 907.5 avail), NOT 4 as v1.4 feared, so no item is cut.
-    # Cap-height Serif 12 = 9px = winner body cap 9-10px. Box bottom extended 994->1000
-    # (uses the 994-1002 gap before the footer at y1002); top stays y944 so the box
-    # never touches the region tally at y937.
-    d.rectangle([9, 944, 1014, 1000], fill=(255, 250, 240), outline=RED, width=1)
-    d.text((10, 948), "DATE CHECK — ", font=SANS_B(12), fill=RED)
-    dw = d.textlength("DATE CHECK — ", font=SANS_B(12))
-    lines = wrap(d, DATE_CHECK, SERIF(12), W - 20 - dw)
+    # ---- DATE CHECK (winner frame: NO box border — winner has none; the red
+    # label is a solid chip + white text, body line 1 black, LEFT OUT / CARRIED
+    # OVER lines red) ----
+    # v1.6 layout: the red box outline (top y944 + bottom y1000, 1006px each) is
+    # DELETED — pixel scan of the winner shows no full-width red rows at y940-1010
+    # (only the label chip x16-102 y949-963 + red text); those two lines were the
+    # "dòng gạch đỏ kia vẫn còn". Body SERIF(12), pitch 13 — wrap at 12px is
+    # still 3 lines (897.5/901.5/846.0 px vs 910.2 avail), NOT 4, so no item is cut.
+    # Cap-height Serif 12 = 9px = winner body cap 9-10px.
+    _lab = "DATE CHECK"
+    _chipw = d.textlength(_lab, font=SANS_B(12)) + 10
+    d.rounded_rectangle([10, 948, 10 + _chipw, 948 + 14], radius=3, fill=RED)
+    d.text((15, 950), _lab, font=SANS_B(12), fill=(255, 255, 255))
+    _bx = 10 + _chipw + 6
+    lines = wrap(d, DATE_CHECK, SERIF(12), W - 20 - (_chipw + 6))
     assert len(lines) <= 4, lines
+    _off = 0  # char offset of the current word in DATE_CHECK; each word is
+    # followed by exactly one space in the source string, so the per-word
+    # +1 below keeps _off exact across line breaks (no extra +1 per line).
     for j, ln in enumerate(lines[:4]):
-        d.text((10 + (dw if j == 0 else 0), 948 + j * 13), ln, font=SERIF(12), fill=INK)
+        _x = _bx if j == 0 else 10
+        for _wd in ln.split(" "):
+            _col = RED if _off >= len(DC_SEG1) else INK
+            d.text((_x, 948 + j * 13), _wd, font=SERIF(12), fill=_col)
+            _x += d.textlength(_wd + " ", font=SERIF(12))
+            _off += len(_wd) + 1
     # ---- footer: HOW SURE legend (single line) + winner wording right ----
     # v1.4 winner glyphs: "HOW SURE:" bold 12, pill text bold 11, gloss 12, right 12.
     fx = 10
