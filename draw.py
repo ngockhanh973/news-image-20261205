@@ -36,11 +36,12 @@ NUMBERS REGISTRY (1 number per event; sources in ni1205-research.md; used verbat
 #  3px (y91-93); deck (215,222,232) -> (232,232,216). Strip rebuilt: white box
 #  (102,100,1013,145), red box (10,99,101,146) 2 lines (no ALL TIMES UTC),
 #  numbers SERIF_B(24) (24,32,54) no stroke, disc RIGHT of number r10, labels
-#  sentence-case SANS(9) 1 line at y131, no dividers. Cards: scene at card top
+#  sentence-case SANS_B(11) 1 line at SY+33, dividers at x254/406/558/710/862.
+#  Cards: header bar at card top (big: red line y+1..y+3 + navy y+5..y+28;
 #  (big 106px, small 60px) + navy scrim (white disc + white place on scene),
 #  chip bottom-right of scene (navy fill, white outline), band big 23/small 20,
 #  stat gold (240,208,120), big headline 27 pitch 25 (guard: cap stays 18px,
-#  winner is 24px/cap 16), big deck 13 pitch 18, small headline 13 pitch 17,
+#  winner is 24px/cap 16), big deck 13 pitch 15, small headline 13 pitch 17,
 #  small deck 12 pitch 14, sources prefixed "Sat 5 Dec · " (big) / "Sat · "
 #  (small). Big cards y151 h262; small rows y418/y591 h169. Map NARROWER
 #  (6,774,258,936), pins TAG-COLOURED (no ALSO dots), ALSO cols x275/x646
@@ -53,6 +54,43 @@ NUMBERS REGISTRY (1 number per event; sources in ni1205-research.md; used verbat
 #  CLAIM + winner glosses, y1000-1013. FIX 3: #36 Man Utd bus (EU, REPORTED)
 #  -> India AAP 45/52 Punjab polls (APAC, REPORTED): NA+EU 15/37 (40.5%) ->
 #  14/37 (37.8%); tally EUROPE 5, ASIA-PACIFIC 11; pin Patiala (30.34,76.38).
+# v1.8 (06/12, user feedback on v1.7 + colour audit + scene pass): 6 fixes, all
+#  measured on winner ni1204 with PIL before coding (see builder log).
+#  FIX 1: DELETE the ALSO tally line (275,937) — winner has NO region-count line
+#   between ALSO and DATE CHECK. DATE CHECK does NOT move: winner DC top border
+#   is y944, identical to v1.7 (terra rows 944/945 + 994/995 both). After delete,
+#   ALSO last ink y931 -> DC border y944 = 13px gap (winner 934 -> 944 = 10px;
+#   3px is last-row descenders, not a layout offset).
+#  FIX 2: strip labels SANS_B(9) -> SANS_B(11) at SY+33 (ink top y131, height
+#   ~9px = winner; SANS_B(12) overflows 2 labels: 146.7/148.7px > cell 141.8).
+#   Labels recolour GREY -> STRIP_LABEL (48,48,48): winner label ink is neutral
+#   dark (mean (83,82,84)), NOT navy — only the NUMBERS are navy (NAVY_STRIP).
+#  FIX 3: 5 vertical strip dividers, 1px, at x254/406/558/710/862, y105-140,
+#   colour STRIP_DIV (210,209,199) — winner-measured (36 grey px/48 rows each).
+#  FIX 4: solid navy header BAR on every card (winner pattern): big red line
+#   y152-154 + bar y156-179, small bar y+1..y+20 (no red line — winner smalls
+#   have none); white disc + white bold title move INTO the bar; the cap chip
+#   moves into the bar right as a PILL_RED pill (no white outline); scenes
+#   shift down (big 77px: y+29..y+105; small 40px: y+21..y+60); band/region/
+#   headline/deck/WHY/source stay at v1.7 y. Small bar fit: 4 cards need
+#   shorter text — #4 cap "58 VEHICLES", #10 place "PLATEAU", #16 place
+#   "BAY AREA", #17 place "MARKETS" (SMALL_BAR overrides; facts kept).
+#  FIX 5: colour audit — region GREY -> REGION_RED (150,68,68) ALL cards (v1.7
+#   "region RED -> GREY" was WRONG: winner regions are muted red, big1 mean
+#   (149,75,73)); headlines INK -> HEADLINE (20,30,60) navy-dark; decks
+#   (40,40,40) -> DECK (48,48,48); WHY prefix RED -> WHY_RED (176,52,44);
+#   ALSO/map headers RED -> HEADER_RED (160,48,56); DC body (40,40,40) ->
+#   DC_BODY (24,32,40) navy-dark; masthead GOLD (210,175,105) -> (225,200,130).
+#   KEPT (winner-measured): strip red box + DC chip RED (193,40,48), DC labels
+#   DC_RED (150,58,58), sources/gloss/right-notes GREY (90,88,82), ALSO text
+#   INK, footer pills TAGCOL, ticker (232,232,216).
+#  FIX 6: scenes must read at 300px + no exact-flat colour >12% of a scene
+#   (winner exact top-1: bigs 9.9/4.2/8.6, smalls <=15.2; the bucket-16 form
+#   of the gate FAILS THE WINNER ITSELF at 25-48%, so exact-colour is the
+#   metric). Flat fills broken into gradients/3-shade cycles: Hormuz sea,
+#   Ukraine city, Fujian tunnel (+bigger flames), MI6 towers, Nigeria ground,
+#   Saudi towers. Scenes otherwise kept — v1.7 already matches/beats winner
+#   on saturation (big1 0.522 vs 0.423) and contrast (0.228 vs 0.180).
 BANNED NUMBERS (other days' news — never printed as 05/12 facts): Papua 62, Tunisia 23,
 Sarov 5, US jobs -6,000, Bolton 6 months, RBI 6%, Lagarde WEF, Tuam 21, Ebola, FAA stop.
 DATE CHECK (printed on page): every story happened or was first reported Sat 5 Dec 2026.
@@ -104,7 +142,7 @@ CARD = (254, 253, 247)     # card background (near-white)
 INK = (26, 26, 26)
 GREY = (90, 88, 82)
 RED = (193, 40, 48)        # kicker / accents / pins / chips
-GOLD = (210, 175, 105)     # masthead kicker + sub-lines
+GOLD = (225, 200, 130)     # v1.8: winner masthead kicker gold (bright-px mean (224,203,153); was (210,175,105))
 LINE = (200, 192, 172)
 GREEN = (45, 124, 61)      # CONFIRMED pill
 AMBER = (26, 92, 122)      # OFFICIAL pill (steel blue, sampled)
@@ -114,10 +152,23 @@ MAP_OCEAN = (213, 229, 242) # winner map: pale blue sea
 MAP_LAND = (202, 209, 180)  # winner map: sage-green land
 NAVY_STRIP = (24, 32, 54)   # v1.7: winner strip numbers (measured modal)
 GOLD_STAT = (240, 208, 120) # v1.7: winner band stat gold (measured modal)
-DC_BODY = (40, 40, 40)      # v1.7: winner DATE CHECK body (measured modal)
+DC_BODY = (24, 32, 40)      # v1.8: winner DATE CHECK body navy-dark (was (40,40,40) — parent Fix 5c)
 DC_RED = (150, 58, 58)      # v1.7: winner DATE CHECK label red, muted
 TERRA = (186, 101, 96)      # v1.7: winner DATE CHECK border terracotta
 DC_BG = (255, 250, 240)     # v1.7: winner DATE CHECK pale box background
+
+# v1.8 colours (all measured on winner ni1204, see builder log §0):
+REGION_RED = (150, 68, 68)  # Fix 5a: region/category line, muted red, ALL cards (was GREY — v1.7 was WRONG;
+                            # winner big1 mean (149,75,73); core redness 82 >= 80 gate; per-card hue varies
+                            # on winner (big2 purple, small9 brown) but blanket muted red is the user call)
+HEADLINE = (20, 30, 60)     # Fix 5b: headlines navy-dark (was INK (26,26,26); winner B-R >= 20)
+DECK = (48, 48, 48)         # Fix 5c: deck grey (was (40,40,40); winner ~(48,48,48))
+WHY_RED = (176, 52, 44)     # Fix 5c: WHY IT MATTERS prefix, muted (was bright RED (193,40,48))
+HEADER_RED = (160, 48, 56)  # Fix 5c: ALSO + map headers, muted (was bright RED)
+PILL_RED = (182, 40, 34)    # Fix 4: header-bar pill fill (winner bar pills c2/c3 modal ~(182,40,34))
+REDLINE = (178, 52, 48)     # Fix 4: big-card red line y152-154 (winner x20-200 modal (179,53,45))
+STRIP_LABEL = (48, 48, 48)  # Fix 5c: strip labels neutral dark (winner label ink mean (83,82,84), NOT navy)
+STRIP_DIV = (210, 209, 199) # Fix 3: strip divider grey (winner modal (208-211,207-211,197-199))
 
 FD = "/usr/share/fonts/truetype/liberation/"
 def F(name, size):
@@ -131,7 +182,7 @@ SANS = lambda s: F("LiberationSans-Regular.ttf", s)
 
 # ---- story data: n, region, field, tag, kicker, headline, deck, source, art, pin ----
 # tag counts asserted at render: CLAIM 1, OFFICIAL 7, CONFIRMED 12, REPORTED 17 = 37.
-# region tally asserted: AMERICAS 9, ASIA-PACIFIC 10, EUROPE 6, MIDDLE EAST 7, AFRICA 4, GLOBAL 1 = 37.
+# region tally asserted: AMERICAS 9, ASIA-PACIFIC 11, EUROPE 5, MIDDLE EAST 7, AFRICA 4, GLOBAL 1 = 37.
 BIG = [
  dict(n=1, region="MIDDLE EAST", field="War", tag="CLAIM",
       kicker="HORMUZ \u00b7 IRAN WAR", art="hormuz",
@@ -340,7 +391,7 @@ CARD_META = {
 #  OFFICIAL 4 (20 S. Sudan, 21 Hegseth, 22 Guterres, 23 Pakistan),
 #  REPORTED 14 (6 F-16, 15 Artex, 18 AfD, 24 Mangione,
 #   26 Japan, 27 NZ, 29 Channel, 30 ICE, 31 Abby Choi, 32 Eisenkot,
-#   33 N. Korea, 34 Vatican, 35 Japan same-sex, 36 Man Utd).
+#   33 N. Korea, 34 Vatican, 35 Japan same-sex, 36 India AAP).
 ALSO_TAG = {6: "REPORTED", 13: "CONFIRMED", 14: "CONFIRMED", 15: "REPORTED",
             18: "REPORTED", 19: "CONFIRMED", 20: "OFFICIAL", 21: "OFFICIAL",
             22: "OFFICIAL", 23: "OFFICIAL", 24: "REPORTED", 25: "CONFIRMED",
@@ -372,15 +423,16 @@ def band_size(d, stat, tag, bw, big):
             return fs
     return 14 if big else 10
 
-def chip(d, x1, y, text, font, bg=NAVY):  # v1.7: winner chips are dark navy with
-    # a thin white outline, bottom-right of the scene (was red, top-right).
+def chip(d, x1, y, text, font, bg=PILL_RED):  # v1.8: winner bar pill — muted red
+    # fill, NO white outline, right-aligned inside the navy header bar (was navy
+    # + white outline, bottom-right of the scene). 13px tall, white bold text.
     w = d.textlength(text, font=font) + 12
-    d.rounded_rectangle([x1 - w, y, x1, y + 13], radius=3, fill=bg, outline=(255, 255, 255), width=1)
+    d.rounded_rectangle([x1 - w, y, x1, y + 13], radius=3, fill=bg)
     d.text((x1 - w + 6, y + 2), text, font=font, fill=(255, 255, 255))
 
-def scrim(img, x, y, w, h, alpha=115):
-    # v1.7: translucent navy strip over the top of a scene so the white disc +
-    # place label stay readable on light scenes (winner scenes are dark-topped).
+def scrim(img, x, y, w, h, alpha=115):  # v1.8: UNUSED — headers moved into navy
+    # bars, so nothing sits on the scene tops any more. Kept one version so a
+    # future scene that needs a legibility strip can call it back.
     ov = Image.new("RGBA", (w, h), (20, 34, 61, alpha))
     img.paste(ov, (x, y), ov)
 
@@ -394,8 +446,9 @@ def art_hormuz(d, x0, y0, x1, y1):
     d.rectangle([x0, y0 + hh * 0.44, x1, y0 + hh * 0.56], fill=(232, 172, 108))
     d.rectangle([x0 + w * 0.54, y0 + hh * 0.46, x0 + w * 0.72, y0 + hh * 0.54], fill=(122, 112, 106))
     d.rectangle([x0 + w * 0.61, y0 + hh * 0.40, x0 + w * 0.66, y0 + hh * 0.46], fill=(122, 112, 106))
-    # sea + wave highlights
-    d.rectangle([x0, y0 + hh * 0.55, x1, y1], fill=(13, 52, 74))
+    # sea + wave highlights (v1.8 Fix 6: gradient, not one flat fill — the flat
+    # (13,52,74) sea was 15.2% of the scene, over the 12% exact-flat gate)
+    sky(d, (x0, y0 + hh * 0.55, x1, y1), (13, 52, 74), (9, 38, 56))
     for wy in (0.62, 0.72, 0.84):
         yy = y0 + hh * wy
         for k in range(6):
@@ -420,8 +473,8 @@ def art_hormuz(d, x0, y0, x1, y1):
     d.polygon([(x0 + w * 0.70, y0 + hh * 0.54), (x0 + w * 0.73, y0 + hh * 0.68),
                (x0 + w * 0.75, y0 + hh * 0.68), (x0 + w * 0.77, y0 + hh * 0.56)], fill=(240, 110, 26))
     d.ellipse([x0 + w * 0.68, y0 + hh * 0.24, x0 + w * 0.78, y0 + hh * 0.44], fill=(140, 140, 138))
-    # foreground: dark sea band + glint
-    d.rectangle([x0, y0 + hh * 0.88, x1, y1], fill=(9, 38, 56))
+    # foreground: dark sea band + glint (v1.8 Fix 6: gradient, not flat (9,38,56))
+    sky(d, (x0, y0 + hh * 0.88, x1, y1), (9, 38, 56), (7, 30, 46))
     for k in range(4):
         yy = y0 + hh * (0.90 + k * 0.03)
         d.line([x0 + w * (0.10 + k * 0.02), yy, x0 + w * (0.20 + k * 0.02), yy], fill=(120, 170, 195), width=2)
@@ -511,21 +564,26 @@ def art_ukraine(d, x0, y0, x1, y1):
     for bx, bw, bh in ((0.02, 0.12, 0.22), (0.18, 0.10, 0.28), (0.32, 0.14, 0.18), (0.50, 0.09, 0.25)):
         d.rectangle([x0 + w * bx, y1 - hh * 0.30 - hh * bh, x0 + w * (bx + bw), y1 - hh * 0.30],
                     fill=(60, 80, 120))
-    # city silhouette with lit windows
-    for bx, bw, bh in ((0.0, 0.13, 0.34), (0.15, 0.11, 0.44), (0.27, 0.16, 0.30), (0.44, 0.09, 0.40), (0.55, 0.15, 0.27)):
-        d.rectangle([x0 + w * bx, y1 - hh * 0.30 - hh * bh, x0 + w * (bx + bw), y1 - hh * 0.30], fill=(16, 22, 38))
+    # city silhouette with lit windows (v1.8 Fix 6: 3 shades cycle — the single
+    # (16,22,38) fill was 17.3% of the scene, over the 12% exact-flat gate)
+    _shades = [(16, 22, 38), (26, 34, 56), (12, 18, 32)]
+    for _k, (bx, bw, bh) in enumerate(((0.0, 0.13, 0.34), (0.15, 0.11, 0.44), (0.27, 0.16, 0.30), (0.44, 0.09, 0.40), (0.55, 0.15, 0.27))):
+        d.rectangle([x0 + w * bx, y1 - hh * 0.30 - hh * bh, x0 + w * (bx + bw), y1 - hh * 0.30], fill=_shades[_k % 3])
         for wy in range(3):
             for wx in range(2):
                 if (int(bx * 100) + wy + wx) % 2 == 0:
                     d.rectangle([x0 + w * bx + 5 + wx * 13, y1 - hh * 0.30 - hh * bh + 6 + wy * 10,
                                  x0 + w * bx + 10 + wx * 13, y1 - hh * 0.30 - hh * bh + 10 + wy * 10],
                                 fill=(250, 200, 90))
-    # snow ground + blue shadow drifts
-    d.polygon([(x0, y1 - hh * 0.30), (x1, y1 - hh * 0.30), (x1, y1), (x0, y1)], fill=(226, 234, 242))
+    # snow ground + blue shadow drifts (v1.8 Fix 6: snow in 3 close shades —
+    # one flat (226,234,242) was 15.3% of the scene; bands read as depth)
+    d.polygon([(x0, y1 - hh * 0.30), (x1, y1 - hh * 0.30), (x1, y1 - hh * 0.20), (x0, y1 - hh * 0.20)], fill=(226, 234, 242))
+    d.polygon([(x0, y1 - hh * 0.20), (x1, y1 - hh * 0.20), (x1, y1 - hh * 0.10), (x0, y1 - hh * 0.10)], fill=(220, 230, 240))
+    d.polygon([(x0, y1 - hh * 0.10), (x1, y1 - hh * 0.10), (x1, y1), (x0, y1)], fill=(214, 226, 238))
     d.polygon([(x0, y1 - hh * 0.10), (x0 + w * 0.30, y1 - hh * 0.18), (x0 + w * 0.55, y1 - hh * 0.08),
                (x0 + w * 0.55, y1), (x0, y1)], fill=(200, 214, 228))
     d.polygon([(x0 + w * 0.60, y1 - hh * 0.12), (x0 + w * 0.85, y1 - hh * 0.20), (x1, y1 - hh * 0.10),
-               (x1, y1), (x0 + w * 0.60, y1)], fill=(200, 214, 228))
+               (x1, y1), (x0 + w * 0.60, y1)], fill=(208, 221, 234))  # v1.8: 2nd drift lighter — both drifts at (200,214,228) totalled 13.2%
     # dam (right): concrete wall + spill water + warm gate lights on top
     d.rectangle([x0 + w * 0.72, y0 + hh * 0.52, x0 + w * 0.98, y1 - hh * 0.30], fill=(120, 126, 134))
     d.rectangle([x0 + w * 0.72, y0 + hh * 0.52, x0 + w * 0.98, y0 + hh * 0.58], fill=(90, 96, 104))
@@ -563,24 +621,45 @@ def art_fujian(d, x0, y0, x1, y1):
     # Winner-style: tunnel mouth (L1) -> far-end glow = depth (L2) -> burning
     # truck + bus (L3) -> dark foreground road (L4). Box 195x49; fractional.
     w, hh = x1 - x0, y1 - y0
-    d.rectangle([x0, y0, x1, y1], fill=(52, 52, 56))
+    # v1.8 Fix 6: outer wall as a gradient — the flat (52,52,56) bg was 25.0%
+    # of the scene (corners/edges outside the arch + below it)
+    sky(d, (x0, y0, x1, y1), (56, 56, 60), (44, 44, 48))
     d.pieslice([x0 + w * 0.04, y0, x1 - w * 0.04, y1 + hh * 0.50], 180, 360, fill=(30, 30, 34))
     d.arc([x0 + w * 0.04, y0, x1 - w * 0.04, y1 + hh * 0.50], 180, 360, fill=(150, 150, 150), width=3)
+    # v1.8 Fix 6: wall panels break the flat (30,30,34) interior (was 25.4% of
+    # the scene) into 3 close shades. Strips start at y0+0.22hh (their top
+    # corners ride just outside the arch curve onto the outer wall, reading
+    # as panel joints) and are 0.07w wide on a 0.13w pitch (~54% coverage).
+    _strip_cols = [(38, 38, 44), (24, 24, 28), (34, 34, 38)]
+    _sx, _si = x0 + w * 0.15, 0
+    while _sx < x0 + w * 0.85:
+        d.rectangle([_sx, y0 + hh * 0.22, _sx + w * 0.07, y1], fill=_strip_cols[_si % 3])
+        _sx += w * 0.13
+        _si += 1
+    # v1.8 Fix 6: horizontal panel joints (new shade (44,44,50)) — the
+    # interior (30,30,34) was still 15.0% after the vertical strips; two
+    # 2px joints across the arch take it under 12% and read as tunnel
+    # construction. Drawn right after the strips so the far-end glow and
+    # the truck interrupt them naturally.
+    d.line([x0 + w * 0.12, y0 + hh * 0.38, x0 + w * 0.88, y0 + hh * 0.38], fill=(44, 44, 50), width=3)
+    d.line([x0 + w * 0.12, y0 + hh * 0.56, x0 + w * 0.88, y0 + hh * 0.56], fill=(44, 44, 50), width=3)
     d.rectangle([x0 + w * 0.44, y0 + hh * 0.30, x0 + w * 0.56, y0 + hh * 0.48], fill=(240, 220, 150))
     for lx in (0.12, 0.30, 0.48, 0.66, 0.84):
         d.line([x0 + w * lx, y0 + hh * 0.14, x0 + w * lx, y0 + hh * 0.24], fill=(240, 220, 140), width=2)
     # two smoke layers (dark + darker, offset)
     d.ellipse([x0 + w * 0.42, y0 + hh * 0.10, x0 + w * 0.58, y0 + hh * 0.34], fill=(110, 110, 108))
     d.ellipse([x0 + w * 0.50, y0 + hh * 0.04, x0 + w * 0.62, y0 + hh * 0.24], fill=(140, 140, 138))
-    # burning truck + bus silhouette
-    d.rectangle([x0 + w * 0.32, y0 + hh * 0.58, x0 + w * 0.62, y0 + hh * 0.78], fill=(24, 24, 28))
-    d.rectangle([x0 + w * 0.62, y0 + hh * 0.64, x0 + w * 0.72, y0 + hh * 0.78], fill=(24, 24, 28))
-    for fx, fh in ((0.38, 0.32), (0.48, 0.24), (0.55, 0.28)):
+    # burning truck + bus silhouette (v1.8 Fix 6: own shade (28,28,32) — the
+    # old (24,24,28) body + road shared one colour totalling 22.5%)
+    d.rectangle([x0 + w * 0.32, y0 + hh * 0.58, x0 + w * 0.62, y0 + hh * 0.78], fill=(28, 28, 32))
+    d.rectangle([x0 + w * 0.62, y0 + hh * 0.64, x0 + w * 0.72, y0 + hh * 0.78], fill=(28, 28, 32))
+    for fx, fh in ((0.38, 0.40), (0.48, 0.32), (0.55, 0.36)):  # v1.8: flames taller (hero must read at 300px in a 40px scene)
         d.polygon([(x0 + w * fx, y0 + hh * 0.58), (x0 + w * (fx + 0.035), y0 + hh * (0.58 - fh)),
                    (x0 + w * (fx + 0.07), y0 + hh * 0.58)], fill=(242, 120, 30))
     d.rectangle([x0 + w * 0.10, y0 + hh * 0.66, x0 + w * 0.28, y0 + hh * 0.78], fill=(70, 70, 74))
-    # foreground road + centre line
-    d.rectangle([x0, y0 + hh * 0.86, x1, y1], fill=(24, 24, 28))
+    # foreground road + centre line (v1.8 Fix 6: gradient — the flat (24,24,28)
+    # road alone was 13.7% of the scene)
+    sky(d, (x0, y0 + hh * 0.86, x1, y1), (24, 24, 28), (34, 34, 38))
     d.line([x0, y0 + hh * 0.93, x1, y0 + hh * 0.93], fill=(200, 160, 60), width=2)
 
 def art_forthood(d, x0, y0, x1, y1):
@@ -641,8 +720,8 @@ def art_ai(d, x0, y0, x1, y1):
     d.line([lx0 + w * 0.08, ly0 + hh * 0.26, lx0 + w * 0.12, ly0 + hh * 0.40], fill=(250, 220, 120), width=2)
     d.ellipse([lx0 + w * 0.08, ly0 + hh * 0.32, lx0 + w * 0.12, ly0 + hh * 0.40], fill=(250, 220, 120))
     d.rectangle([lx0 + w * 0.09, ly0 + hh * 0.40, lx0 + w * 0.11, ly0 + hh * 0.48], fill=(250, 220, 120))
-    # foreground: dark floor band + chip shadow
-    d.rectangle([x0, y0 + hh * 0.88, x1, y1], fill=(6, 26, 40))
+    # foreground: dark floor band + chip shadow (v1.8 Fix 6: gradient — flat (6,26,40) was 12.5%)
+    sky(d, (x0, y0 + hh * 0.88, x1, y1), (6, 26, 40), (10, 34, 52))
     d.ellipse([x0 + w * 0.56, y0 + hh * 0.88, x0 + w * 0.84, y0 + hh * 0.94], fill=(6, 26, 40))
 
 
@@ -658,20 +737,21 @@ def art_saudi(d, x0, y0, x1, y1):
     for bx, bw, bh in ((0.08, 0.10, 0.26), (0.24, 0.08, 0.32), (0.86, 0.10, 0.24)):
         d.rectangle([x0 + w * bx, y1 - hh * 0.18 - hh * bh, x0 + w * (bx + bw), y1 - hh * 0.18],
                     fill=(70, 95, 135))
-    # Riyadh skyline: Kingdom tower (arch) + blocks, lit windows
+    # Riyadh skyline: Kingdom tower (arch) + blocks, lit windows (v1.8 Fix 6:
+    # 2 shades alternate — the single (30,42,62) was 12.8% of the scene)
     d.rectangle([x0 + w * 0.06, y0 + hh * 0.52, x0 + w * 0.20, y1 - hh * 0.18], fill=(24, 34, 52))
-    d.rectangle([x0 + w * 0.23, y0 + hh * 0.38, x0 + w * 0.40, y1 - hh * 0.18], fill=(30, 42, 62))
+    d.rectangle([x0 + w * 0.23, y0 + hh * 0.38, x0 + w * 0.40, y1 - hh * 0.18], fill=(38, 52, 76))
     d.polygon([(x0 + w * 0.23, y0 + hh * 0.38), (x0 + w * 0.315, y0 + hh * 0.16),
-               (x0 + w * 0.40, y0 + hh * 0.38)], fill=(30, 42, 62))
+               (x0 + w * 0.40, y0 + hh * 0.38)], fill=(38, 52, 76))
     d.ellipse([x0 + w * 0.285, y0 + hh * 0.22, x0 + w * 0.345, y0 + hh * 0.38], fill=(60, 90, 130))
     d.rectangle([x0 + w * 0.43, y0 + hh * 0.58, x0 + w * 0.57, y1 - hh * 0.18], fill=(24, 34, 52))
-    d.rectangle([x0 + w * 0.60, y0 + hh * 0.48, x0 + w * 0.76, y1 - hh * 0.18], fill=(30, 42, 62))
+    d.rectangle([x0 + w * 0.60, y0 + hh * 0.48, x0 + w * 0.76, y1 - hh * 0.18], fill=(30, 42, 62))  # v1.8: back to the old shade — both towers at (38,52,76) totalled 13.0%
     for bx in (0.07, 0.25, 0.45, 0.62):
         for wy in (0.58, 0.70):
             d.rectangle([x0 + w * bx + 3, y0 + hh * wy, x0 + w * bx + 8, y0 + hh * wy + 0.06],
                         fill=(250, 200, 90))
-    # foreground street + tower shadows
-    d.rectangle([x0, y0 + hh * 0.82, x1, y1], fill=(12, 20, 36))
+    # foreground street + tower shadows (v1.8 Fix 6: gradient — flat (12,20,36) was 16.1%)
+    sky(d, (x0, y0 + hh * 0.82, x1, y1), (12, 20, 36), (18, 28, 48))
     d.polygon([(x0 + w * 0.23, y0 + hh * 0.82), (x0 + w * 0.40, y0 + hh * 0.82),
                (x0 + w * 0.52, y1), (x0 + w * 0.30, y1)], fill=(18, 28, 48))
     # interceptor streak + burst + glow
@@ -696,8 +776,8 @@ def art_gaza(d, x0, y0, x1, y1):
     d.polygon([(x0, y0 + hh * 0.62), (x0 + w * 0.25, y0 + hh * 0.50), (x0 + w * 0.55, y0 + hh * 0.60),
                (x0 + w * 0.80, y0 + hh * 0.52), (x1, y0 + hh * 0.62), (x1, y0 + hh * 0.68),
                (x0, y0 + hh * 0.68)], fill=(150, 160, 168))
-    # flood water + wave highlights
-    d.rectangle([x0, y1 - hh * 0.30, x1, y1], fill=(90, 130, 160))
+    # flood water + wave highlights (v1.8 Fix 6: gradient — flat (90,130,160) was 14.4%)
+    sky(d, (x0, y1 - hh * 0.30, x1, y1), (90, 130, 160), (70, 105, 135))
     for wy in (0.78, 0.88):
         yy = y0 + hh * wy
         for k in range(4):
@@ -716,8 +796,8 @@ def art_gaza(d, x0, y0, x1, y1):
                    (x0 + w * (tx + tw / 2 + 0.025), y1 - hh * 0.30)], fill=(60, 60, 64))
         d.line([x0 + w * (tx + tw / 2), y1 - hh * 0.28, x0 + w * (tx + tw / 2), y1 - hh * 0.06],
                fill=(220, 228, 232), width=2)
-    # foreground: darker water band
-    d.rectangle([x0, y0 + hh * 0.90, x1, y1], fill=(70, 105, 135))
+    # foreground: darker water band (v1.8 Fix 6: gradient, not flat (70,105,135))
+    sky(d, (x0, y0 + hh * 0.90, x1, y1), (70, 105, 135), (58, 88, 115))
 
 def art_gambia(d, x0, y0, x1, y1):
     # Winner-style: sky + sun (L1) -> pale tree line (L2) -> drums + voters (L3)
@@ -729,7 +809,7 @@ def art_gambia(d, x0, y0, x1, y1):
     # distant tree line (pale green bumps)
     for cx in (0.06, 0.20, 0.34, 0.48, 0.62, 0.76, 0.90):
         d.ellipse([x0 + w * cx, y0 + hh * 0.56, x0 + w * (cx + 0.16), y0 + hh * 0.74], fill=(140, 180, 140))
-    d.rectangle([x0, y0 + hh * 0.68, x1, y1], fill=(196, 150, 90))  # ground
+    sky(d, (x0, y0 + hh * 0.68, x1, y1), (196, 150, 90), (180, 136, 80))  # ground (v1.8 Fix 6: gradient)
     # ballot drums (metal cylinders): dark right half = shading; marble dropping
     d.rectangle([x0 + w * 0.40, y0 + hh * 0.38, x0 + w * 0.60, y0 + hh * 0.80], fill=(150, 150, 148))
     d.rectangle([x0 + w * 0.50, y0 + hh * 0.38, x0 + w * 0.60, y0 + hh * 0.80], fill=(110, 110, 108))
@@ -746,8 +826,8 @@ def art_gambia(d, x0, y0, x1, y1):
         d.polygon([(x0 + w * (vx - 0.02), y0 + hh * 0.80), (x0 + w * (vx + 0.09), y0 + hh * 0.60),
                    (x0 + w * (vx + 0.11), y0 + hh * 0.80)], fill=vc)
     d.ellipse([x0 + w * 0.38, y0 + hh * 0.86, x0 + w * 0.62, y0 + hh * 0.92], fill=(170, 125, 70))
-    # foreground: darker ground band
-    d.rectangle([x0, y0 + hh * 0.88, x1, y1], fill=(170, 125, 70))
+    # foreground: darker ground band (v1.8 Fix 6: gradient — flat (170,125,70) was 13.3%)
+    sky(d, (x0, y0 + hh * 0.88, x1, y1), (170, 125, 70), (150, 110, 60))
 
 def art_nigeria(d, x0, y0, x1, y1):
     # Winner-style: hot sky + sun (L1) -> pale far hills (L2) -> huts + acacia
@@ -759,23 +839,25 @@ def art_nigeria(d, x0, y0, x1, y1):
     # far hills (pale)
     d.polygon([(x0, y0 + hh * 0.62), (x0 + w * 0.30, y0 + hh * 0.50), (x0 + w * 0.60, y0 + hh * 0.60),
                (x1, y0 + hh * 0.52), (x1, y0 + hh * 0.68), (x0, y0 + hh * 0.68)], fill=(240, 190, 130))
-    d.rectangle([x0, y0 + hh * 0.80, x1, y1], fill=(150, 105, 60))  # ground
-    # round huts with thatch roofs + shaded right walls
-    for hx, hw in ((0.08, 0.23), (0.34, 0.20), (0.57, 0.24)):
+    sky(d, (x0, y0 + hh * 0.80, x1, y1), (150, 105, 60), (134, 94, 54))  # ground (v1.8 Fix 6: gradient)
+    # round huts with thatch roofs + shaded right walls (v1.8 Fix 6: roofs
+    # alternate 2 shades — the single (120,84,44) was 14.7% of the scene)
+    for _k, (hx, hw) in enumerate(((0.08, 0.23), (0.34, 0.20), (0.57, 0.24))):
         d.ellipse([x0 + w * hx, y0 + hh * 0.86, x0 + w * (hx + hw + 0.04), y0 + hh * 0.92], fill=(120, 84, 48))
         d.rectangle([x0 + w * hx, y0 + hh * 0.62, x0 + w * (hx + hw), y0 + hh * 0.80], fill=(196, 150, 96))
         d.rectangle([x0 + w * (hx + hw - 0.06), y0 + hh * 0.62, x0 + w * (hx + hw), y0 + hh * 0.80],
                     fill=(170, 128, 78))
         d.polygon([(x0 + w * (hx - 0.02), y0 + hh * 0.62), (x0 + w * (hx + hw / 2), y0 + hh * 0.28),
-                   (x0 + w * (hx + hw + 0.02), y0 + hh * 0.62)], fill=(120, 84, 44))
+                   (x0 + w * (hx + hw + 0.02), y0 + hh * 0.62)],
+                  fill=(120, 84, 44) if _k % 2 == 0 else (134, 94, 52))
     # acacia tree + its shadow + smoke column (two greys)
     d.line([x0 + w * 0.88, y0 + hh * 0.80, x0 + w * 0.88, y0 + hh * 0.42], fill=(80, 58, 34), width=3)
     d.ellipse([x0 + w * 0.76, y0 + hh * 0.24, x0 + w * 0.99, y0 + hh * 0.48], fill=(70, 110, 50))
     d.ellipse([x0 + w * 0.80, y0 + hh * 0.86, x0 + w * 0.97, y0 + hh * 0.92], fill=(120, 84, 48))
     d.ellipse([x0 + w * 0.20, y0 + hh * 0.04, x0 + w * 0.30, y0 + hh * 0.30], fill=(150, 150, 146))
     d.ellipse([x0 + w * 0.25, y0 + hh * 0.02, x0 + w * 0.35, y0 + hh * 0.26], fill=(170, 170, 166))
-    # foreground: darker ground band
-    d.rectangle([x0, y0 + hh * 0.88, x1, y1], fill=(120, 84, 48))
+    # foreground: darker ground band (v1.8 Fix 6: gradient, not flat (120,84,48))
+    sky(d, (x0, y0 + hh * 0.88, x1, y1), (120, 84, 48), (104, 72, 40))
 
 def art_mi6(d, x0, y0, x1, y1):
     # Winner-style: dusk sky + sun (L1) -> pale far towers (L2) -> West Bay
@@ -788,10 +870,12 @@ def art_mi6(d, x0, y0, x1, y1):
     for bx, bw, bh in ((0.42, 0.10, 0.30), (0.58, 0.08, 0.38), (0.74, 0.10, 0.28)):
         d.rectangle([x0 + w * bx, y1 - hh * 0.18 - hh * bh, x0 + w * (bx + bw), y1 - hh * 0.18],
                     fill=(90, 110, 150))
-    # Doha West Bay towers + lit windows
-    for bx, bw, bh in ((0.30, 0.11, 0.62), (0.44, 0.09, 0.80), (0.55, 0.12, 0.56), (0.70, 0.09, 0.72), (0.81, 0.11, 0.52)):
+    # Doha West Bay towers + lit windows (v1.8 Fix 6: 3 shades cycle — the single
+    # (40,54,84) fill was 19.9% of the scene, over the 12% exact-flat gate)
+    _shades = [(40, 54, 84), (54, 70, 104), (30, 42, 66)]
+    for _k, (bx, bw, bh) in enumerate(((0.30, 0.11, 0.62), (0.44, 0.09, 0.80), (0.55, 0.12, 0.56), (0.70, 0.09, 0.72), (0.81, 0.11, 0.52))):
         d.rectangle([x0 + w * bx, y1 - hh * 0.18 - hh * bh, x0 + w * (bx + bw), y1 - hh * 0.18],
-                    fill=(40, 54, 84))
+                    fill=_shades[_k % 3])
         for wy in range(0, int(bh * hh) - 6, 8):
             d.rectangle([x0 + w * bx + 4, y1 - hh * 0.18 - hh * bh + 4 + wy,
                          x0 + w * (bx + bw) - 4, y1 - hh * 0.18 - hh * bh + 7 + wy],
@@ -818,8 +902,9 @@ def art_waltz(d, x0, y0, x1, y1):
     for cx in (0.02, 0.14, 0.26, 0.38, 0.50, 0.62, 0.74, 0.86):
         d.ellipse([x0 + w * cx, y0 + hh * 0.58, x0 + w * (cx + 0.13), y0 + hh * 0.74], fill=(150, 185, 145))
     d.rectangle([x0, y0 + hh * 0.78, x1, y1], fill=(90, 140, 80))  # lawn
-    # White House: central block + portico + wings, shaded right wing
-    d.rectangle([x0 + w * 0.28, y0 + hh * 0.40, x0 + w * 0.72, y0 + hh * 0.82], fill=(245, 245, 240))
+    # White House: central block + portico + wings, shaded right wing (v1.8 Fix 6:
+    # block as a subtle gradient — flat (245,245,240) was 12.2% of the scene)
+    sky(d, (x0 + w * 0.28, y0 + hh * 0.40, x0 + w * 0.72, y0 + hh * 0.82), (245, 245, 240), (236, 236, 230))
     d.polygon([(x0 + w * 0.28, y0 + hh * 0.40), (x0 + w * 0.50, y0 + hh * 0.14),
                (x0 + w * 0.72, y0 + hh * 0.40)], fill=(235, 235, 228))
     for cx in (0.32, 0.40, 0.48, 0.56, 0.64):
@@ -934,7 +1019,7 @@ def project(lon, lat, box):
 #  ALSO dot is now >16 px (pin-pin) / >11 px (pin-dot) / >6 px (dot-dot) apart.
 # v1.3: 14-32 keep v1.2 numbers (Cuba moved to the end as 37, so nothing shifts);
 #  new dots 33 N. Korea (10,-8) off pin 4 Fujian, 34 Vatican (-14,8) off pin 7
-#  Saudi and dot 36 Man Utd; 35 Japan needs no nudge.
+#  Saudi and dot 36 India AAP (ALSO, no longer drawn since v1.7); 35 Japan needs no nudge.
 # v1.3 map is 153 px tall (was 111): y-scale 0.77 -> 1.06 px/deg, so the Gulf /
 #  US-east clusters re-merged. Retuned for the (6,782,346,935) box (verified by
 #  /tmp/pincheck.py): 1 up 4 more (19/23 clear it), 15 right 7 (off pin 5, clear
@@ -967,77 +1052,97 @@ def draw_map(d, box):
 
 # ---- layout ----
 def draw_card_big(d, img, s, x, y, w, h):
-    # v1.7 round-2 winner geometry (card y151 h264): scene AT card top, 106px
-    # (151-256); band 23px at by=257 (257-279); white disc (x+11, y+13) r9 +
-    # white place (x+26, y+12) on a navy scrim over the scene top; chip
-    # bottom-right of scene at sy+106-14; region y+135 (GREY — winner regions
-    # are muted grey/brown, not bright red); headline SERIF_B(27) pitch 25
-    # from y+148; deck SERIF(13) pitch 15 from y+200; WHY y+235; source
-    # y+247 ("Sat 5 Dec · " prefix). No card outline.
+    # v1.8 winner geometry (card y151 h264): red line y+1..y+3 (152-154) + solid
+    # navy bar y+5..y+28 (156-179) with white disc (x+11, y+13) r9 + white bold
+    # place (x+26, y+12) + PILL_RED cap pill right in the bar (y+11); scene
+    # BELOW the bar, 77px (y+29..y+105, 180-256); band 23px at by=y+106
+    # (257-279); region y+135 in REGION_RED (muted red — v1.7 GREY was wrong);
+    # headline SERIF_B(27) pitch 25 from y+148 in HEADLINE navy-dark; deck
+    # SERIF(13) pitch 15 from y+200 in DECK; WHY y+235 (prefix WHY_RED); source
+    # y+247 ("Sat 5 Dec · " prefix). No scrim (nothing sits on the scene now),
+    # no card outline.
     place, stat, cap = CARD_META[s["n"]]
     d.rectangle([x, y, x + w, y + h], fill=CARD)
-    sy = y
-    ART[s["art"]](d, x + 1, sy, x + w - 1, sy + 106)
-    scrim(img, x + 1, sy, w - 2, 18)
+    d.rectangle([x, y + 1, x + w, y + 3], fill=REDLINE)
+    d.rectangle([x, y + 4, x + w, y + 4], fill=(124, 52, 62))  # v1.8: dark-red bottom edge of the line (winner y155)
+    d.rectangle([x, y + 5, x + w, y + 28], fill=NAVY)
     disc(d, x + 11, y + 13, s["n"], 9, fill=(255, 255, 255), fsize=9, numfill=NAVY, outline=NAVY)
     d.text((x + 26, y + 12), place, font=SANS_B(12), fill=(255, 255, 255))
-    chip(d, x + w - 4, sy + 106 - 14, cap, SANS_B(10))  # bottom-right of scene
-    by = sy + 106
+    chip(d, x + w - 4, y + 11, cap, SANS_B(10))  # right end of the header bar
+    sy = y + 29
+    ART[s["art"]](d, x + 1, sy, x + w - 1, sy + 77)
+    by = y + 106
     d.rectangle([x + 1, by, x + w - 1, by + 22], fill=NAVY)
     pill(d, x + 6, by + 4, s["tag"])
     bfs = band_size(d, stat, s["tag"], w, True)
     sw = d.textlength(stat, font=SANS_B(bfs))
     d.text((x + w - 6 - sw, by + 3), stat, font=SANS_B(bfs), fill=GOLD_STAT)
-    d.text((x + 8, y + 135), s["region"] + " · " + s["field"].upper(), font=SANS_B(12), fill=GREY)
+    d.text((x + 8, y + 135), s["region"] + " · " + s["field"].upper(), font=SANS_B(12), fill=REGION_RED)
     cy = y + 148
     for ln in wrap(d, s["headline"], SERIF_B(27), w - 16):
-        d.text((x + 8, cy), ln, font=SERIF_B(27), fill=INK)
+        d.text((x + 8, cy), ln, font=SERIF_B(27), fill=HEADLINE)
         cy += 25
     cy = y + 200
     for ln in wrap(d, s["deck"], SERIF(13), w - 16)[:2]:
-        d.text((x + 8, cy), ln, font=SERIF(13), fill=(40, 40, 40))
+        d.text((x + 8, cy), ln, font=SERIF(13), fill=DECK)
         cy += 15
     cy = y + 235
     wl = "WHY IT MATTERS  "
-    d.text((x + 8, cy), wl, font=SANS_B(11), fill=RED)
+    d.text((x + 8, cy), wl, font=SANS_B(11), fill=WHY_RED)
     ww = d.textlength(wl, font=SANS_B(11))
     rest = s["why"][len(wl):] if s["why"].startswith(wl) else s["why"]
-    d.text((x + 8 + ww, cy), rest, font=SERIF(12), fill=(40, 40, 40))
+    d.text((x + 8 + ww, cy), rest, font=SERIF(12), fill=DECK)
     cy = y + 247
     d.text((x + 8, cy), "Sat 5 Dec \u00b7 " + s["src"], font=SANS(11), fill=GREY)
     assert cy + 10 <= y + h, ("big card overflow", s["n"], cy, y + h)
 
+# v1.8: small header-bar text that does NOT fit at full length (measured:
+# title SANS_B(11) from x+18 + chip SANS_B(9) right-aligned in w194 — gap <4px).
+# Shortened text keeps the key number/noun; the full fact stays in the deck/band.
+#  #4 cap "58 VEHICLES TRAPPED" (115px) -> "58 VEHICLES" (gap 11);
+#  #10 place "PLATEAU, NIGERIA" -> "PLATEAU" (chip "5 VILLAGES RAIDED" kept);
+#  #16 place "SAN FRANCISCO" -> "BAY AREA" AND cap "POST-QUANTUM FEARS" ->
+#   "POST-QUANTUM" ("BAY AREA" alone still leaves gap -1.8px: title 55.8px);
+#   the "fears/warning" angle stays in the deck ("spurred warning").
+#  #17 place "GLOBAL MARKETS" -> "MARKETS" (chip "NASDAQ -2.37%" kept).
+SMALL_BAR = {4: ("FUJIAN, CHINA", "58 VEHICLES"),
+             10: ("PLATEAU", "5 VILLAGES RAIDED"),
+             16: ("BAY AREA", "POST-QUANTUM"),
+             17: ("MARKETS", "NASDAQ -2.37%")}
+
 def draw_card_small(d, img, s, x, y, w, h):
-    # v1.7 round-2 winner geometry (card y418/y585 h164): scene at card top
-    # +1, 60px; band 20px at by=sy+60; white disc (x+8, y+10) r7 + white
-    # place (x+18, y+11) on a navy scrim; chip bottom-right of scene at
-    # sy+60-14; region y+87 (GREY — winner regions are muted, not red);
-    # headline SERIF_B(13) pitch 17 from y+99; deck SERIF(12) pitch 14 from
-    # y+132 — winner small decks are ONE line, so the source sits DYNAMICALLY
-    # at deck_start + n_deck_lines*14 (1-line: y+146). No card outline.
+    # v1.8 winner geometry (card y418/y585 h164): solid navy bar y+1..y+20
+    # (419-438) with white disc (x+8, y+10) r7 + white bold place (x+18, y+11)
+    # + PILL_RED cap pill right in the bar (y+4); NO red line (winner smalls
+    # have none); scene BELOW the bar, 40px (y+21..y+60, 439-478); band 20px
+    # at by=y+61 (479-498); region y+87 in REGION_RED; headline SERIF_B(13)
+    # pitch 17 from y+99 in HEADLINE; deck SERIF(12) pitch 14 from y+132 in
+    # DECK — winner small decks are ONE line, so the source sits DYNAMICALLY
+    # at deck_start + n_deck_lines*14 (1-line: y+146). No scrim, no outline.
     place, stat, cap = CARD_META[s["n"]]
+    place, cap = SMALL_BAR.get(s["n"], (place, cap))
     d.rectangle([x, y, x + w, y + h], fill=CARD)
-    sy = y + 1
-    ART[s["art"]](d, x + 1, sy, x + w - 1, sy + 60)
-    scrim(img, x + 1, sy, w - 2, 14)
+    d.rectangle([x, y + 1, x + w, y + 20], fill=NAVY)
     disc(d, x + 8, y + 10, s["n"], 7, fill=(255, 255, 255), fsize=8, numfill=NAVY, outline=NAVY)
     d.text((x + 18, y + 11), place, font=SANS_B(11), fill=(255, 255, 255))
-    chip(d, x + w - 4, sy + 60 - 14, cap, SANS_B(9))  # bottom-right of scene
-    by = sy + 60
+    chip(d, x + w - 4, y + 4, cap, SANS_B(9))  # right end of the header bar
+    sy = y + 21
+    ART[s["art"]](d, x + 1, sy, x + w - 1, sy + 40)
+    by = y + 61
     d.rectangle([x + 1, by, x + w - 1, by + 19], fill=NAVY)
     pill(d, x + 5, by + 3, s["tag"], font=SANS_B(9))
     bfs = band_size(d, stat, s["tag"], w, False)
     sw = d.textlength(stat, font=SANS_B(bfs))
     d.text((x + w - 5 - sw, by + 3), stat, font=SANS_B(bfs), fill=GOLD_STAT)
-    d.text((x + 7, y + 87), s["region"] + " · " + s["field"].upper(), font=SANS_B(11), fill=GREY)
+    d.text((x + 7, y + 87), s["region"] + " · " + s["field"].upper(), font=SANS_B(11), fill=REGION_RED)
     cy = y + 99
     for ln in wrap(d, s["headline"], SERIF_B(13), w - 14)[:2]:
-        d.text((x + 7, cy), ln, font=SERIF_B(13), fill=INK)
+        d.text((x + 7, cy), ln, font=SERIF_B(13), fill=HEADLINE)
         cy += 17
     deck_lines = wrap(d, s["deck"], SERIF(12), w - 14)[:2]
     cy = y + 132
     for ln in deck_lines:
-        d.text((x + 7, cy), ln, font=SERIF(12), fill=(40, 40, 40))
+        d.text((x + 7, cy), ln, font=SERIF(12), fill=DECK)
         cy += 14
     cy = y + 132 + len(deck_lines) * 14  # source follows the deck (1-line: y+146)
     d.text((x + 7, cy), "Sat \u00b7 " + s["src"], font=SANS(11), fill=GREY)
@@ -1125,6 +1230,17 @@ def render():
         assert (dd.textlength(stat, font=SANS_B(bfs)) + dd.textlength(s["tag"], font=pf) + 26) <= bw, ("stat band", s["n"])
         cf = SANS_B(10) if s in BIG else SANS_B(9)  # v1.4 winner chips
         assert dd.textlength(cap, font=cf) + 12 <= bw - 8, ("chip", s["n"])
+        # v1.8 header-bar fit: title (left, after disc) + cap pill (right) must
+        # leave >= 4px gap inside the bar. Small cards use SMALL_BAR overrides.
+        if s in BIG:
+            _bt, _bc = place, cap
+            _tend = 26 + dd.textlength(_bt, font=SANS_B(12))
+            _cstart = bw - 4 - (dd.textlength(_bc, font=SANS_B(10)) + 12)
+        else:
+            _bt, _bc = SMALL_BAR.get(s["n"], (place, cap))
+            _tend = 18 + dd.textlength(_bt, font=SANS_B(11))
+            _cstart = bw - 4 - (dd.textlength(_bc, font=SANS_B(9)) + 12)
+        assert _cstart - _tend >= 4, ("bar fit", s["n"], _bt, _bc, round(_cstart - _tend, 1))
     for s in BIG:
         assert len(wrap(dd, s["headline"], SERIF_B(27), 314)) <= 2, s["n"]  # v1.6 P13
         assert len(wrap(dd, s["deck"], SERIF(13), 314)) <= 2, s["n"]  # v1.7: deck 13px
@@ -1136,7 +1252,7 @@ def render():
         assert len(wrap(dd, s["headline"], SERIF_B(13), 180)) <= 2, s["n"]  # v1.4: headline 13px
         assert len(wrap(dd, s["deck"], SERIF(12), 180)) <= 1, s["n"]  # v1.7 round-2: winner small decks are 1 line
     for num, lab, pn in STRIP:
-        assert len(wrap(dd, lab, SANS_B(9), (W - 113) / 6 - 16)) <= 1, ("strip", num)  # v1.7 round-2: cw = 911/6, labels BOLD (winner labels read dark at lum<95)
+        assert len(wrap(dd, lab, SANS_B(11), (W - 113) / 6 - 10)) <= 1, ("strip", num)  # v1.8: cw = 911/6, labels BOLD 11px (winner ink ~9px); longest 136.4px < 141.8 cell
     rendered = "".join(s["headline"] + s["deck"] + s.get("why", "") + s["src"] for s in BIG + SMALL)
     rendered += "".join(p + st + c for (p, st, c) in CARD_META.values())
     rendered += "".join(ALSO_TAG.values()) + DATE_CHECK
@@ -1169,14 +1285,16 @@ def render():
     for _yy, _cc in ((89, (31, 25, 47)), (90, (61, 17, 37)), (91, (144, 59, 76)), (92, (177, 45, 58)),
                      (93, (168, 51, 56)), (94, (255, 225, 217))):
         d.rectangle([0, _yy, W, _yy], fill=_cc)
-    # ---- strip: SATURDAY IN NUMBERS (v1.7 round-2 winner rebuild) ----
+    # ---- strip: SATURDAY IN NUMBERS (v1.8: labels up to winner size) ----
     # White box (102,100,1013,145) behind the numbers; red label box
     # (10,99,101,146) with 2 lines only (no ALL TIMES UTC — winner has none);
     # cells start at the white-box origin x102, cw = 911/6 = 151.83; numbers
     # SERIF_B(24) in NAVY_STRIP at (cell_x+11, SY+7), NO stroke (winner ink
     # 17px tall); disc at (cell_x+137.5, SY+18) r7 fsize 8, navy; labels
-    # sentence-case, SANS(9), ONE line at (cell_x+10, SY+36); NO vertical
-    # dividers (winner has none).
+    # sentence-case, SANS_B(11), ONE line at (cell_x+10, SY+33) — ink top y131,
+    # height ~9px = winner (SANS_B(12) overflows: 146.7/148.7px > cell 141.8);
+    # FIVE 1px vertical dividers at x254/406/558/710/862, y105-140, STRIP_DIV
+    # (winner-measured: 36 grey px/48 rows, modal (208-211,207-211,197-199)).
     SY = 96
     d.rectangle([102, 100, 1013, 145], fill=CARD)
     d.rectangle([10, 99, 101, 146], fill=RED)
@@ -1188,9 +1306,11 @@ def render():
         fnum = SERIF_B(24)
         d.text((cx + 11, SY + 7), num, font=fnum, fill=NAVY_STRIP)
         disc(d, cx + 137.5, SY + 18, pn, 7, fill=NAVY_STRIP, fsize=8)
-        labs = wrap(d, lab, SANS_B(9), cw - 16)
+        labs = wrap(d, lab, SANS_B(11), cw - 10)
         assert len(labs) <= 1, ("strip label", num, labs)
-        d.text((cx + 10, SY + 36), labs[0], font=SANS_B(9), fill=GREY)
+        d.text((cx + 10, SY + 33), labs[0], font=SANS_B(11), fill=STRIP_LABEL)
+    for _dx in (254, 406, 558, 710, 862):
+        d.line([(_dx, 105), (_dx, 140)], fill=STRIP_DIV, width=1)
     # ---- v1.3: NO TIMELINE. Winner has no "day in hours" strip; the 6 milestones
     # live on as dated stories (#15, #9, #2, #5, #24, #1). Space goes to map + scenes.
     # ---- big cards (v1.7 round-2 winner layout: y151 h264, x 6/346/686 w330, H-gutter 10px) ----
@@ -1205,9 +1325,9 @@ def render():
     # ---- bottom band: map + ALSO (winner frame; NO navy header bar) ----
     # v1.7: header y762 (winner ~756-770, map top 774); "pins 1–13" lowercase
     # grey, no "DOTS = ALSO" (winner has no also-dots); ALSO title x275.
-    d.text((10, 756), "WHERE IT HAPPENED", font=SANS_B(13), fill=RED)
+    d.text((10, 756), "WHERE IT HAPPENED", font=SANS_B(13), fill=HEADER_RED)
     d.text((168, 758), "pins 1–13", font=SANS(13), fill=GREY)
-    d.text((275, 756), "ALSO ON SATURDAY 5 DECEMBER", font=SANS_B(13), fill=RED)
+    d.text((275, 756), "ALSO ON SATURDAY 5 DECEMBER", font=SANS_B(13), fill=HEADER_RED)
     d.text((W - 10 - d.textlength("24 MORE STORIES · SOURCE IN BRACKETS · SQUARE = HOW SURE", font=SANS(12)), 757),
            "24 MORE STORIES · SOURCE IN BRACKETS · SQUARE = HOW SURE", font=SANS(12), fill=GREY)
     draw_map(d, (6, 774, 258, 936))  # v1.7: NARROWER map (was 6,778,346,940), top 774
@@ -1237,11 +1357,10 @@ def render():
             tw = d.textlength(" " + t, font=SANS(12))
             d.text((hx + nw + lw + tw, y), " (" + src + ")", font=SANS(12), fill=GREY)
             y += 13.2
-    # ---- tally line (no winner equivalent: squeezed into the winner's empty y936-943
-    # gap at 8px; required by NI-N3/NI-N15) ----
-    # v1.7: tally moves to x275 (ALSO col1) with FIX 3 numbers (EUROPE 5, APAC 11).
-    d.text((275, 937), "EUROPE 5 · AMERICAS 9 · ASIA-PACIFIC 11 · MIDDLE EAST 7 · AFRICA 4 · GLOBAL 1 = 37 STORIES",
-           font=SANS_B(8), fill=NAVY)
+    # v1.8 FIX 1: the ALSO tally line is DELETED — the winner has NO
+    # region-count line between ALSO and DATE CHECK (its y936-943 band is
+    # empty). NI-N15 is still asserted from the region dicts in render(), so
+    # nothing is lost; DATE CHECK stays at y944 (winner-identical).
     # ---- DATE CHECK (v1.7 winner frame) ----
     # Pale box bg (255,250,240) x14-1010 y946-993 + terracotta borders TOP
     # y944-945 AND BOTTOM y994-995. v1.6 deleted BOTH borders claiming "winner
