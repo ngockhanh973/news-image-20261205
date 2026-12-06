@@ -19,6 +19,9 @@ NUMBERS REGISTRY (1 number per event; sources in ni1205-research.md; used verbat
  #13 Huang: 138x "I do not recall", 122x "I don't know" (Congress transcript via NYT)
  #14 China space weapon: 1st known satellite-fired weapon test (Paparo, Reagan Forum)
  #15 Artex hack: 3 agencies named CIA/FBI/USDA (NYT, officials speaking anonymously)
+ #16 Encryption: OpenAI/Anthropic discovery on AI breaking encryption prompted US
+    encryption warning (BBC 05/12: "OpenAI and Anthropic say their discovery
+    prompted US encryption warning"); post-quantum push quickens
  #17 Bitcoin: near 3-year low (The National); NO verified USD price — none printed
  #23 South Sudan: 2,862,400 registered (PRELIMINARY, NEC, to 01/12)
  #24 Hegseth: $1,500bn defence budget PROPOSAL for 2027 (not approved; 2026: $901bn)
@@ -34,6 +37,21 @@ with PIL cap-height (not layout-frame estimates): masthead "37" 30/"stories" 34,
 sub-lines 12, deck italic 16, strip numbers 24, lead headline 23/deck 14 (WHY 11+12),
 small headline 13/deck 12, ALSO 12, DATE CHECK label 12/body 11, footer 12/11. Decks and
 ALSO one-liners hand-trimmed (facts + sources kept) to fit the bigger fonts; no "…".
+v1.6 (06/12, verdict v1.4-vs-top1): P1/P2 promote #17 Bitcoin (Markets) + #16 AI
+encryption (Tech) to pictured, demote #6 F-16 (Fri carry-over) + #13 Huang to ALSO
+— pictured war/conflict 8/13 -> 4-5/13, Hormuz x2 -> x1, Washington x2 -> x1,
+ME max 3/13, no duplicate location. P3 redraw art_rekodiq (siege: fence, gunmen,
+hostages, teal evac bus + helicopter) + art_ukraine (people by the Christmas tree,
+lit Kaniv dam). P4 strip numbers SERIF_B 24 -> 30 + stroke 1, disc r9 -> r10
+(verdict ink method: lum<~95, y95-156 — NOTE its winner avg ~1013 is ~52%
+card-top ink y152-156, winner strip-only ~495 vs v1.5 ~376). P7 band #11 ->
+"AI 'CATASTROPHIC'". P8 ALSO #22 rewritten ("swap Hormuz for enrichment",
+Guterres/Guardian). P9 Fujian deck: all 26 on one bus (research §#4). P10 band #2
+"8 HOSTAGES + 7 GUNMEN DEAD" (band font fits 16 -> 15 for this card only).
+P13 lead headlines SERIF_B 23 -> 27 (cap 15 -> 18); #1/#3 shortened to stay 2 lines.
+P12 pins: no nudge change (P1 re-spread suffices; assert re-verifies separation).
+NI-N15 stays 40.5%: region tally is over ALL 37 stories, so pictured<->ALSO swaps
+cannot move it — only replacing a story could (P14, user decides).
 """
 import os
 from PIL import Image, ImageDraw, ImageFont
@@ -74,7 +92,7 @@ SANS = lambda s: F("LiberationSans-Regular.ttf", s)
 BIG = [
  dict(n=1, region="MIDDLE EAST", field="War", tag="CLAIM",
       kicker="HORMUZ \u00b7 IRAN WAR", art="hormuz",
-      headline="IRAN SAYS 5 TANKERS HIT IN STRAIT OF HORMUZ",
+      headline="IRAN SAYS 5 TANKERS HIT IN HORMUZ",
       deck="IRGC: five 'non-compliant' tankers exploded. US sees no Iranian fire; UKMTO confirms 3 hit.",
       why="WHY IT MATTERS  A fifth of world oil went via Hormuz.",
       src="IRGC VIA IRNA \u00b7 AP \u00b7 AFP", pin=(26.5, 56.3)),
@@ -86,7 +104,7 @@ BIG = [
       src="GOVT OF PAKISTAN \u00b7 BARRICK \u00b7 BBC", pin=(29.1, 61.9)),
  dict(n=3, region="EUROPE", field="War", tag="CONFIRMED",
       kicker="UKRAINE \u00b7 WAR", art="ukraine",
-      headline="RUSSIA STRIKES UKRAINE OVERNIGHT: 12 DEAD",
+      headline="RUSSIA STRIKES UKRAINE: 12 DEAD",
       deck="Missiles and drones hit 13 regions, aiming at the Kaniv dam. A drone struck people by a Christmas tree.",
       why="WHY IT MATTERS  The grid is the target as winter bites.",
       src="PRAVDA \u00b7 KYIV INDEPENDENT", pin=(50.45, 30.52)),
@@ -95,18 +113,13 @@ SMALL = [
  dict(n=4, region="ASIA-PACIFIC", field="Disaster", tag="CONFIRMED",
       kicker="CHINA \u00b7 DISASTER", art="fujian",
       headline="FUJIAN TUNNEL FIRE KILLS 26",
-      deck="Jikeng tunnel fire trapped 58 vehicles; 26 died, all bus passengers.",
+      deck="Jikeng tunnel fire trapped 58 vehicles; 26 died, all on one bus.",
       src="CCTV \u00b7 XINHUA", pin=(27.3, 120.2)),
  dict(n=5, region="AMERICAS", field="Justice", tag="CONFIRMED",
       kicker="US \u00b7 JUSTICE", art="forthood",
       headline="FORT HOOD GUNMAN SHOT BY FIRING SQUAD",
       deck="Hasan, who killed 13 in 2009, was shot \u2014 1st US execution in 65 years.",
       src="AP \u00b7 BBC", pin=(31.13, -97.78)),
- dict(n=6, region="MIDDLE EAST", field="War", tag="REPORTED",
-      kicker="HORMUZ \u00b7 US JET", art="f16",
-      headline="F-16 DOWN NEAR HORMUZ; FRIENDLY-FIRE PROBE",
-      deck="Jet down; pilot rescued. US probes friendly fire; Iran blames F-16.",
-      src="CENTCOM \u00b7 CNN", pin=(25.1, 56.3)),
  dict(n=7, region="MIDDLE EAST", field="War", tag="OFFICIAL",
       kicker="SAUDI ARABIA \u00b7 WAR", art="saudi",
       headline="SAUDI INTERCEPTS MISSILE AIMED AT RIYADH",
@@ -137,12 +150,19 @@ SMALL = [
       headline="TRUMP NAMES WALTZ AS PRESS SECRETARY",
       deck="Waltz takes the podium. He lost the security job over the Signal leak.",
       src="NYT \u00b7 AP", pin=(38.9, -77.04)),
- dict(n=13, region="AMERICAS", field="Tech", tag="CONFIRMED",
-      kicker="US \u00b7 TECH", art="huang",
-      headline="HUANG SAID \u201cI DO NOT RECALL\u201d 138 TIMES",
-      deck="\u201cI do not recall\u201d 138\u00d7, \u201cI don\u2019t know\u201d 122\u00d7 on AI chip exports.",
-      src="NYT \u00b7 CONGRESS", pin=(38.89, -77.01)),
+ dict(n=16, region="AMERICAS", field="Tech", tag="REPORTED",
+      kicker="AI \u00b7 ENCRYPTION", art="ai",
+      headline="OPENAI, ANTHROPIC: FIND SPURRED US WARNING",
+      deck="Their discovery on AI breaking encryption spurred the US warning.",
+      src="BBC", pin=(37.77, -122.42)),
+ dict(n=17, region="GLOBAL", field="Markets", tag="REPORTED",
+      kicker="MARKETS \u00b7 BITCOIN", art="bitcoin",
+      headline="BITCOIN NEARS 3-YEAR LOW",
+      deck="Quantum fears + AI stocks slide pull Bitcoin near a 3-year low.",
+      src="THE NATIONAL", pin=None),
 ]
+# v1.6: #6 F-16 demoted to ALSO (Fri carry-over; Sat news is the probe — see ALSO #6);
+#  #13 Huang demoted to ALSO (Washington x2 -> x1). #16/#17 promoted from ALSO.
 # ALSO one-liners: (n, label, text, source, pin lat/lon or None)
 # v1.1: cut 8 padding ALSO (#18 Greece, #19 Belgium, #27 Holiday, #28 Wayne,
 #  #33 SEC, #37 flu, #38 Roscoe's, #39 Siegel); survivors renumbered 14..32 in old order.
@@ -150,16 +170,19 @@ SMALL = [
 #  counted in the tally) moves to the END as 37, so 14-32 keep their v1.2
 #  numbers; the 4 former unnumbered ALSO_EXTRA lines take 33-36. Total 13 + 24 = 37.
 #  Labels are Title Case like the winner (not SCREAMING CAPS).
+# v1.6: #6 + #13 demoted here from pictured (sorted ascending, display order);
+#  #16/#17 promoted to pictured. #22 rewritten (P8): Guterres/Guardian — Iran
+#  reopens Hormuz if the US accepts its enrichment rights ("swap" = the exchange).
 ALSO = [
+ (6, "Hormuz", "Iran: another US F-16 shot the jet down", "CNN", (25.1, 56.3)),
+ (13, "US", "Huang: 'I do not recall' 138 times on AI chips", "NYT", (38.89, -77.01)),
  (14, "China", "China test-fired a satellite weapon", "REUTERS", (40.96, 100.29)),
  (15, "US", "AI tool Artex used to breach CIA, FBI, USDA", "NYT", (38.9, -77.04)),
- (16, "AI", "OpenAI, Anthropic prompted crypto warning", "BBC", (37.77, -122.42)),
- (17, "Markets", "Bitcoin nears 3-year low", "THE NATIONAL", None),
  (18, "Germany", "AfD bids for first state premier", "REUTERS", (52.12, 11.62)),
  (19, "Lebanon", "Hezbollah vows campaign vs govt", "REUTERS", (33.89, 35.5)),
  (20, "South Sudan", "Sign-up closes: 2.86m registered", "NEC", (4.85, 31.58)),
  (21, "US", "Hegseth to Congress: $1.5tn budget", "REUTERS", (34.27, -118.78)),
- (22, "UN", "Guterres: Hormuz open for enrichment", "GUARDIAN", (25.28, 51.53)),
+ (22, "UN", "Guterres: swap Hormuz for enrichment", "GUARDIAN", (25.28, 51.53)),
  (23, "Pakistan", "PM offers to host US\u2013Iran talks", "HORIZON", (33.68, 73.05)),
  (24, "US", "Mangione asks for 25-year maximum", "BBC", (40.71, -74.0)),
  (25, "Nepal", "Flood survivors seethe as aid lags 100 days", "AP", (27.72, 85.32)),
@@ -235,27 +258,31 @@ def pin_num(d, cx, cy, n, r=8):
 # already in the story data / numbers registry above — no new claims) ----
 CARD_META = {
     1: ("STRAIT OF HORMUZ", "5 CLAIMED · 3 CONFIRMED", "EAST OF THE STRAIT"),
-    2: ("REKO DIQ, PAKISTAN", "8 DEAD · 7 GUNMEN", "1,000+ EVACUATED"),
+    2: ("REKO DIQ, PAKISTAN", "8 HOSTAGES + 7 GUNMEN DEAD", "1,000+ EVACUATED"),
     3: ("UKRAINE", "12 DEAD · 13 REGIONS", "KANIV DAM TARGETED"),
     4: ("FUJIAN, CHINA", "26 DEAD", "58 VEHICLES TRAPPED"),
     5: ("FORT HOOD", "65 YEARS", "13:14 TEXAS"),
-    6: ("HORMUZ", "PILOT RESCUED", "OFF OMAN"),
     7: ("RIYADH", "2 INTERCEPTED", "RED SEA PIER HIT"),
     8: ("GAZA", "12 FLOODED", "40,000 SHELTERS LOST"),
     9: ("GAMBIA", "1,146,474 VOTERS", "RESULT DUE SUNDAY"),
     10: ("PLATEAU, NIGERIA", "50+ KILLED", "5 VILLAGES RAIDED"),
-    11: ("DOHA", "~1.6M CASUALTIES", "BIO-WEAPON WARNING"),
+    11: ("DOHA", "AI \u2018CATASTROPHIC\u2019", "BIO-WEAPON WARNING"),
     12: ("WASHINGTON", "3RD OF TERM 2", "FROM 1 JANUARY"),
-    13: ("WASHINGTON", "138× NO RECALL", "HEARING 10 DEC"),
+    16: ("SAN FRANCISCO", "US WARNING", "POST-QUANTUM FEARS"),
+    17: ("GLOBAL MARKETS", "NEAR 3-YEAR LOW", "NASDAQ -2.37%"),
 }
+# v1.6: #2 band states the split as a sum (8+7) — the verdict's "15 DEAD: 8 HOSTAGES,
+#  7 GUNMEN" is 353px at SANS_B(16), over the 332px band; the "+" form fits at 15px
+#  via the band_size() fit rule. #11 band now matches its AI headline; ~1.6M
+#  Russian casualties stays in the deck only. #6/#13 keys deleted (now ALSO).
 # ALSO per-story tags (same facts as the assert comment in render; drives the
-# winner-style "square = how sure" chips in the ALSO list). v1.3 numbers:
-#  CONFIRMED 5 (14 space weapon, 19 Lebanon, 25 Nepal, 28 Ghana, 37 Cuba),
+# winner-style "square = how sure" chips in the ALSO list). v1.6 numbers:
+#  CONFIRMED 6 (13 Huang, 14 space weapon, 19 Lebanon, 25 Nepal, 28 Ghana, 37 Cuba),
 #  OFFICIAL 4 (20 S. Sudan, 21 Hegseth, 22 Guterres, 23 Pakistan),
-#  REPORTED 15 (15 Artex, 16 encryption, 17 Bitcoin, 18 AfD, 24 Mangione,
+#  REPORTED 14 (6 F-16, 15 Artex, 18 AfD, 24 Mangione,
 #   26 Japan, 27 NZ, 29 Channel, 30 ICE, 31 Abby Choi, 32 Eisenkot,
 #   33 N. Korea, 34 Vatican, 35 Japan same-sex, 36 Man Utd).
-ALSO_TAG = {14: "CONFIRMED", 15: "REPORTED", 16: "REPORTED", 17: "REPORTED",
+ALSO_TAG = {6: "REPORTED", 13: "CONFIRMED", 14: "CONFIRMED", 15: "REPORTED",
             18: "REPORTED", 19: "CONFIRMED", 20: "OFFICIAL", 21: "OFFICIAL",
             22: "OFFICIAL", 23: "OFFICIAL", 24: "REPORTED", 25: "CONFIRMED",
             26: "REPORTED", 27: "REPORTED", 28: "CONFIRMED", 29: "REPORTED",
@@ -268,6 +295,15 @@ def disc(d, cx, cy, n, r, fill=NAVY, fsize=10):
     f = SANS_B(fsize)
     tw = d.textlength(str(n), font=f)
     d.text((cx - tw / 2, cy - fsize / 2 - 1), str(n), font=f, fill=(255, 255, 255))
+
+def band_size(d, stat, tag, bw, big):
+    # v1.6 P10: fit a long band stat by shrinking 1px at a time; only #2
+    # ("8 HOSTAGES + 7 GUNMEN DEAD") drops from 16 to 15. Deterministic;
+    # the render assert uses the same rule, so draw and assert never disagree.
+    for fs in ((16, 15, 14) if big else (12, 11, 10)):
+        if d.textlength(stat, font=SANS_B(fs)) + d.textlength(tag, font=SANS_B(9)) + 26 <= bw:
+            return fs
+    return 14 if big else 10
 
 def chip(d, x1, y, text, font, bg=RED):  # v1.3: winner chips are red, top-right of scenes
     w = d.textlength(text, font=font) + 12
@@ -317,8 +353,12 @@ def art_hormuz(d, x0, y0, x1, y1):
         d.line([x0 + w * (0.10 + k * 0.02), yy, x0 + w * (0.20 + k * 0.02), yy], fill=(120, 170, 195), width=2)
 
 def art_rekodiq(d, x0, y0, x1, y1):
-    # Winner-style: desert sky (L1) -> pale far dunes (L2) -> headframe + camp (L3)
-    # -> dark foreground ground + shadows (L4). Box 330x85; all coords fractional.
+    # v1.6 P3: the siege must be SEEN, not implied. Desert sky (L1) -> pale far
+    # dunes (L2) -> besieged camp: perimeter fence + gunmen/hostage silhouettes +
+    # headframe (L3) -> teal evacuation bus + boarding figures + helicopter (L4,
+    # the "1,000+ EVACUATED" made visible; chip repeats the number). Camp stays
+    # ochre/yellow-earth, the evac bus is teal-blue so the scene never reads as
+    # one brown smear at 300px. Box 330x85; all coords fractional.
     w, hh = x1 - x0, y1 - y0
     sky(d, (x0, y0, x1, y1), (244, 196, 120), (196, 138, 74))
     d.ellipse([x0 + w * 0.06, y0 + hh * 0.08, x0 + w * 0.16, y0 + hh * 0.30], fill=(252, 226, 150))
@@ -328,6 +368,14 @@ def art_rekodiq(d, x0, y0, x1, y1):
                (x1, y0 + hh * 0.56), (x1, y0 + hh * 0.70), (x0, y0 + hh * 0.70)], fill=(232, 196, 140))
     d.polygon([(x0, y1), (x0 + w * 0.28, y0 + hh * 0.62), (x0 + w * 0.64, y1)], fill=(214, 164, 96))
     d.polygon([(x0 + w * 0.46, y1), (x0 + w * 0.76, y0 + hh * 0.68), (x1, y1)], fill=(186, 138, 74))
+    # helicopter (top-left, evacuating): body + tail + rotor + skid + dust
+    hx0, hy0 = x0 + w * 0.05, y0 + hh * 0.10
+    d.ellipse([hx0, hy0, hx0 + w * 0.13, hy0 + hh * 0.16], fill=(52, 58, 64))
+    d.polygon([(hx0 + w * 0.12, hy0 + hh * 0.06), (hx0 + w * 0.21, hy0 + hh * 0.02),
+               (hx0 + w * 0.21, hy0 + hh * 0.08), (hx0 + w * 0.12, hy0 + hh * 0.12)], fill=(52, 58, 64))
+    d.line([hx0 - w * 0.02, hy0 - hh * 0.02, hx0 + w * 0.15, hy0 - hh * 0.02], fill=(40, 44, 50), width=3)
+    d.line([hx0 + w * 0.02, hy0 + hh * 0.17, hx0 + w * 0.11, hy0 + hh * 0.17], fill=(40, 44, 50), width=2)
+    d.ellipse([hx0 + w * 0.02, hy0 + hh * 0.22, hx0 + w * 0.10, hy0 + hh * 0.34], fill=(232, 200, 150))
     # mine headframe (dark trestle) + cross-bracing shading
     hx = x0 + w * 0.66
     d.polygon([(hx, y0 + hh * 0.30), (hx + w * 0.08, y0 + hh * 0.30), (hx + w * 0.06, y0 + hh * 0.86),
@@ -335,20 +383,46 @@ def art_rekodiq(d, x0, y0, x1, y1):
     d.rectangle([hx + w * 0.02, y0 + hh * 0.22, hx + w * 0.06, y0 + hh * 0.32], fill=(74, 52, 34))
     d.line([hx + w * 0.01, y0 + hh * 0.86, hx + w * 0.07, y0 + hh * 0.36], fill=(58, 40, 26), width=2)
     d.line([hx + w * 0.07, y0 + hh * 0.86, hx + w * 0.01, y0 + hh * 0.36], fill=(58, 40, 26), width=2)
-    # camp huts + truck + dust, with ground shadows
-    for bx in (0.09, 0.19, 0.29):
+    # camp huts + dust, with ground shadows
+    for bx in (0.30, 0.40, 0.50):
         d.ellipse([x0 + w * bx, y0 + hh * 0.88, x0 + w * (bx + 0.09), y0 + hh * 0.94], fill=(146, 104, 58))
         d.rectangle([x0 + w * bx, y0 + hh * 0.74, x0 + w * (bx + 0.07), y0 + hh * 0.88], fill=(120, 92, 60))
         d.polygon([(x0 + w * (bx - 0.01), y0 + hh * 0.74), (x0 + w * (bx + 0.035), y0 + hh * 0.64),
                    (x0 + w * (bx + 0.08), y0 + hh * 0.74)], fill=(96, 70, 44))
-    d.ellipse([x0 + w * 0.42, y0 + hh * 0.88, x0 + w * 0.56, y0 + hh * 0.94], fill=(146, 104, 58))
-    d.rectangle([x0 + w * 0.43, y0 + hh * 0.78, x0 + w * 0.54, y0 + hh * 0.88], fill=(90, 66, 40))
-    d.rectangle([x0 + w * 0.49, y0 + hh * 0.71, x0 + w * 0.54, y0 + hh * 0.78], fill=(110, 82, 52))
-    d.ellipse([x0 + w * 0.45, y0 + hh * 0.82, x0 + w * 0.47, y0 + hh * 0.88], fill=(40, 40, 40))
-    d.ellipse([x0 + w * 0.51, y0 + hh * 0.82, x0 + w * 0.53, y0 + hh * 0.88], fill=(40, 40, 40))
+    # perimeter fence: posts + two wire lines across the camp front
+    fy = y0 + hh * 0.66
+    for px in range(9):
+        fx = x0 + w * (0.28 + px * 0.075)
+        d.line([fx, fy - hh * 0.10, fx, fy + hh * 0.06], fill=(70, 50, 30), width=2)
+    d.line([x0 + w * 0.28, fy - hh * 0.08, x0 + w * 0.90, fy - hh * 0.08], fill=(90, 66, 40), width=1)
+    d.line([x0 + w * 0.28, fy - hh * 0.02, x0 + w * 0.90, fy - hh * 0.02], fill=(90, 66, 40), width=1)
+    # gunmen (dark, rifles raised) + hostages (hands up) inside the fence
+    for gx in (0.34, 0.44):
+        d.ellipse([x0 + w * gx, y0 + hh * 0.52, x0 + w * (gx + 0.025), y0 + hh * 0.58], fill=(30, 24, 18))
+        d.rectangle([x0 + w * (gx + 0.004), y0 + hh * 0.58, x0 + w * (gx + 0.021), y0 + hh * 0.72], fill=(30, 24, 18))
+        d.line([x0 + w * (gx + 0.02), y0 + hh * 0.58, x0 + w * (gx + 0.06), y0 + hh * 0.50], fill=(30, 24, 18), width=2)
+    for hx2 in (0.54, 0.60):
+        d.ellipse([x0 + w * hx2, y0 + hh * 0.56, x0 + w * (hx2 + 0.022), y0 + hh * 0.62], fill=(240, 230, 210))
+        d.rectangle([x0 + w * (hx2 + 0.003), y0 + hh * 0.62, x0 + w * (hx2 + 0.019), y0 + hh * 0.74], fill=(240, 230, 210))
+        d.line([x0 + w * hx2, y0 + hh * 0.62, x0 + w * (hx2 - 0.015), y0 + hh * 0.54], fill=(240, 230, 210), width=2)
+        d.line([x0 + w * (hx2 + 0.022), y0 + hh * 0.62, x0 + w * (hx2 + 0.037), y0 + hh * 0.54], fill=(240, 230, 210), width=2)
     d.ellipse([x0 + w * 0.36, y0 + hh * 0.52, x0 + w * 0.45, y0 + hh * 0.64], fill=(232, 200, 150))
+    # evacuation bus (teal-blue, foreground-left) + boarding figures + wheels
+    bx0, by0 = x0 + w * 0.03, y0 + hh * 0.70
+    d.ellipse([bx0, y0 + hh * 0.92, bx0 + w * 0.26, y0 + hh * 0.98], fill=(146, 104, 58))
+    d.rounded_rectangle([bx0, by0, bx0 + w * 0.24, y0 + hh * 0.92], radius=4, fill=(0, 122, 140))
+    d.rectangle([bx0 + w * 0.02, by0 + hh * 0.03, bx0 + w * 0.22, by0 + hh * 0.09], fill=(180, 225, 235))
+    for wx in range(4):
+        d.line([bx0 + w * (0.04 + wx * 0.05), by0 + hh * 0.03, bx0 + w * (0.04 + wx * 0.05), by0 + hh * 0.09],
+               fill=(0, 90, 105), width=1)
+    d.rectangle([bx0 + w * 0.19, by0 + hh * 0.10, bx0 + w * 0.23, by0 + hh * 0.22], fill=(8, 60, 72))
+    d.ellipse([bx0 + w * 0.04, y0 + hh * 0.88, bx0 + w * 0.07, y0 + hh * 0.94], fill=(30, 30, 34))
+    d.ellipse([bx0 + w * 0.18, y0 + hh * 0.88, bx0 + w * 0.21, y0 + hh * 0.94], fill=(30, 30, 34))
+    for fx2 in (0.26, 0.285):
+        d.ellipse([x0 + w * fx2, y0 + hh * 0.80, x0 + w * (fx2 + 0.018), y0 + hh * 0.85], fill=(40, 40, 44))
+        d.rectangle([x0 + w * (fx2 + 0.002), y0 + hh * 0.85, x0 + w * (fx2 + 0.016), y0 + hh * 0.94], fill=(40, 40, 44))
     # foreground: dark ground band
-    d.rectangle([x0, y0 + hh * 0.90, x1, y1], fill=(146, 104, 58))
+    d.rectangle([x0, y0 + hh * 0.94, x1, y1], fill=(146, 104, 58))
 
 def art_ukraine(d, x0, y0, x1, y1):
     # Winner-style: night sky + moon (L1) -> pale far skyline (L2) -> lit city +
@@ -378,14 +452,18 @@ def art_ukraine(d, x0, y0, x1, y1):
                (x0 + w * 0.55, y1), (x0, y1)], fill=(200, 214, 228))
     d.polygon([(x0 + w * 0.60, y1 - hh * 0.12), (x0 + w * 0.85, y1 - hh * 0.20), (x1, y1 - hh * 0.10),
                (x1, y1), (x0 + w * 0.60, y1)], fill=(200, 214, 228))
-    # dam (right): concrete wall + spill water
+    # dam (right): concrete wall + spill water + warm gate lights on top
     d.rectangle([x0 + w * 0.72, y0 + hh * 0.52, x0 + w * 0.98, y1 - hh * 0.30], fill=(120, 126, 134))
     d.rectangle([x0 + w * 0.72, y0 + hh * 0.52, x0 + w * 0.98, y0 + hh * 0.58], fill=(90, 96, 104))
     for wx in range(4):
         d.line([x0 + w * (0.74 + wx * 0.06), y0 + hh * 0.58, x0 + w * (0.735 + wx * 0.06), y1 - hh * 0.30],
                fill=(170, 205, 225), width=3)
-    # Christmas tree with lights (left foreground) + its shadow
+    for lx in (0.75, 0.81, 0.87, 0.93):
+        d.ellipse([x0 + w * lx - 2, y0 + hh * 0.53 - 2, x0 + w * lx + 2, y0 + hh * 0.53 + 2], fill=(250, 200, 90))
+    # warm glow behind the Christmas tree (the drone struck people HERE)
     tx = x0 + w * 0.64
+    d.ellipse([tx - w * 0.11, y0 + hh * 0.44, tx + w * 0.11, y1 - hh * 0.20], fill=(232, 150, 60))
+    d.ellipse([tx - w * 0.08, y0 + hh * 0.50, tx + w * 0.08, y1 - hh * 0.24], fill=(250, 190, 90))
     d.ellipse([tx - w * 0.05, y1 - hh * 0.10, tx + w * 0.05, y1 - hh * 0.04], fill=(190, 205, 220))
     d.polygon([(tx, y0 + hh * 0.52), (tx - w * 0.075, y1 - hh * 0.32), (tx + w * 0.075, y1 - hh * 0.32)],
               fill=(28, 92, 52))
@@ -395,6 +473,14 @@ def art_ukraine(d, x0, y0, x1, y1):
         d.ellipse([tx + w * lx - 2, y0 + hh * ly - 2, tx + w * lx + 2, y0 + hh * ly + 2], fill=(250, 170, 40))
     d.polygon([(tx - 3, y1 - hh * 0.32), (tx + 3, y1 - hh * 0.32), (tx + 3, y1 - hh * 0.24),
                (tx - 3, y1 - hh * 0.24)], fill=(96, 64, 36))
+    # v1.6 P3: people by the tree (the drone struck people gathered here) —
+    # dark silhouettes with warm rims, standing in the tree's glow on the snow
+    for px2, ph in ((0.545, 0.10), (0.575, 0.12), (0.725, 0.09)):
+        px0 = x0 + w * px2
+        d.ellipse([px0, y1 - hh * (0.30 + ph), px0 + w * 0.022, y1 - hh * (0.30 + ph - 0.03)], fill=(22, 26, 38))
+        d.rectangle([px0 + w * 0.002, y1 - hh * (0.30 + ph - 0.03), px0 + w * 0.020, y1 - hh * 0.28], fill=(22, 26, 38))
+        d.line([px0 + w * 0.020, y1 - hh * (0.30 + ph - 0.03), px0 + w * 0.026, y1 - hh * (0.30 + ph - 0.02)],
+               fill=(250, 190, 90), width=1)
     # drone streak
     d.line([x0 + w * 0.36, y0 + hh * 0.24, x0 + w * 0.58, y0 + hh * 0.40], fill=(250, 220, 120), width=2)
     d.ellipse([x0 + w * 0.57, y0 + hh * 0.38, x0 + w * 0.59, y0 + hh * 0.42], fill=(250, 220, 120))
@@ -451,35 +537,40 @@ def art_forthood(d, x0, y0, x1, y1):
         d.rectangle([x0 + w * (rx + 0.005), y0 + hh * 0.44, x0 + w * (rx + 0.035), y0 + hh * 0.80], fill=(30, 30, 34))
         d.line([x0 + w * (rx + 0.04), y0 + hh * 0.46, x0 + w * (rx + 0.10), y0 + hh * 0.40], fill=(30, 30, 34), width=3)
 
-def art_f16(d, x0, y0, x1, y1):
-    # Winner-style: sky + clouds (L1) -> diving jet (L2) -> sea + rescue boat (L3)
-    # -> dark foreground sea + boat shadow (L4). Box 195x49; fractional.
+def art_ai(d, x0, y0, x1, y1):
+    # v1.6 P1/P3: AI encryption warning — dark teal server room (L1) -> code rain
+    # (L2) -> glowing quantum chip + broken padlock (L3) -> dark floor + glow (L4).
+    # Teal/green/gold palette, distinct from every other small scene. Box 195x49.
     w, hh = x1 - x0, y1 - y0
-    sky(d, (x0, y0, x1, y0 + hh * 0.5), (90, 150, 190), (210, 225, 235))
-    d.ellipse([x0 + w * 0.08, y0 + hh * 0.12, x0 + w * 0.26, y0 + hh * 0.26], fill=(235, 240, 245))
-    d.ellipse([x0 + w * 0.18, y0 + hh * 0.06, x0 + w * 0.34, y0 + hh * 0.18], fill=(240, 244, 248))
-    # sea + wave highlights
-    d.rectangle([x0, y0 + hh * 0.5, x1, y1], fill=(24, 88, 128))
-    for wy in (0.60, 0.75, 0.90):
-        yy = y0 + hh * wy
-        for k in range(5):
-            xx = x0 + w * 0.05 + k * w * 0.20
-            d.line([xx, yy, xx + w * 0.09, yy], fill=(120, 190, 220), width=2)
-    # jet diving (grey delta) + contrail
-    d.polygon([(x0 + w * 0.60, y0 + hh * 0.10), (x0 + w * 0.76, y0 + hh * 0.30),
-               (x0 + w * 0.64, y0 + hh * 0.34), (x0 + w * 0.56, y0 + hh * 0.24)], fill=(70, 76, 84))
-    d.polygon([(x0 + w * 0.64, y0 + hh * 0.30), (x0 + w * 0.70, y0 + hh * 0.46),
-               (x0 + w * 0.65, y0 + hh * 0.46)], fill=(70, 76, 84))
-    d.line([x0 + w * 0.56, y0 + hh * 0.22, x0 + w * 0.42, y0 + hh * 0.12], fill=(200, 200, 200), width=2)
-    # rescue boat (orange) + shadow on the water + wake
-    d.ellipse([x0 + w * 0.16, y0 + hh * 0.80, x0 + w * 0.46, y0 + hh * 0.88], fill=(10, 50, 80))
-    d.polygon([(x0 + w * 0.18, y0 + hh * 0.64), (x0 + w * 0.43, y0 + hh * 0.64),
-               (x0 + w * 0.40, y0 + hh * 0.78), (x0 + w * 0.21, y0 + hh * 0.78)], fill=(230, 110, 30))
-    d.rectangle([x0 + w * 0.26, y0 + hh * 0.54, x0 + w * 0.35, y0 + hh * 0.64], fill=(250, 250, 250))
-    d.line([x0 + w * 0.14, y0 + hh * 0.72, x0 + w * 0.06, y0 + hh * 0.74], fill=(255, 255, 255), width=2)
-    d.line([x0 + w * 0.46, y0 + hh * 0.72, x0 + w * 0.54, y0 + hh * 0.74], fill=(255, 255, 255), width=2)
-    # foreground: darker sea band
-    d.rectangle([x0, y0 + hh * 0.88, x1, y1], fill=(16, 64, 96))
+    sky(d, (x0, y0, x1, y1), (8, 38, 56), (16, 74, 88))
+    # code rain (pale green dashes)
+    for cx in (0.06, 0.16, 0.26, 0.88, 0.94):
+        for cy in (0.12, 0.34, 0.56):
+            if (int(cx * 100) + int(cy * 100)) % 3 == 0:
+                d.line([x0 + w * cx, y0 + hh * cy, x0 + w * cx, y0 + hh * (cy + 0.08)], fill=(90, 200, 160), width=2)
+    # glow behind the chip
+    d.ellipse([x0 + w * 0.52, y0 + hh * 0.10, x0 + w * 0.86, y0 + hh * 0.90], fill=(24, 110, 110))
+    # quantum chip (teal square, gold pins, circuit lines)
+    d.rectangle([x0 + w * 0.58, y0 + hh * 0.22, x0 + w * 0.82, y0 + hh * 0.78], fill=(10, 160, 140))
+    d.rectangle([x0 + w * 0.78, y0 + hh * 0.22, x0 + w * 0.82, y0 + hh * 0.78], fill=(8, 120, 105))
+    d.rectangle([x0 + w * 0.63, y0 + hh * 0.34, x0 + w * 0.77, y0 + hh * 0.66], fill=(16, 190, 165))
+    for px in (0.60, 0.65, 0.70, 0.75, 0.80):
+        d.line([x0 + w * px, y0 + hh * 0.14, x0 + w * px, y0 + hh * 0.22], fill=(220, 180, 60), width=2)
+        d.line([x0 + w * px, y0 + hh * 0.78, x0 + w * px, y0 + hh * 0.86], fill=(220, 180, 60), width=2)
+    d.line([x0 + w * 0.64, y0 + hh * 0.50, x0 + w * 0.76, y0 + hh * 0.50], fill=(8, 90, 80), width=2)
+    d.line([x0 + w * 0.70, y0 + hh * 0.36, x0 + w * 0.70, y0 + hh * 0.64], fill=(8, 90, 80), width=2)
+    # broken padlock (gold shackle split open at the top, dark body, bright crack)
+    lx0, ly0 = x0 + w * 0.10, y0 + hh * 0.34
+    d.arc([lx0, ly0, lx0 + w * 0.20, ly0 + hh * 0.34], 180, 265, fill=(220, 180, 60), width=4)
+    d.arc([lx0 + w * 0.10, ly0, lx0 + w * 0.20, ly0 + hh * 0.16], 335, 360, fill=(220, 180, 60), width=4)
+    d.rounded_rectangle([lx0 - w * 0.01, ly0 + hh * 0.22, lx0 + w * 0.21, ly0 + hh * 0.56], radius=3, fill=(52, 58, 68))
+    d.line([lx0 + w * 0.08, ly0 + hh * 0.26, lx0 + w * 0.12, ly0 + hh * 0.40], fill=(250, 220, 120), width=2)
+    d.ellipse([lx0 + w * 0.08, ly0 + hh * 0.32, lx0 + w * 0.12, ly0 + hh * 0.40], fill=(250, 220, 120))
+    d.rectangle([lx0 + w * 0.09, ly0 + hh * 0.40, lx0 + w * 0.11, ly0 + hh * 0.48], fill=(250, 220, 120))
+    # foreground: dark floor band + chip shadow
+    d.rectangle([x0, y0 + hh * 0.88, x1, y1], fill=(6, 26, 40))
+    d.ellipse([x0 + w * 0.56, y0 + hh * 0.88, x0 + w * 0.84, y0 + hh * 0.94], fill=(6, 26, 40))
+
 
 def art_saudi(d, x0, y0, x1, y1):
     # Winner-style: night sky + stars (L1) -> pale far skyline (L2) -> Riyadh
@@ -669,43 +760,42 @@ def art_waltz(d, x0, y0, x1, y1):
                (x1, y1), (x0 + w * 0.78, y1)], fill=(75, 120, 70))
     d.rectangle([x0, y0 + hh * 0.90, x1, y1], fill=(70, 115, 65))
 
-def art_huang(d, x0, y0, x1, y1):
-    # Winner-style: sky (L1) -> pale distant skyline (L2) -> Capitol (L3) ->
-    # lawn + chip (L4). Box 195x49; fractional.
+def art_bitcoin(d, x0, y0, x1, y1):
+    # v1.6 P1/P3: Bitcoin near a 3-year low — deep navy chart room (L1) -> faint
+    # grid (L2) -> falling candles + red trend line (L3) -> big orange coin +
+    # shadow (L4). Orange-on-navy, distinct from every other small scene. 195x49.
     w, hh = x1 - x0, y1 - y0
-    sky(d, (x0, y0, x1, y1), (70, 120, 180), (200, 220, 235))
-    d.ellipse([x0 + w * 0.08, y0 + hh * 0.08, x0 + w * 0.22, y0 + hh * 0.26], fill=(238, 242, 248))
-    d.ellipse([x0 + w * 0.18, y0 + hh * 0.04, x0 + w * 0.30, y0 + hh * 0.18], fill=(242, 246, 250))
-    # distant skyline (pale grey)
-    for bx, bw, bh in ((0.02, 0.08, 0.22), (0.14, 0.06, 0.28), (0.88, 0.08, 0.20)):
-        d.rectangle([x0 + w * bx, y1 - hh * 0.22 - hh * bh, x0 + w * (bx + bw), y1 - hh * 0.22],
-                    fill=(180, 190, 200))
-    # Capitol dome (white) + wings
-    d.rectangle([x0 + w * 0.33, y0 + hh * 0.50, x0 + w * 0.67, y0 + hh * 0.86], fill=(245, 245, 240))
-    d.pieslice([x0 + w * 0.38, y0 + hh * 0.06, x0 + w * 0.62, y0 + hh * 0.56], 180, 360, fill=(245, 245, 240))
-    d.rectangle([x0 + w * 0.48, y0, x0 + w * 0.52, y0 + hh * 0.14], fill=(245, 245, 240))
-    for cx in (0.36, 0.44, 0.52, 0.60):
-        d.rectangle([x0 + w * cx, y0 + hh * 0.56, x0 + w * (cx + 0.03), y0 + hh * 0.86], fill=(220, 220, 212))
-    d.rectangle([x0 + w * 0.15, y0 + hh * 0.66, x0 + w * 0.31, y0 + hh * 0.86], fill=(238, 238, 232))
-    d.rectangle([x0 + w * 0.69, y0 + hh * 0.66, x0 + w * 0.85, y0 + hh * 0.86], fill=(232, 232, 224))
-    # lawn + dome shadow + darker foreground band
-    d.rectangle([x0, y0 + hh * 0.86, x1, y1], fill=(110, 150, 95))
-    d.polygon([(x0 + w * 0.60, y0 + hh * 0.86), (x0 + w * 0.78, y0 + hh * 0.86),
-               (x0 + w * 0.84, y1), (x0 + w * 0.62, y1)], fill=(90, 128, 78))
-    d.rectangle([x0, y0 + hh * 0.92, x1, y1], fill=(90, 128, 78))
-    # chip foreground (green square, gold pins) + shadow + darker right edge
-    d.ellipse([x0 + w * 0.72, y0 + hh * 0.88, x0 + w * 0.96, y0 + hh * 0.94], fill=(70, 100, 60))
-    d.rectangle([x0 + w * 0.73, y0 + hh * 0.46, x0 + w * 0.94, y0 + hh * 0.88], fill=(20, 90, 50))
-    d.rectangle([x0 + w * 0.90, y0 + hh * 0.46, x0 + w * 0.94, y0 + hh * 0.88], fill=(14, 70, 40))
-    d.rectangle([x0 + w * 0.77, y0 + hh * 0.56, x0 + w * 0.89, y0 + hh * 0.78], fill=(30, 120, 65))
-    for px in (0.75, 0.80, 0.85, 0.90):
-        d.line([x0 + w * px, y0 + hh * 0.88, x0 + w * px, y0 + hh * 0.92], fill=(220, 180, 60), width=2)
-        d.line([x0 + w * px, y0 + hh * 0.38, x0 + w * px, y0 + hh * 0.46], fill=(220, 180, 60), width=2)
+    sky(d, (x0, y0, x1, y1), (14, 22, 46), (38, 58, 96))
+    for gy in (0.25, 0.50, 0.75):
+        d.line([x0, y0 + hh * gy, x1, y0 + hh * gy], fill=(70, 90, 130), width=1)
+    # candles, descending left -> right (green up, red down)
+    candles = [(0.34, 0.30, 0.42, (40, 180, 120)), (0.42, 0.22, 0.36, (220, 70, 60)),
+               (0.50, 0.34, 0.50, (220, 70, 60)), (0.58, 0.18, 0.32, (220, 70, 60)),
+               (0.66, 0.28, 0.46, (220, 70, 60)), (0.74, 0.14, 0.28, (220, 70, 60)),
+               (0.82, 0.22, 0.40, (40, 180, 120))]
+    for cx, top, hgt, col in candles:
+        d.rectangle([x0 + w * cx, y0 + hh * top, x0 + w * (cx + 0.05), y0 + hh * (top + hgt)], fill=col)
+        d.line([x0 + w * (cx + 0.025), y0 + hh * (top - 0.08), x0 + w * (cx + 0.025), y0 + hh * (top + hgt + 0.08)], fill=col, width=1)
+    # falling trend line + arrowhead
+    d.line([x0 + w * 0.34, y0 + hh * 0.22, x0 + w * 0.92, y0 + hh * 0.78], fill=(250, 90, 70), width=3)
+    d.polygon([(x0 + w * 0.92, y0 + hh * 0.78), (x0 + w * 0.86, y0 + hh * 0.74), (x0 + w * 0.87, y0 + hh * 0.84)], fill=(250, 90, 70))
+    # big orange coin (foreground-left, circular) + B + shadow
+    cx0, cy0 = x0 + w * 0.04, y0 + hh * 0.28
+    d.ellipse([cx0, cy0, cx0 + w * 0.17, cy0 + hh * 0.68], fill=(160, 90, 10))
+    d.ellipse([cx0 + w * 0.01, cy0 + hh * 0.02, cx0 + w * 0.16, cy0 + hh * 0.66], fill=(247, 147, 26))
+    d.ellipse([cx0 + w * 0.035, cy0 + hh * 0.06, cx0 + w * 0.135, cy0 + hh * 0.62], fill=(247, 147, 26), outline=(255, 190, 90), width=1)
+    d.text((cx0 + w * 0.055, cy0 + hh * 0.10), "B", font=SANS_B(20), fill=(255, 255, 255))
+    d.line([cx0 + w * 0.065, cy0 + hh * 0.04, cx0 + w * 0.065, cy0 + hh * 0.64], fill=(255, 255, 255), width=2)
+    d.line([cx0 + w * 0.105, cy0 + hh * 0.04, cx0 + w * 0.105, cy0 + hh * 0.64], fill=(255, 255, 255), width=2)
+    # foreground: dark band
+    d.rectangle([x0, y0 + hh * 0.90, x1, y1], fill=(10, 16, 34))
+
 
 ART = {"hormuz": art_hormuz, "rekodiq": art_rekodiq, "ukraine": art_ukraine,
-       "fujian": art_fujian, "forthood": art_forthood, "f16": art_f16,
+       "fujian": art_fujian, "forthood": art_forthood, "ai": art_ai,
+       "bitcoin": art_bitcoin,
        "saudi": art_saudi, "gaza": art_gaza, "gambia": art_gambia,
-       "nigeria": art_nigeria, "mi6": art_mi6, "waltz": art_waltz, "huang": art_huang}
+       "nigeria": art_nigeria, "mi6": art_mi6, "waltz": art_waltz}
 
 # ---- world map (rough equirectangular continents; schematic, ade-alam style) ----
 CONTINENTS = [
@@ -799,6 +889,8 @@ def draw_map(d, box):
         d.ellipse([cx + dx - 3, cy + dy - 3, cx + dx + 3, cy + dy + 3], fill=RED,
                   outline=(255, 255, 255), width=1)
     for s in BIG + SMALL:
+        if s.get("pin") is None:  # v1.6: #17 Bitcoin is global — no pin, no map dot
+            continue
         cx, cy = project(s["pin"][1], s["pin"][0], box)
         dx, dy = NUDGE.get(s["n"], (0, 0))
         pin_num(d, cx + dx, cy + dy, s["n"])
@@ -806,8 +898,10 @@ def draw_map(d, box):
 # ---- layout ----
 def draw_card_big(d, s, x, y, w, h):
     # v1.4 winner glyph sizes (card y156-414): label 16, scene 85, band 24,
-    # region 12, headline 23px/2 lines pitch 25 (starts y306 abs), deck 14px/<=2
-    # lines pitch 15, WHY 11+12, source 11, band stat 16, chip 10, place 12.
+    # region 12, headline 27px/2 lines pitch 25 (starts y306 abs, v1.6 P13:
+    # 23 -> 27, cap 15 -> 18; #1/#3 headlines shortened to stay 2 lines),
+    # deck 14px/<=2 lines pitch 15, WHY 11+12, source 11, band stat 16 (15
+    # for #2 via band_size), chip 10, place 12.
     place, stat, cap = CARD_META[s["n"]]
     d.rectangle([x, y, x + w, y + h], fill=CARD, outline=LINE, width=1)
     disc(d, x + 11, y + 8, s["n"], 8, fsize=9)
@@ -818,14 +912,15 @@ def draw_card_big(d, s, x, y, w, h):
     by = sy + 85
     d.rectangle([x + 1, by, x + w - 1, by + 24], fill=NAVY)
     pill(d, x + 6, by + 5, s["tag"])
-    sw = d.textlength(stat, font=SANS_B(16))
-    d.text((x + w - 6 - sw, by + 2), stat, font=SANS_B(16), fill=(255, 214, 120))
+    bfs = band_size(d, stat, s["tag"], w, True)
+    sw = d.textlength(stat, font=SANS_B(bfs))
+    d.text((x + w - 6 - sw, by + 2), stat, font=SANS_B(bfs), fill=(255, 214, 120))
     cy = by + 26
     d.text((x + 8, cy), s["region"] + " · " + s["field"].upper(), font=SANS_B(12), fill=RED)
     cy += 13
     cy += 10  # winner headline starts y306 on a y156 card
-    for ln in wrap(d, s["headline"], SERIF_B(23), w - 16):
-        d.text((x + 8, cy), ln, font=SERIF_B(23), fill=INK)
+    for ln in wrap(d, s["headline"], SERIF_B(27), w - 16):
+        d.text((x + 8, cy), ln, font=SERIF_B(27), fill=INK)
         cy += 25
     cy += 2
     for ln in wrap(d, s["deck"], SERIF(14), w - 16)[:2]:
@@ -855,8 +950,9 @@ def draw_card_small(d, s, x, y, w, h):
     by = sy + 49
     d.rectangle([x + 1, by, x + w - 1, by + 20], fill=NAVY)
     pill(d, x + 5, by + 4, s["tag"], font=SANS_B(9))
-    sw = d.textlength(stat, font=SANS_B(12))
-    d.text((x + w - 5 - sw, by + 3), stat, font=SANS_B(12), fill=(255, 214, 120))
+    bfs = band_size(d, stat, s["tag"], w, False)
+    sw = d.textlength(stat, font=SANS_B(bfs))
+    d.text((x + w - 5 - sw, by + 3), stat, font=SANS_B(bfs), fill=(255, 214, 120))
     cy = by + 26
     d.text((x + 7, cy), s["region"] + " · " + s["field"].upper(), font=SANS_B(11), fill=RED)
     cy += 11
@@ -882,13 +978,14 @@ def render():
     tags = {}
     for s in pictured:
         tags[s["tag"]] = tags.get(s["tag"], 0) + 1
-    # ALSO per-story tags from ni1205-research.md §2 (v1.3 numbers):
-    #  CONFIRMED 5 (#14 space weapon, #19 Lebanon, #25 Nepal, #28 Ghana, #37 Cuba),
+    # ALSO per-story tags from ni1205-research.md §2 (v1.6 numbers):
+    #  CONFIRMED 6 (#13 Huang, #14 space weapon, #19 Lebanon, #25 Nepal,
+    #   #28 Ghana, #37 Cuba),
     #  OFFICIAL 4 (#20 S. Sudan, #21 Hegseth, #22 Guterres, #23 Pakistan),
-    #  REPORTED 15 (#15 Artex, #16 encryption, #17 Bitcoin, #18 AfD, #24 Mangione,
+    #  REPORTED 14 (#6 F-16, #15 Artex, #18 AfD, #24 Mangione,
     #   #26 Japan, #27 NZ, #29 Channel, #30 ICE, #31 Abby Choi, #32 Eisenkot,
     #   #33 N. Korea, #34 Vatican, #35 Japan same-sex, #36 Man Utd).
-    also_tags = {"CONFIRMED": 5, "OFFICIAL": 4, "REPORTED": 15}
+    also_tags = {"CONFIRMED": 6, "OFFICIAL": 4, "REPORTED": 14}
     _tc = {}
     for _t in ALSO_TAG.values():
         _tc[_t] = _tc.get(_t, 0) + 1
@@ -896,15 +993,18 @@ def render():
     total_tags = dict(tags)
     for t, c in also_tags.items():
         total_tags[t] = total_tags.get(t, 0) + c
-    assert tags == {"CLAIM": 1, "CONFIRMED": 7, "OFFICIAL": 3, "REPORTED": 2}, tags
+    assert tags == {"CLAIM": 1, "CONFIRMED": 6, "OFFICIAL": 3, "REPORTED": 3}, tags
     assert total_tags == {"CLAIM": 1, "CONFIRMED": 12, "OFFICIAL": 7, "REPORTED": 17}, total_tags
     assert sum(total_tags.values()) == 37
     regions = {}
     for s in pictured:
         regions[s["region"]] = regions.get(s["region"], 0) + 1
-    # v1.3: v1.2 ALSO regions + N. Korea + Japan same-sex -> APAC, Vatican + Man Utd -> EU
-    also_regions = {"ASIA-PACIFIC": 8, "AMERICAS": 6, "EUROPE": 4, "MIDDLE EAST": 3,
-                    "AFRICA": 2, "GLOBAL": 1}
+    # v1.6: ALSO regions shift with the P1 swap (#6 ME + #13 AM join ALSO;
+    #  #16 AM + #17 GLOBAL leave it): ME 3 -> 4, GLOBAL 1 -> 0. Totals over
+    #  all 37 stories are UNCHANGED (ME 7, APAC 10, EU 6, AM 9, AF 4, GLOBAL 1),
+    #  so NI-N15 stays 15/37 = 40.5% — swaps cannot move it (see header note).
+    also_regions = {"ASIA-PACIFIC": 8, "AMERICAS": 6, "EUROPE": 4, "MIDDLE EAST": 4,
+                    "AFRICA": 2, "GLOBAL": 0}
     for r, c in also_regions.items():
         regions[r] = regions.get(r, 0) + c
     assert regions == {"MIDDLE EAST": 7, "ASIA-PACIFIC": 10, "EUROPE": 6,
@@ -927,6 +1027,8 @@ def render():
     # pin separation (NI-I6): numbered pins >16 px apart, pin-dot >11, dot-dot >6
     _pts = []
     for s in pictured:
+        if s.get("pin") is None:  # v1.6: #17 Bitcoin has no pin
+            continue
         cx, cy = project(s["pin"][1], s["pin"][0], (6, 782, 346, 935))
         dx, dy = NUDGE.get(s["n"], (0, 0))
         _pts.append((s["n"], cx + dx, cy + dy, 8))
@@ -945,13 +1047,13 @@ def render():
         place, stat, cap = CARD_META[s["n"]]
         assert place and stat and cap, s["n"]
         bw = 332 if s in BIG else 196
-        sf = SANS_B(16) if s in BIG else SANS_B(12)  # v1.4 winner band stats
+        bfs = band_size(dd, stat, s["tag"], bw, s in BIG)  # v1.6 P10 fit rule
         pf = SANS_B(9)  # v1.4: pills 9px on both card sizes
-        assert (dd.textlength(stat, font=sf) + dd.textlength(s["tag"], font=pf) + 26) <= bw, ("stat band", s["n"])
+        assert (dd.textlength(stat, font=SANS_B(bfs)) + dd.textlength(s["tag"], font=pf) + 26) <= bw, ("stat band", s["n"])
         cf = SANS_B(10) if s in BIG else SANS_B(9)  # v1.4 winner chips
         assert dd.textlength(cap, font=cf) + 12 <= bw - 8, ("chip", s["n"])
     for s in BIG:
-        assert len(wrap(dd, s["headline"], SERIF_B(23), 316)) <= 2, s["n"]
+        assert len(wrap(dd, s["headline"], SERIF_B(27), 316)) <= 2, s["n"]  # v1.6 P13
         assert len(wrap(dd, s["deck"], SERIF(14), 316)) <= 2, s["n"]  # v1.4 winner shape: <=2
         wl = "WHY IT MATTERS  "
         assert s["why"].startswith(wl), s["n"]
@@ -1000,13 +1102,16 @@ def render():
         cx = 108 + i * cw
         if i:
             d.line([cx, SY + 4, cx, SY + 52], fill=LINE, width=1)
-        fnum = SERIF_B(24)  # v1.4: winner uses 24 even for 5-9 char numbers
-        d.text((cx + 26, SY + 12), num, font=fnum, fill=NAVY)
-        disc(d, cx + 13, SY + 20, pn, 9)
+        fnum = SERIF_B(30)  # v1.6 P4: 24 -> 30 + stroke 2 (strip ink/cell
+        # v1.5 ~376 -> ~840+ by the verdict's method, lum<~95 y95-156).
+        # Numbers at SY+8 (ink ends ~y132) + labels at SY+38: 3px clear gap —
+        # at SY+12/SY+36 the 30px digits touched the label tops.
+        d.text((cx + 26, SY + 8), num, font=fnum, fill=NAVY, stroke_width=2, stroke_fill=NAVY)
+        disc(d, cx + 13, SY + 20, pn, 11)
         labs = wrap(d, lab, SANS(9), cw - 16)
         assert len(labs) <= 2, ("strip label", num, labs)
         for j, ln in enumerate(labs):
-            d.text((cx + 10, SY + 36 + j * 10), ln, font=SANS(9), fill=GREY)
+            d.text((cx + 10, SY + 38 + j * 10), ln, font=SANS(9), fill=GREY)
     # ---- v1.3: NO TIMELINE. Winner has no "day in hours" strip; the 6 milestones
     # live on as dated stories (#15, #9, #2, #5, #24, #1). Space goes to map + scenes.
     # ---- big cards (winner frame: y156 h258, x 6/346/686 w332) ----
