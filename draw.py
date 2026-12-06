@@ -1277,8 +1277,14 @@ def draw_card_small(d, img, s, x, y, w, h):
     d.text((x + 28, y + 13), place, font=SANS_B(11), fill=(255, 255, 255))
     # v1.9.2: winner ni1204 has a cap chip on only 2/10 small cards (#8 Sarov,
     # #13 Sydney — the last card of each small row). The other 8 small cards
-    # have a bare scene. Keep the (red) chip only on #8 and #13.
-    if s["n"] in (8, 13):
+    # have a bare scene. Keep the chip only on #8 and #13.
+    # v1.9.3: winner's #8 Sarov chip is DARK GREEN bg + white text (measured
+    # on ni1204: dark-green modal ~(47,106,64); only #13 Sydney is truly
+    # red). #8 Gambia gets the winner green (GREEN = (45,124,61), CONFIRMED
+    # pill, winner-sampled); #13 Markets stays PILL_RED.
+    if s["n"] == 8:
+        chip(d, x + w - 4, y + 11, cap, SANS_B(9), bg=GREEN)  # on the scene, top-right
+    elif s["n"] == 13:
         chip(d, x + w - 4, y + 11, cap, SANS_B(9))  # on the scene, top-right
     by = y + 61
     d.rectangle([x + 1, by, x + w - 1, by + 19], fill=NAVY)
