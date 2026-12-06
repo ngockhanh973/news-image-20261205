@@ -91,6 +91,29 @@ NUMBERS REGISTRY (1 number per event; sources in ni1205-research.md; used verbat
 #   Ukraine city, Fujian tunnel (+bigger flames), MI6 towers, Nigeria ground,
 #   Saudi towers. Scenes otherwise kept — v1.7 already matches/beats winner
 #   on saturation (big1 0.522 vs 0.423) and contrast (0.228 vs 0.180).
+# v1.9 (06/12, user 21:48 "follow the winner exactly — badge + per-card region"):
+#  the v1.8 full-width navy bar was built on a misread. PIL + eye on the winner
+#  show the real header: a NAVY BADGE as wide as its title (big ~20px tall,
+#  small ~17px), sitting ON the scene at y+8, with the scene visible to its
+#  right and above it; a 3px saturated STRIP across the card top at y+1..y+3;
+#  and the cap pill ON THE SCENE at the top-right, level with the badge
+#  (the winner's big1 purple claim-pill sits bottom-right instead, where
+#  its sky is empty — that is the WINNER's big1 chip; our big1 cap is a
+#  plain fact, so it stays red and top-right like the winner's big2/big3). Scenes therefore run the full header height again — big
+#  106px (y..y+106), small 61px (y..y+61) — and the band drops back to
+#  y+106 (big, 24px) / y+61 (small, 20px). Region text moves +2/+1 to sit on
+#  the winner's ink rows. FIX B: one accent hue per card, not a blanket red —
+#  the strip is the saturated version, the region line the muted version
+#  (big1 red, big2 violet-blue, big3 rose, my #4 blue-grey, #5 violet,
+#  #7 green, #8 orange-tan, #9 violet, #10 brown, #11 red, #12 olive,
+#  #16 cyan, #17 teal — all measured per slot, §0 of the builder log). The old
+#  redness >= 80 gate was miscalibrated (the winner itself only reaches ~80
+#  on big1); the assert now checks the red / non-red split per card. Small
+#  headers that cannot fit badge + chip at full length are shortened again
+#  (#4 place -> FUJIAN, #9/#10/#11/#12 chips trimmed; the dropped words stay
+#  in the deck or band). Bitcoin's coin drops below the badge row so the badge
+#  does not eat it. Everything else (6 v1.8 fixes, band pills, strip, ALSO,
+#  DATE CHECK, footer) is untouched.
 BANNED NUMBERS (other days' news — never printed as 05/12 facts): Papua 62, Tunisia 23,
 Sarov 5, US jobs -6,000, Bolton 6 months, RBI 6%, Lagarde WEF, Tuam 21, Ebola, FAA stop.
 DATE CHECK (printed on page): every story happened or was first reported Sat 5 Dec 2026.
@@ -157,10 +180,27 @@ DC_RED = (150, 58, 58)      # v1.7: winner DATE CHECK label red, muted
 TERRA = (186, 101, 96)      # v1.7: winner DATE CHECK border terracotta
 DC_BG = (255, 250, 240)     # v1.7: winner DATE CHECK pale box background
 
-# v1.8 colours (all measured on winner ni1204, see builder log §0):
-REGION_RED = (150, 68, 68)  # Fix 5a: region/category line, muted red, ALL cards (was GREY — v1.7 was WRONG;
-                            # winner big1 mean (149,75,73); core redness 82 >= 80 gate; per-card hue varies
-                            # on winner (big2 purple, small9 brown) but blanket muted red is the user call)
+# v1.9 accent system (measured on winner ni1204, see builder log §0 — every
+# card carries ONE accent hue: saturated at the 3px top strip, muted on the
+# region/category line. The v1.8 blanket red was wrong: big2 is violet-blue,
+# #4 blue-grey, #7 green, #9 violet, #16 cyan, and so on. Colours below are
+# the per-slot values, keyed by our story number: big slots 1-3, small slots
+# in pictured order 4, 5, 7, 8, 9, 10, 11, 12, 16, 17.)
+STRIP_COL = {1: (179, 53, 45), 2: (92, 74, 174), 3: (187, 25, 86),
+             4: (74, 85, 102), 5: (106, 67, 164), 7: (44, 131, 68),
+             8: (208, 122, 19), 9: (92, 79, 170), 10: (147, 82, 31),
+             11: (186, 52, 50), 12: (131, 109, 21), 16: (15, 126, 172),
+             17: (28, 144, 132)}
+REGION_COL = {1: (152, 80, 72), 2: (106, 96, 145), 3: (144, 62, 88),
+              4: (97, 100, 108), 5: (109, 94, 138), 7: (80, 130, 97),
+              8: (183, 134, 74), 9: (106, 97, 143), 10: (136, 103, 78),
+              11: (149, 85, 77), 12: (132, 124, 75), 16: (78, 126, 138),
+              17: (80, 137, 130)}
+# Red-pattern cards (region redness R-max(G,B) >= 25): 1, 3, 8, 10, 11.
+# Every other card sits at redness <= 8. The old blanket gate (>= 80) was
+# miscalibrated against the winner itself (big1 only reaches ~80); the
+# render assert below checks this per-card split instead.
+REGION_RED_CARDS = (1, 3, 8, 10, 11)
 HEADLINE = (20, 30, 60)     # Fix 5b: headlines navy-dark (was INK (26,26,26); winner B-R >= 20)
 DECK = (48, 48, 48)         # Fix 5c: deck grey (was (40,40,40); winner ~(48,48,48))
 WHY_RED = (176, 52, 44)     # Fix 5c: WHY IT MATTERS prefix, muted (was bright RED (193,40,48))
@@ -423,12 +463,22 @@ def band_size(d, stat, tag, bw, big):
             return fs
     return 14 if big else 10
 
-def chip(d, x1, y, text, font, bg=PILL_RED):  # v1.8: winner bar pill — muted red
-    # fill, NO white outline, right-aligned inside the navy header bar (was navy
-    # + white outline, bottom-right of the scene). 13px tall, white bold text.
+def chip(d, x1, y, text, font, bg=PILL_RED):  # v1.9: cap pill ON THE SCENE —
+    # top-right, level with the badge (winner big2/big3 sit at the badge row,
+    # big1's sits bottom-right where its sky is empty). 13px tall, white bold
+    # text, no outline; right-aligned to x1. Red for plain facts, purple
+    # (PILL_CLAIM) for claim-type caps — our caps are all plain facts.
     w = d.textlength(text, font=font) + 12
-    d.rounded_rectangle([x1 - w, y, x1, y + 13], radius=3, fill=bg)
+    d.rounded_rectangle([x1 - w, y, x1, y + 12], radius=3, fill=bg)
     d.text((x1 - w + 6, y + 2), text, font=font, fill=(255, 255, 255))
+
+def badge_w(d, place, big):
+    # v1.9: navy badge width = title width + fixed chrome. Big +34 (5 left
+    # margin + 18 disc + 3 disc-to-text gap + 8 right pad); small +32
+    # (5 + 14 + 3 + 10). Draw and assert share this, so a fit failure can
+    # only come from the text itself, never from two formulas disagreeing.
+    f = SANS_B(12) if big else SANS_B(11)
+    return d.textlength(place, font=f) + (34 if big else 32)
 
 def scrim(img, x, y, w, h, alpha=115):  # v1.8: UNUSED — headers moved into navy
     # bars, so nothing sits on the scene tops any more. Kept one version so a
@@ -626,14 +676,13 @@ def art_fujian(d, x0, y0, x1, y1):
     sky(d, (x0, y0, x1, y1), (56, 56, 60), (44, 44, 48))
     d.pieslice([x0 + w * 0.04, y0, x1 - w * 0.04, y1 + hh * 0.50], 180, 360, fill=(30, 30, 34))
     d.arc([x0 + w * 0.04, y0, x1 - w * 0.04, y1 + hh * 0.50], 180, 360, fill=(150, 150, 150), width=3)
-    # v1.8 Fix 6: wall panels break the flat (30,30,34) interior (was 25.4% of
-    # the scene) into 3 close shades. Strips start at y0+0.22hh (their top
-    # corners ride just outside the arch curve onto the outer wall, reading
-    # as panel joints) and are 0.07w wide on a 0.13w pitch (~54% coverage).
+    # v1.9: strips widened 0.07w -> 0.08w (~62% coverage) — on the taller
+    # 61px scene the flat (30,30,34) interior crept back to 12.8% (was
+    # under 12% in the 40px scene); wider panels take it under again.
     _strip_cols = [(38, 38, 44), (24, 24, 28), (34, 34, 38)]
     _sx, _si = x0 + w * 0.15, 0
     while _sx < x0 + w * 0.85:
-        d.rectangle([_sx, y0 + hh * 0.22, _sx + w * 0.07, y1], fill=_strip_cols[_si % 3])
+        d.rectangle([_sx, y0 + hh * 0.22, _sx + w * 0.08, y1], fill=_strip_cols[_si % 3])
         _sx += w * 0.13
         _si += 1
     # v1.8 Fix 6: horizontal panel joints (new shade (44,44,50)) — the
@@ -672,9 +721,10 @@ def art_forthood(d, x0, y0, x1, y1):
     # distant building (pale) behind the flag
     d.rectangle([x0 + w * 0.52, y0 + hh * 0.48, x0 + w * 0.78, y0 + hh * 0.80], fill=(150, 160, 175))
     d.rectangle([x0 + w * 0.52, y0 + hh * 0.48, x0 + w * 0.78, y0 + hh * 0.54], fill=(130, 140, 155))
-    # ground + darker foreground band
+    # ground + darker foreground band (v1.9: gradient, not flat — the flat
+    # (82,96,76) band was 16.7% of the visible 61px scene, over the 12% gate)
     d.rectangle([x0, y0 + hh * 0.80, x1, y1], fill=(96, 110, 88))
-    d.rectangle([x0, y0 + hh * 0.88, x1, y1], fill=(82, 96, 76))
+    sky(d, (x0, y0 + hh * 0.88, x1, y1), (82, 96, 76), (72, 84, 66))
     # flag on pole (left)
     d.rectangle([x0 + w * 0.12, y0 + hh * 0.10, x0 + w * 0.13, y0 + hh * 0.80], fill=(60, 60, 60))
     for i in range(7):
@@ -915,9 +965,10 @@ def art_waltz(d, x0, y0, x1, y1):
     d.rectangle([x0 + w * 0.495, y0 + hh * 0.02, x0 + w * 0.505, y0 + hh * 0.16], fill=(80, 80, 80))
     d.rectangle([x0 + w * 0.505, y0 + hh * 0.02, x0 + w * 0.59, y0 + hh * 0.14], fill=(178, 34, 52))
     # lawn shadow of the building (grey-green) + darker foreground band
+    # (v1.9: gradient — the flat (70,115,65) band was 15.8% of the visible scene)
     d.polygon([(x0 + w * 0.72, y0 + hh * 0.82), (x0 + w * 0.90, y0 + hh * 0.82),
                (x1, y1), (x0 + w * 0.78, y1)], fill=(75, 120, 70))
-    d.rectangle([x0, y0 + hh * 0.90, x1, y1], fill=(70, 115, 65))
+    sky(d, (x0, y0 + hh * 0.90, x1, y1), (70, 115, 65), (60, 100, 56))
 
 def art_bitcoin(d, x0, y0, x1, y1):
     # v1.6 P1/P3: Bitcoin near a 3-year low — deep navy chart room (L1) -> faint
@@ -938,16 +989,19 @@ def art_bitcoin(d, x0, y0, x1, y1):
     # falling trend line + arrowhead
     d.line([x0 + w * 0.34, y0 + hh * 0.22, x0 + w * 0.92, y0 + hh * 0.78], fill=(250, 90, 70), width=3)
     d.polygon([(x0 + w * 0.92, y0 + hh * 0.78), (x0 + w * 0.86, y0 + hh * 0.74), (x0 + w * 0.87, y0 + hh * 0.84)], fill=(250, 90, 70))
-    # big orange coin (foreground-left, circular) + B + shadow
-    cx0, cy0 = x0 + w * 0.04, y0 + hh * 0.28
-    d.ellipse([cx0, cy0, cx0 + w * 0.17, cy0 + hh * 0.68], fill=(160, 90, 10))
-    d.ellipse([cx0 + w * 0.01, cy0 + hh * 0.02, cx0 + w * 0.16, cy0 + hh * 0.66], fill=(247, 147, 26))
-    d.ellipse([cx0 + w * 0.035, cy0 + hh * 0.06, cx0 + w * 0.135, cy0 + hh * 0.62], fill=(247, 147, 26), outline=(255, 190, 90), width=1)
-    d.text((cx0 + w * 0.055, cy0 + hh * 0.10), "B", font=SANS_B(20), fill=(255, 255, 255))
-    d.line([cx0 + w * 0.065, cy0 + hh * 0.04, cx0 + w * 0.065, cy0 + hh * 0.64], fill=(255, 255, 255), width=2)
-    d.line([cx0 + w * 0.105, cy0 + hh * 0.04, cx0 + w * 0.105, cy0 + hh * 0.64], fill=(255, 255, 255), width=2)
-    # foreground: dark band
-    d.rectangle([x0, y0 + hh * 0.90, x1, y1], fill=(10, 16, 34))
+    # big orange coin (foreground-left, circular) + B + shadow. v1.9: the coin
+    # drops below the badge row (top at 0.40hh, so the badge y+8..y+24 does
+    # not eat it) and shrinks a little to stay inside the 61px scene.
+    cx0, cy0 = x0 + w * 0.04, y0 + hh * 0.40
+    d.ellipse([cx0, cy0, cx0 + w * 0.17, cy0 + hh * 0.58], fill=(160, 90, 10))
+    d.ellipse([cx0 + w * 0.01, cy0 + hh * 0.02, cx0 + w * 0.16, cy0 + hh * 0.56], fill=(247, 147, 26))
+    d.ellipse([cx0 + w * 0.035, cy0 + hh * 0.06, cx0 + w * 0.135, cy0 + hh * 0.52], fill=(247, 147, 26), outline=(255, 190, 90), width=1)
+    d.text((cx0 + w * 0.055, cy0 + hh * 0.08), "B", font=SANS_B(20), fill=(255, 255, 255))
+    d.line([cx0 + w * 0.065, cy0 + hh * 0.02, cx0 + w * 0.065, cy0 + hh * 0.54], fill=(255, 255, 255), width=2)
+    d.line([cx0 + w * 0.105, cy0 + hh * 0.02, cx0 + w * 0.105, cy0 + hh * 0.54], fill=(255, 255, 255), width=2)
+    # foreground: dark band (v1.9: gradient — the flat (10,16,34) band was
+    # 15.6% of the visible 61px scene, over the 12% gate)
+    sky(d, (x0, y0 + hh * 0.90, x1, y1), (10, 16, 34), (18, 26, 48))
 
 
 ART = {"hormuz": art_hormuz, "rekodiq": art_rekodiq, "ukraine": art_ukraine,
@@ -1052,99 +1106,116 @@ def draw_map(d, box):
 
 # ---- layout ----
 def draw_card_big(d, img, s, x, y, w, h):
-    # v1.8 winner geometry (card y151 h264): red line y+1..y+3 (152-154) + solid
-    # navy bar y+5..y+28 (156-179) with white disc (x+11, y+13) r9 + white bold
-    # place (x+26, y+12) + PILL_RED cap pill right in the bar (y+11); scene
-    # BELOW the bar, 77px (y+29..y+105, 180-256); band 23px at by=y+106
-    # (257-279); region y+135 in REGION_RED (muted red — v1.7 GREY was wrong);
-    # headline SERIF_B(27) pitch 25 from y+148 in HEADLINE navy-dark; deck
-    # SERIF(13) pitch 15 from y+200 in DECK; WHY y+235 (prefix WHY_RED); source
-    # y+247 ("Sat 5 Dec · " prefix). No scrim (nothing sits on the scene now),
-    # no card outline.
+    # v1.9 winner geometry (card y151 h264): the scene fills the whole header
+    # (y..y+106, 106px) and the chrome sits ON it — 3px accent strip y+1..y+3
+    # (STRIP_COL, full width), navy badge y+8..y+27 as wide as its title
+    # (left x+5, white disc centre x+19/y+18 r9, white bold place x+31/y+13),
+    # cap pill top-right at y+11, right edge x+w-6. Band 24px at by=y+106
+    # (257-280); region y+137 in this card's own REGION_COL; headline
+    # SERIF_B(27) pitch 25 from y+150 in HEADLINE navy-dark; deck SERIF(13)
+    # pitch 15 from y+202 in DECK; WHY y+237 (prefix WHY_RED); source y+249
+    # ("Sat 5 Dec · " prefix). No scrim, no card outline.
     place, stat, cap = CARD_META[s["n"]]
     d.rectangle([x, y, x + w, y + h], fill=CARD)
-    d.rectangle([x, y + 1, x + w, y + 3], fill=REDLINE)
-    d.rectangle([x, y + 4, x + w, y + 4], fill=(124, 52, 62))  # v1.8: dark-red bottom edge of the line (winner y155)
-    d.rectangle([x, y + 5, x + w, y + 28], fill=NAVY)
-    disc(d, x + 11, y + 13, s["n"], 9, fill=(255, 255, 255), fsize=9, numfill=NAVY, outline=NAVY)
-    d.text((x + 26, y + 12), place, font=SANS_B(12), fill=(255, 255, 255))
-    chip(d, x + w - 4, y + 11, cap, SANS_B(10))  # right end of the header bar
-    sy = y + 29
-    ART[s["art"]](d, x + 1, sy, x + w - 1, sy + 77)
+    ART[s["art"]](d, x + 1, y, x + w - 1, y + 106)
+    d.rectangle([x, y + 1, x + w, y + 3], fill=STRIP_COL[s["n"]])
+    _bw = badge_w(d, place, True)
+    d.rounded_rectangle([x + 5, y + 8, x + 5 + _bw, y + 27], radius=3, fill=NAVY)
+    disc(d, x + 19, y + 18, s["n"], 9, fill=(255, 255, 255), fsize=9, numfill=NAVY, outline=NAVY)
+    d.text((x + 31, y + 13), place, font=SANS_B(12), fill=(255, 255, 255))
+    chip(d, x + w - 6, y + 11, cap, SANS_B(10))  # on the scene, top-right
     by = y + 106
-    d.rectangle([x + 1, by, x + w - 1, by + 22], fill=NAVY)
+    d.rectangle([x + 1, by, x + w - 1, by + 23], fill=NAVY)
     pill(d, x + 6, by + 4, s["tag"])
     bfs = band_size(d, stat, s["tag"], w, True)
     sw = d.textlength(stat, font=SANS_B(bfs))
     d.text((x + w - 6 - sw, by + 3), stat, font=SANS_B(bfs), fill=GOLD_STAT)
-    d.text((x + 8, y + 135), s["region"] + " · " + s["field"].upper(), font=SANS_B(12), fill=REGION_RED)
-    cy = y + 148
+    d.text((x + 8, y + 137), s["region"] + " · " + s["field"].upper(), font=SANS_B(12), fill=REGION_COL[s["n"]],
+           stroke_width=1, stroke_fill=REGION_COL[s["n"]])  # v1.9: stroke 1 — the winner's
+    # region type is heavier than Liberation Bold at this size; without it the
+    # rendered ink mean reads ~15-30 lighter than the winner's on every card
+    # (measured: sw=0 delta +2..+34, sw=1 delta -7..+0, all 13 cards).
+    cy = y + 150
     for ln in wrap(d, s["headline"], SERIF_B(27), w - 16):
         d.text((x + 8, cy), ln, font=SERIF_B(27), fill=HEADLINE)
         cy += 25
-    cy = y + 200
+    cy = y + 202
     for ln in wrap(d, s["deck"], SERIF(13), w - 16)[:2]:
         d.text((x + 8, cy), ln, font=SERIF(13), fill=DECK)
         cy += 15
-    cy = y + 235
+    cy = y + 237
     wl = "WHY IT MATTERS  "
     d.text((x + 8, cy), wl, font=SANS_B(11), fill=WHY_RED)
     ww = d.textlength(wl, font=SANS_B(11))
     rest = s["why"][len(wl):] if s["why"].startswith(wl) else s["why"]
     d.text((x + 8 + ww, cy), rest, font=SERIF(12), fill=DECK)
-    cy = y + 247
+    cy = y + 249
     d.text((x + 8, cy), "Sat 5 Dec \u00b7 " + s["src"], font=SANS(11), fill=GREY)
     assert cy + 10 <= y + h, ("big card overflow", s["n"], cy, y + h)
 
-# v1.8: small header-bar text that does NOT fit at full length (measured:
-# title SANS_B(11) from x+18 + chip SANS_B(9) right-aligned in w194 — gap <4px).
-# Shortened text keeps the key number/noun; the full fact stays in the deck/band.
-#  #4 cap "58 VEHICLES TRAPPED" (115px) -> "58 VEHICLES" (gap 11);
-#  #10 place "PLATEAU, NIGERIA" -> "PLATEAU" (chip "5 VILLAGES RAIDED" kept);
+# v1.9: small header text that does NOT fit badge + chip on one scene row
+# (badge = title + 32 chrome, chip right-aligned, gap >= 4px — measured with
+# PIL, same rule the render assert uses). Shortened text keeps the key
+# number/noun; the full fact stays in the deck/band.
+#  #4 place "FUJIAN, CHINA" (gap 2.8) -> "FUJIAN" (gap 43.8); the country
+#   lives on the map pin + region, as on the winner's own "SEOUL · NEW YORK".
+#  #9 cap "RESULT DUE SUNDAY" (gap -0.1) -> "DUE SUNDAY" (gap ~20).
+#  #10 cap "5 VILLAGES RAIDED" (gap 0.4) -> "5 VILLAGES" (gap ~30);
+#   "raided" stays in the deck ("Five villages raided; 50+ killed.").
+#  #11 cap "BIO-WEAPON WARNING" (gap 3.1) -> "BIO-WEAPON RISK" (gap ~9);
+#   "risk" matches the headline's own word ("a 'Catastrophic' Risk").
+#  #12 cap "FROM 1 JANUARY" (gap -14.3) -> "1 JANUARY" (gap ~10).
 #  #16 place "SAN FRANCISCO" -> "BAY AREA" AND cap "POST-QUANTUM FEARS" ->
-#   "POST-QUANTUM" ("BAY AREA" alone still leaves gap -1.8px: title 55.8px);
-#   the "fears/warning" angle stays in the deck ("spurred warning").
-#  #17 place "GLOBAL MARKETS" -> "MARKETS" (chip "NASDAQ -2.37%" kept).
-SMALL_BAR = {4: ("FUJIAN, CHINA", "58 VEHICLES"),
-             10: ("PLATEAU", "5 VILLAGES RAIDED"),
+#   "POST-QUANTUM" (kept from v1.8; "fears/warning" stays in the deck).
+#  #17 place "GLOBAL MARKETS" -> "MARKETS" (kept from v1.8).
+SMALL_BAR = {4: ("FUJIAN", "58 VEHICLES"),
+             9: ("GAMBIA", "DUE SUNDAY"),
+             10: ("PLATEAU", "5 VILLAGES"),
+             11: ("DOHA", "BIO-WEAPON RISK"),
+             12: ("WASHINGTON", "1 JANUARY"),
              16: ("BAY AREA", "POST-QUANTUM"),
              17: ("MARKETS", "NASDAQ -2.37%")}
 
 def draw_card_small(d, img, s, x, y, w, h):
-    # v1.8 winner geometry (card y418/y585 h164): solid navy bar y+1..y+20
-    # (419-438) with white disc (x+8, y+10) r7 + white bold place (x+18, y+11)
-    # + PILL_RED cap pill right in the bar (y+4); NO red line (winner smalls
-    # have none); scene BELOW the bar, 40px (y+21..y+60, 439-478); band 20px
-    # at by=y+61 (479-498); region y+87 in REGION_RED; headline SERIF_B(13)
-    # pitch 17 from y+99 in HEADLINE; deck SERIF(12) pitch 14 from y+132 in
-    # DECK — winner small decks are ONE line, so the source sits DYNAMICALLY
-    # at deck_start + n_deck_lines*14 (1-line: y+146). No scrim, no outline.
+    # v1.9 winner geometry (card y418/y585 h164): the scene fills the header
+    # (y..y+61, 61px) and the chrome sits ON it — 3px accent strip y+1..y+3
+    # (STRIP_COL, full width, each card's own hue — not a red line, not a
+    # navy bar), navy badge y+8..y+24 as wide as its title (left x+5, white
+    # disc centre x+18/y+16 r7, white bold place x+28/y+13), cap pill
+    # top-right at y+11, right edge x+w-4.
+    # Band 20px at by=y+61 (479-498); region y+88 in this card's own
+    # REGION_COL; headline SERIF_B(13) pitch 17 from y+100 in HEADLINE; deck
+    # SERIF(12) pitch 14 from y+133 in DECK — winner small decks are ONE
+    # line, so the source sits DYNAMICALLY at deck_start + n_deck_lines*14
+    # (1-line: y+147). No scrim, no outline.
     place, stat, cap = CARD_META[s["n"]]
     place, cap = SMALL_BAR.get(s["n"], (place, cap))
     d.rectangle([x, y, x + w, y + h], fill=CARD)
-    d.rectangle([x, y + 1, x + w, y + 20], fill=NAVY)
-    disc(d, x + 8, y + 10, s["n"], 7, fill=(255, 255, 255), fsize=8, numfill=NAVY, outline=NAVY)
-    d.text((x + 18, y + 11), place, font=SANS_B(11), fill=(255, 255, 255))
-    chip(d, x + w - 4, y + 4, cap, SANS_B(9))  # right end of the header bar
-    sy = y + 21
-    ART[s["art"]](d, x + 1, sy, x + w - 1, sy + 40)
+    ART[s["art"]](d, x + 1, y, x + w - 1, y + 61)
+    d.rectangle([x, y + 1, x + w, y + 3], fill=STRIP_COL[s["n"]])
+    _bw = badge_w(d, place, False)
+    d.rounded_rectangle([x + 5, y + 8, x + 5 + _bw, y + 24], radius=3, fill=NAVY)
+    disc(d, x + 18, y + 16, s["n"], 7, fill=(255, 255, 255), fsize=8, numfill=NAVY, outline=NAVY)
+    d.text((x + 28, y + 13), place, font=SANS_B(11), fill=(255, 255, 255))
+    chip(d, x + w - 4, y + 11, cap, SANS_B(9))  # on the scene, top-right
     by = y + 61
     d.rectangle([x + 1, by, x + w - 1, by + 19], fill=NAVY)
     pill(d, x + 5, by + 3, s["tag"], font=SANS_B(9))
     bfs = band_size(d, stat, s["tag"], w, False)
     sw = d.textlength(stat, font=SANS_B(bfs))
     d.text((x + w - 5 - sw, by + 3), stat, font=SANS_B(bfs), fill=GOLD_STAT)
-    d.text((x + 7, y + 87), s["region"] + " · " + s["field"].upper(), font=SANS_B(11), fill=REGION_RED)
-    cy = y + 99
+    d.text((x + 7, y + 88), s["region"] + " · " + s["field"].upper(), font=SANS_B(11), fill=REGION_COL[s["n"]],
+           stroke_width=1, stroke_fill=REGION_COL[s["n"]])  # v1.9: stroke 1, same reason as big cards
+    cy = y + 100
     for ln in wrap(d, s["headline"], SERIF_B(13), w - 14)[:2]:
         d.text((x + 7, cy), ln, font=SERIF_B(13), fill=HEADLINE)
         cy += 17
     deck_lines = wrap(d, s["deck"], SERIF(12), w - 14)[:2]
-    cy = y + 132
+    cy = y + 133
     for ln in deck_lines:
         d.text((x + 7, cy), ln, font=SERIF(12), fill=DECK)
         cy += 14
-    cy = y + 132 + len(deck_lines) * 14  # source follows the deck (1-line: y+146)
+    cy = y + 133 + len(deck_lines) * 14  # source follows the deck (1-line: y+147)
     d.text((x + 7, cy), "Sat \u00b7 " + s["src"], font=SANS(11), fill=GREY)
     assert cy + 9 <= y + h, ("small card overflow", s["n"], cy, y + h)
 
@@ -1230,17 +1301,27 @@ def render():
         assert (dd.textlength(stat, font=SANS_B(bfs)) + dd.textlength(s["tag"], font=pf) + 26) <= bw, ("stat band", s["n"])
         cf = SANS_B(10) if s in BIG else SANS_B(9)  # v1.4 winner chips
         assert dd.textlength(cap, font=cf) + 12 <= bw - 8, ("chip", s["n"])
-        # v1.8 header-bar fit: title (left, after disc) + cap pill (right) must
-        # leave >= 4px gap inside the bar. Small cards use SMALL_BAR overrides.
+        # v1.9 badge + chip fit: the badge (title + chrome, badge_w) sits left
+        # on the scene and the cap pill sits right on the same row; the gap
+        # between them must stay >= 4px. Small cards use SMALL_BAR overrides.
+        # Region colour is also checked here, per card (NI-V3, FIX B): cards
+        # in REGION_RED_CARDS must read red (redness >= 25), every other card
+        # must not (redness <= 15). The old blanket >= 80 gate is gone.
         if s in BIG:
             _bt, _bc = place, cap
-            _tend = 26 + dd.textlength(_bt, font=SANS_B(12))
-            _cstart = bw - 4 - (dd.textlength(_bc, font=SANS_B(10)) + 12)
+            _bend = 5 + badge_w(dd, _bt, True)
+            _cstart = bw - 6 - (dd.textlength(_bc, font=SANS_B(10)) + 12)
         else:
             _bt, _bc = SMALL_BAR.get(s["n"], (place, cap))
-            _tend = 18 + dd.textlength(_bt, font=SANS_B(11))
+            _bend = 5 + badge_w(dd, _bt, False)
             _cstart = bw - 4 - (dd.textlength(_bc, font=SANS_B(9)) + 12)
-        assert _cstart - _tend >= 4, ("bar fit", s["n"], _bt, _bc, round(_cstart - _tend, 1))
+        assert _cstart - _bend >= 4, ("badge-chip fit", s["n"], _bt, _bc, round(_cstart - _bend, 1))
+        _rc = REGION_COL[s["n"]]
+        _red = _rc[0] - max(_rc[1], _rc[2])
+        if s["n"] in REGION_RED_CARDS:
+            assert _red >= 25, ("region should read red", s["n"], _rc, _red)
+        else:
+            assert _red <= 15, ("region should not read red", s["n"], _rc, _red)
     for s in BIG:
         assert len(wrap(dd, s["headline"], SERIF_B(27), 314)) <= 2, s["n"]  # v1.6 P13
         assert len(wrap(dd, s["deck"], SERIF(13), 314)) <= 2, s["n"]  # v1.7: deck 13px
