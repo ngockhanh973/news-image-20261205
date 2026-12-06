@@ -23,10 +23,9 @@ NUMBERS REGISTRY (1 number per event; sources in ni1205-research.md; used verbat
  #23 South Sudan: 2,862,400 registered (PRELIMINARY, NEC, to 01/12)
  #24 Hegseth: $1,500bn defence budget PROPOSAL for 2027 (not approved; 2026: $901bn)
  #25 Guterres: ~20% of world oil passed through Hormuz before the war (AFP)
- #27 Holiday pardon: 79 years after 1947 conviction (BBC/AP)
  #29 Mangione: 25 years maximum requested (not a sentence) (BBC)
  #30 Nepal: 100 days since floods (AP)
- #33 SEC: Georgia 34-17 Texas (ESPN); #34 Ghana 7-0 PNG (Reuters)
+ #34 Ghana 7-0 PNG (Reuters)
 BANNED NUMBERS (other days' news — never printed as 05/12 facts): Papua 62, Tunisia 23,
 Sarov 5, US jobs -6,000, Bolton 6 months, RBI 6%, Lagarde WEF, Tuam 21, Ebola, FAA stop.
 DATE CHECK (printed on page): every story happened or was first reported Sat 5 Dec 2026.
@@ -64,8 +63,8 @@ SANS_B = lambda s: F("DejaVuSans-Bold.ttf", s)
 SANS = lambda s: F("DejaVuSans.ttf", s)
 
 # ---- story data: n, region, field, tag, kicker, headline, deck, source, art, pin ----
-# tag counts asserted at render: CLAIM 1, OFFICIAL 8, CONFIRMED 16, REPORTED 16 = 41.
-# region tally asserted: AMERICAS 14, ASIA-PACIFIC 8, EUROPE 7, MIDDLE EAST 7, AFRICA 4, GLOBAL 1 = 41.
+# tag counts asserted at render: CLAIM 1, OFFICIAL 7, CONFIRMED 12, REPORTED 13 = 33.
+# region tally asserted: AMERICAS 9, ASIA-PACIFIC 8, EUROPE 4, MIDDLE EAST 7, AFRICA 4, GLOBAL 1 = 33.
 BIG = [
  dict(n=1, region="MIDDLE EAST", field="War", tag="CLAIM",
       kicker="HORMUZ \u00b7 IRAN WAR", art="hormuz",
@@ -139,37 +138,31 @@ SMALL = [
       src="NYT \u00b7 CONGRESS", pin=(38.89, -77.01)),
 ]
 # ALSO one-liners: (n or None, label, text, source, pin lat/lon or None)
+# v1.1: cut 8 padding ALSO (#18 Greece, #19 Belgium, #27 Holiday, #28 Wayne,
+#  #33 SEC, #37 flu, #38 Roscoe's, #39 Siegel); survivors renumbered 14..32 in old order.
 ALSO = [
  (14, "CHINA", "China test-fired a satellite weapon, a first", "REUTERS", (40.96, 100.29)),
  (15, "US", "AI tool Artex used to breach CIA, FBI, USDA", "NYT", (38.9, -77.04)),
  (16, "AI", "OpenAI, Anthropic prompted US encryption warning", "BBC", (37.77, -122.42)),
  (17, "MARKETS", "Bitcoin nears 3-year low", "THE NATIONAL", None),
- (18, "GREECE", "Tax site taken offline after a cyber-attack", "BBC", (37.98, 23.73)),
- (19, "BELGIUM", "PM calls coalition talks for Monday", "REUTERS", (50.85, 4.35)),
- (20, "GERMANY", "AfD bids for first state premier", "REUTERS", (52.12, 11.62)),
+ (18, "GERMANY", "AfD bids for first state premier", "REUTERS", (52.12, 11.62)),
  (None, "CUBA", "Leaflet plane over Havana; D\u00edaz-Canel condemns", "BBC", (23.11, -82.37)),
- (22, "LEBANON", "Hezbollah vows campaign vs government", "REUTERS", (33.89, 35.5)),
- (23, "SOUTH SUDAN", "Voter sign-up closes: 2.86m registered", "NEC", (4.85, 31.58)),
- (24, "US", "Hegseth presses Congress for $1.5tn budget", "REUTERS", (34.27, -118.78)),
- (25, "UN", "Guterres: reopen Hormuz for enrichment rights", "GUARDIAN", (25.28, 51.53)),
- (26, "PAKISTAN", "PM offers to host US\u2013Iran peace talks", "HORIZON", (33.68, 73.05)),
- (27, "US", "Trump pardons Billie Holiday, 79 years on", "BBC", (40.71, -74.0)),
- (28, "US", "Trump renames a California forest after John Wayne", "BBC", (34.15, -116.9)),
- (29, "US", "Mangione asks for 25-year maximum", "BBC", (40.71, -74.0)),
- (30, "NEPAL", "Flood survivors seethe as aid lags 100 days on", "AP", (27.72, 85.32)),
- (31, "JAPAN", "Jets scrambled over Russian helicopter", "JAPAN TIMES", (25.74, 123.48)),
- (32, "NEW ZEALAND", "Recount confirms Labour seat win", "REUTERS", (-41.29, 174.78)),
- (33, "SPORT", "Georgia beats Texas 34\u201317 to win the SEC", "ESPN", (33.76, -84.4)),
- (34, "SPORT", "Ghana 7\u20130, S. Africa 3\u20130 near Women\u2019s WC", "REUTERS", (33.97, -6.85)),
- (35, "UK", "Two men die crossing the Channel", "BBC", (51.13, 1.31)),
- (36, "US", "ICE agent wounds a man in San Antonio", "LE MONDE", (29.42, -98.49)),
- (37, "US", "Flu surging across the US amid holiday gatherings", "AP", None),
- (38, "US", "Roscoe\u2019s Chicken \u2019n Waffles suspends operations", "AP", (34.05, -118.24)),
- (39, "GERMANY", "Ralph Siegel dies, aged 81", "INFORMEDCLEARLY", (48.14, 11.58)),
- (40, "HONG KONG", "Abby Choi\u2019s ex-husband guilty of murder", "AFP", (22.32, 114.17)),
- (41, "ISRAEL", "Eisenkot nears forming a government", "AFP", (31.77, 35.21)),
+ (19, "LEBANON", "Hezbollah vows campaign vs government", "REUTERS", (33.89, 35.5)),
+ (20, "SOUTH SUDAN", "Voter sign-up closes: 2.86m registered", "NEC", (4.85, 31.58)),
+ (21, "US", "Hegseth presses Congress for $1.5tn budget", "REUTERS", (34.27, -118.78)),
+ (22, "UN", "Guterres: reopen Hormuz for enrichment rights", "GUARDIAN", (25.28, 51.53)),
+ (23, "PAKISTAN", "PM offers to host US\u2013Iran peace talks", "HORIZON", (33.68, 73.05)),
+ (24, "US", "Mangione asks for 25-year maximum", "BBC", (40.71, -74.0)),
+ (25, "NEPAL", "Flood survivors seethe as aid lags 100 days on", "AP", (27.72, 85.32)),
+ (26, "JAPAN", "Jets scrambled over Russian helicopter", "JAPAN TIMES", (25.74, 123.48)),
+ (27, "NEW ZEALAND", "Recount confirms Labour seat win", "REUTERS", (-41.29, 174.78)),
+ (28, "SPORT", "Ghana 7\u20130, S. Africa 3\u20130 near Women\u2019s WC", "REUTERS", (33.97, -6.85)),
+ (29, "UK", "Two men die crossing the Channel", "BBC", (51.13, 1.31)),
+ (30, "US", "ICE agent wounds a man in San Antonio", "LE MONDE", (29.42, -98.49)),
+ (31, "HONG KONG", "Abby Choi\u2019s ex-husband guilty of murder", "AFP", (22.32, 114.17)),
+ (32, "ISRAEL", "Eisenkot nears forming a government", "AFP", (31.77, 35.21)),
 ]
-# Unnumbered ALSO one-liners (no story number; not in the 41 tally).
+# Unnumbered ALSO one-liners (no story number; not in the 33 tally).
 ALSO_EXTRA = [
  ("N. KOREA", "Kim Jong Un returns home after a China trip", "AFP"),
  ("VATICAN", "Report says nuns were abused by superiors", "AP"),
@@ -189,7 +182,7 @@ STRIP = [
 TIMELINE = [
  ("04:22", "NYT: AI breach, CIA/FBI/USDA"),
  ("MORNING", "Gambia votes with marbles"),
- ("16:59", "Forest renamed for John Wayne"),
+ ("17:18", "Reko Diq siege ends; 8 hostages dead"),
  ("19:14", "Hasan executed \u2014 13:14 Texas"),
  ("20:46", "Mangione seeks 25-year max"),
  ("EVENING", "IRGC: 5 tankers hit; Reko Diq ends"),
@@ -542,10 +535,11 @@ def project(lon, lat, box):
     return (x0 + (lon + 180) / 360 * (x1 - x0), y0 + (85 - lat) / 145 * (y1 - y0))
 
 # Pin nudges (px) so the Gulf / US-east / Europe clusters read apart; pins stay on-region.
-NUDGE = {1: (8, -12), 6: (-18, 12), 7: (-24, -10), 8: (16, -14), 22: (20, 4), 25: (-4, 18),
-         11: (12, 14), 13: (11, 7), 15: (-9, 9), 27: (0, 0), 29: (9, -6), 24: (-8, -6),
-         38: (7, 5), 2: (0, 0), 3: (0, 0), 26: (0, 0), 30: (0, 0),
-         19: (-10, -10), 20: (10, -12), 35: (-14, 6), 39: (8, 10), 18: (4, 12)}
+# v1.1: keys follow the RENUMBERED ALSO numbers (old 20->18 AfD, 22->19 Lebanon,
+#  24->21 Hegseth, 25->22 Guterres, 29->24 Mangione, 35->29 Channel; cut keys dropped).
+NUDGE = {1: (8, -12), 6: (-18, 12), 7: (-24, -10), 8: (16, -14), 19: (20, 4), 22: (-4, 18),
+         11: (12, 14), 13: (11, 7), 15: (-9, 9), 24: (9, -6), 21: (-8, -6),
+         2: (0, 0), 3: (0, 0), 18: (10, -12), 29: (-14, 6)}
 
 def draw_map(d, box):
     x0, y0, x1, y1 = box
@@ -619,24 +613,36 @@ def render():
     pictured = BIG + SMALL
     assert len(pictured) == 13, len(pictured)
     numbered_also = [a for a in ALSO if a[0] is not None]
-    assert len(ALSO) == 28 and len(numbered_also) == 27, (len(ALSO), len(numbered_also))
-    total = len(pictured) + len(ALSO)  # 13 + 28 = 41 (Cuba counts as a story, shown unnumbered)
-    assert total == 41, total
+    assert len(ALSO) == 20 and len(numbered_also) == 19, (len(ALSO), len(numbered_also))
+    total = len(pictured) + len(ALSO)  # 13 + 20 = 33 (Cuba counts as a story, shown unnumbered)
+    assert total == 33, total
     tags = {}
     for s in pictured:
         tags[s["tag"]] = tags.get(s["tag"], 0) + 1
-    also_tags = {"REPORTED": 16}  # ALSO items carry no pill; counted separately below
+    # ALSO items carry no pill; per-story tags from ni1205-research.md §2 (NEW numbers):
+    #  CONFIRMED 5 (#14 space weapon, Cuba, #19 Lebanon, #25 Nepal, #28 Ghana),
+    #  OFFICIAL 4 (#20 S. Sudan, #21 Hegseth, #22 Guterres, #23 Pakistan),
+    #  REPORTED 11 (#15 Artex, #16 encryption, #17 Bitcoin, #18 AfD, #24 Mangione,
+    #   #26 Japan, #27 NZ, #29 Channel, #30 ICE, #31 Abby Choi, #32 Eisenkot).
+    # v1.1 cut removed CONFIRMED 4 (#18 Greece, #27 Holiday, #28 Wayne, #33 SEC),
+    #  OFFICIAL 1 (#19 Belgium), REPORTED 3 (#37 flu, #38 Roscoe's, #39 Siegel).
+    also_tags = {"CONFIRMED": 5, "OFFICIAL": 4, "REPORTED": 11}
+    total_tags = dict(tags)
+    for t, c in also_tags.items():
+        total_tags[t] = total_tags.get(t, 0) + c
     assert tags == {"CLAIM": 1, "CONFIRMED": 7, "OFFICIAL": 3, "REPORTED": 2}, tags
+    assert total_tags == {"CLAIM": 1, "CONFIRMED": 12, "OFFICIAL": 7, "REPORTED": 13}, total_tags
+    assert sum(total_tags.values()) == 33
     regions = {}
     for s in pictured:
         regions[s["region"]] = regions.get(s["region"], 0) + 1
-    also_regions = {"ASIA-PACIFIC": 6, "AMERICAS": 11, "EUROPE": 5, "MIDDLE EAST": 3,
+    also_regions = {"ASIA-PACIFIC": 6, "AMERICAS": 6, "EUROPE": 2, "MIDDLE EAST": 3,
                     "AFRICA": 2, "GLOBAL": 1}
     for r, c in also_regions.items():
         regions[r] = regions.get(r, 0) + c
-    assert regions == {"MIDDLE EAST": 7, "ASIA-PACIFIC": 8, "EUROPE": 7,
-                       "AMERICAS": 14, "AFRICA": 4, "GLOBAL": 1}, regions
-    assert sum(regions.values()) == 41
+    assert regions == {"MIDDLE EAST": 7, "ASIA-PACIFIC": 8, "EUROPE": 4,
+                       "AMERICAS": 9, "AFRICA": 4, "GLOBAL": 1}, regions
+    assert sum(regions.values()) == 33
     fields = {s["field"] for s in pictured} | {"Tech", "Politics", "Sport", "Culture", "Health", "Cyber"}
     assert len(fields) >= 8, fields
     for num, _lab, pn in STRIP:
@@ -648,7 +654,7 @@ def render():
         for banned in ("SIGN " + "PEACE", "ENDS " + "WAR", "PEACE " + "SIGNED"):
             assert banned not in s["headline"], banned
     pinned = sum(1 for s in pictured if s.get("pin")) + sum(1 for a in ALSO if a[4])
-    assert pinned >= 33, pinned  # >=80% of 41 stories pinned
+    assert pinned >= 27, pinned  # >=80% of 33 stories pinned (actual 32/33)
     dd = ImageDraw.Draw(Image.new("RGB", (10, 10)))
     for s in BIG:
         assert len(wrap(dd, s["headline"], SERIF_B(19), 314)) <= 2, s["n"]
@@ -664,7 +670,7 @@ def render():
     d.rectangle([0, 0, W, 106], fill=NAVY)
     d.text((10, 8), "T H E   W O R L D   I N   O N E   D A Y", font=SANS_B(12), fill=GOLD)
     d.text((10, 24), "Saturday 5 December 2026", font=SERIF_B(50), fill=(255, 255, 255))
-    d.text((W - 10 - d.textlength("41 STORIES", font=SERIF_B(22)), 26), "41 STORIES",
+    d.text((W - 10 - d.textlength("33 STORIES", font=SERIF_B(22)), 26), "33 STORIES",
            font=SERIF_B(22), fill=(255, 255, 255))
     d.text((W - 10 - d.textlength("6 REGIONS \u00b7 TIMES UTC", font=SANS(11)), 52),
            "6 REGIONS \u00b7 TIMES UTC", font=SANS(11), fill=(200, 210, 225))
@@ -708,11 +714,11 @@ def render():
     d.text((10, 764), "THE DAY ON THE MAP", font=SANS_B(11), fill=(255, 255, 255))
     d.text((150, 766), "PINS 1\u201313 \u00b7 DOTS = ALSO", font=SANS(8), fill=(200, 210, 225))
     d.text((362, 764), "ALSO ON SATURDAY 5 DECEMBER", font=SANS_B(11), fill=(255, 255, 255))
-    d.text((W - 10 - d.textlength("28 MORE STORIES \u00b7 ALL SOURCED", font=SANS(9)), 764),
-           "28 MORE STORIES \u00b7 ALL SOURCED", font=SANS(9), fill=(200, 210, 225))
+    d.text((W - 10 - d.textlength("20 MORE STORIES \u00b7 ALL SOURCED", font=SANS(9)), 764),
+           "20 MORE STORIES \u00b7 ALL SOURCED", font=SANS(9), fill=(200, 210, 225))
     draw_map(d, (6, 780, 352, 930))
     # ALSO two columns, one line each (auto-shorten to fit)
-    cols = [ALSO[:14], ALSO[14:28]]
+    cols = [ALSO[:10], ALSO[10:20]]  # v1.1: 20 ALSO -> 10/10 balanced columns (was 14/14 for 28)
     extra_split = [ALSO_EXTRA[:2], ALSO_EXTRA[2:]]
     for ci, col in enumerate(cols):
         x = 362 + ci * 332
@@ -734,7 +740,7 @@ def render():
             d.text((x + hw + tw + 4, y), "\u00b7  " + src, font=SANS(9), fill=GREY)
             y += 9.6
     # ---- region tally line ----
-    d.text((10, 932), "EUROPE 7 \u00b7 AMERICAS 14 \u00b7 ASIA-PACIFIC 8 \u00b7 MIDDLE EAST 7 \u00b7 AFRICA 4 \u00b7 GLOBAL 1  =  41 STORIES",
+    d.text((10, 932), "EUROPE 4 \u00b7 AMERICAS 9 \u00b7 ASIA-PACIFIC 8 \u00b7 MIDDLE EAST 7 \u00b7 AFRICA 4 \u00b7 GLOBAL 1  =  33 STORIES",
            font=SANS_B(10), fill=NAVY)
     # ---- DATE CHECK ----
     d.rectangle([0, 944, W, 998], fill=(255, 255, 255), outline=RED, width=1)
@@ -745,7 +751,7 @@ def render():
     for j, ln in enumerate(lines[:4]):
         d.text((10 + (dw if j == 0 else 0), 947 + j * 13), ln, font=SERIF(10), fill=INK)
     # ---- footer ----
-    d.text((10, 1002), "All 41 stories occurred or broke on Saturday 5 December 2026 (any time zone). Pictures drawn in code, not photos.",
+    d.text((10, 1002), "All 33 stories occurred or broke on Saturday 5 December 2026 (any time zone). Pictures drawn in code, not photos.",
            font=SANS(9), fill=GREY)
     d.text((10, 1013), "HOW SURE:  CONFIRMED 2+ outlets  \u00b7  OFFICIAL agency / data  \u00b7  REPORTED aid or local tally  \u00b7  CLAIM unverified",
            font=SANS_B(8), fill=GREY)
