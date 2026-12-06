@@ -36,52 +36,53 @@ from PIL import Image, ImageDraw, ImageFont
 W, H = 1024, 1024
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "entry.png")
 
-# ---- identity tokens: Saturday front page ----
-NAVY = (14, 42, 74)        # masthead
-NAVY2 = (20, 58, 96)
-PAPER = (247, 243, 232)    # page background
-CARD = (255, 253, 246)
+# Winner ni1204 colours, sampled by PIL from image-9868ee17.png (see builder log §0):
+NAVY = (20, 34, 61)        # masthead + stat bands
+NAVY2 = (26, 44, 80)
+PAPER = (247, 241, 226)    # page background (warm cream, NOT white)
+CARD = (254, 253, 247)     # card background (near-white)
 INK = (26, 26, 26)
 GREY = (90, 88, 82)
-RED = (179, 39, 30)        # kicker / accents / pins
-TEAL = (15, 95, 92)        # timeline band
-GOLD = (217, 164, 65)
+RED = (193, 40, 48)        # kicker / accents / pins / chips
+GOLD = (210, 175, 105)     # masthead kicker + sub-lines
 LINE = (200, 192, 172)
-GREEN = (31, 122, 64)      # CONFIRMED pill
-AMBER = (176, 106, 0)      # OFFICIAL pill
-ORANGE = (196, 84, 16)     # REPORTED pill
-PILL_CLAIM = (140, 20, 20) # CLAIM pill
+GREEN = (45, 124, 61)      # CONFIRMED pill
+AMBER = (26, 92, 122)      # OFFICIAL pill (steel blue, sampled)
+ORANGE = (177, 112, 20)    # REPORTED pill (amber, sampled)
+PILL_CLAIM = (116, 64, 144) # CLAIM pill (purple, sampled)
+MAP_OCEAN = (213, 229, 242) # winner map: pale blue sea
+MAP_LAND = (202, 209, 180)  # winner map: sage-green land
 
-FD = "/usr/share/fonts/truetype/dejavu/"
+FD = "/usr/share/fonts/truetype/liberation/"
 def F(name, size):
     return ImageFont.truetype(FD + name, size)
 
-SERIF_B = lambda s: F("DejaVuSerif-Bold.ttf", s)
-SERIF = lambda s: F("DejaVuSerif.ttf", s)
-SERIF_I = lambda s: F("DejaVuSerif-Italic.ttf", s) if os.path.exists(FD + "DejaVuSerif-Italic.ttf") else F("DejaVuSerif.ttf", s)
-SANS_B = lambda s: F("DejaVuSans-Bold.ttf", s)
-SANS = lambda s: F("DejaVuSans.ttf", s)
+SERIF_B = lambda s: F("LiberationSerif-Bold.ttf", s)
+SERIF = lambda s: F("LiberationSerif-Regular.ttf", s)
+SERIF_I = lambda s: F("LiberationSerif-Italic.ttf", s)
+SANS_B = lambda s: F("LiberationSans-Bold.ttf", s)
+SANS = lambda s: F("LiberationSans-Regular.ttf", s)
 
 # ---- story data: n, region, field, tag, kicker, headline, deck, source, art, pin ----
-# tag counts asserted at render: CLAIM 1, OFFICIAL 7, CONFIRMED 12, REPORTED 13 = 33.
-# region tally asserted: AMERICAS 9, ASIA-PACIFIC 8, EUROPE 4, MIDDLE EAST 7, AFRICA 4, GLOBAL 1 = 33.
+# tag counts asserted at render: CLAIM 1, OFFICIAL 7, CONFIRMED 12, REPORTED 17 = 37.
+# region tally asserted: AMERICAS 9, ASIA-PACIFIC 10, EUROPE 6, MIDDLE EAST 7, AFRICA 4, GLOBAL 1 = 37.
 BIG = [
  dict(n=1, region="MIDDLE EAST", field="War", tag="CLAIM",
       kicker="HORMUZ \u00b7 IRAN WAR", art="hormuz",
       headline="IRAN SAYS 5 TANKERS HIT IN STRAIT OF HORMUZ",
-      deck="IRGC says five \u201cnon-compliant\u201d tankers exploded and burned east of the strait. US officials see no sign of Iranian fire; UKMTO confirms 3 other ships attacked off the UAE.",
+      deck="IRGC says five \u201cnon-compliant\u201d tankers exploded and burned east of the strait. The US sees no sign of Iranian fire; UKMTO confirms 3 ships hit off the UAE.",
       why="WHY IT MATTERS  A fifth of world oil went via Hormuz.",
       src="IRGC VIA IRNA \u00b7 AP \u00b7 AFP", pin=(26.5, 56.3)),
  dict(n=2, region="ASIA-PACIFIC", field="War", tag="CONFIRMED",
       kicker="PAKISTAN \u00b7 SIEGE", art="rekodiq",
       headline="REKO DIQ SIEGE ENDS: 8 HOSTAGES KILLED",
-      deck="Baloch gunmen stormed Barrick\u2019s copper-gold mine camp, seizing dozens. Pakistan says the siege is over: 8 hostages dead \u2014 1 Australian, 2 South African, 5 Pakistani \u2014 7 gunmen killed, 1,000+ evacuated.",
+      deck="Baloch gunmen stormed Barrick\u2019s copper-gold mine camp, seizing dozens. Pakistan says it is over: 8 hostages dead \u2014 1 Australian, 2 South African, 5 Pakistani \u2014 7 gunmen killed.",
       why="WHY IT MATTERS  The largest undeveloped copper-gold mine.",
       src="GOVT OF PAKISTAN \u00b7 BARRICK \u00b7 BBC", pin=(29.1, 61.9)),
  dict(n=3, region="EUROPE", field="War", tag="CONFIRMED",
       kicker="UKRAINE \u00b7 WAR", art="ukraine",
       headline="RUSSIA STRIKES UKRAINE OVERNIGHT: 12 DEAD",
-      deck="Missiles and drones hit 13 regions, aiming at the Kaniv dam and the power grid in winter cold. A drone struck people around a Christmas tree in Zaporizhzhia; a FAB-3000 bomb hit a shelter in Balabyne.",
+      deck="Missiles and drones hit 13 regions, aiming at the Kaniv dam and the power grid in winter cold. A drone struck people by a Christmas tree in Zaporizhzhia.",
       why="WHY IT MATTERS  The grid is the target as winter bites.",
       src="PRAVDA \u00b7 KYIV INDEPENDENT", pin=(50.45, 30.52)),
 ]
@@ -137,37 +138,38 @@ SMALL = [
       deck="Huang: \u201cI do not recall\u201d 138\u00d7, \u201cI don\u2019t know\u201d 122\u00d7, on AI chip exports. He testifies again 10 December.",
       src="NYT \u00b7 CONGRESS", pin=(38.89, -77.01)),
 ]
-# ALSO one-liners: (n or None, label, text, source, pin lat/lon or None)
+# ALSO one-liners: (n, label, text, source, pin lat/lon or None)
 # v1.1: cut 8 padding ALSO (#18 Greece, #19 Belgium, #27 Holiday, #28 Wayne,
 #  #33 SEC, #37 flu, #38 Roscoe's, #39 Siegel); survivors renumbered 14..32 in old order.
+# v1.3: EVERY ALSO entry numbered, in display order. Cuba (was unnumbered None,
+#  counted in the tally) moves to the END as 37, so 14-32 keep their v1.2
+#  numbers; the 4 former unnumbered ALSO_EXTRA lines take 33-36. Total 13 + 24 = 37.
+#  Labels are Title Case like the winner (not SCREAMING CAPS).
 ALSO = [
- (14, "CHINA", "China test-fired a satellite weapon, a first", "REUTERS", (40.96, 100.29)),
+ (14, "China", "China test-fired a satellite weapon, a first", "REUTERS", (40.96, 100.29)),
  (15, "US", "AI tool Artex used to breach CIA, FBI, USDA", "NYT", (38.9, -77.04)),
  (16, "AI", "OpenAI, Anthropic prompted US encryption warning", "BBC", (37.77, -122.42)),
- (17, "MARKETS", "Bitcoin nears 3-year low", "THE NATIONAL", None),
- (18, "GERMANY", "AfD bids for first state premier", "REUTERS", (52.12, 11.62)),
- (None, "CUBA", "Leaflet plane over Havana; D\u00edaz-Canel condemns", "BBC", (23.11, -82.37)),
- (19, "LEBANON", "Hezbollah vows campaign vs government", "REUTERS", (33.89, 35.5)),
- (20, "SOUTH SUDAN", "Voter sign-up closes: 2.86m registered", "NEC", (4.85, 31.58)),
+ (17, "Markets", "Bitcoin nears 3-year low", "THE NATIONAL", None),
+ (18, "Germany", "AfD bids for first state premier", "REUTERS", (52.12, 11.62)),
+ (19, "Lebanon", "Hezbollah vows campaign vs government", "REUTERS", (33.89, 35.5)),
+ (20, "South Sudan", "Voter sign-up closes: 2.86m registered", "NEC", (4.85, 31.58)),
  (21, "US", "Hegseth presses Congress for $1.5tn budget", "REUTERS", (34.27, -118.78)),
  (22, "UN", "Guterres: reopen Hormuz for enrichment rights", "GUARDIAN", (25.28, 51.53)),
- (23, "PAKISTAN", "PM offers to host US\u2013Iran peace talks", "HORIZON", (33.68, 73.05)),
+ (23, "Pakistan", "PM offers to host US\u2013Iran peace talks", "HORIZON", (33.68, 73.05)),
  (24, "US", "Mangione asks for 25-year maximum", "BBC", (40.71, -74.0)),
- (25, "NEPAL", "Flood survivors seethe as aid lags 100 days on", "AP", (27.72, 85.32)),
- (26, "JAPAN", "Jets scrambled over Russian helicopter", "JAPAN TIMES", (25.74, 123.48)),
- (27, "NEW ZEALAND", "Recount confirms Labour seat win", "REUTERS", (-41.29, 174.78)),
- (28, "SPORT", "Ghana 7\u20130, S. Africa 3\u20130 near Women\u2019s WC", "REUTERS", (33.97, -6.85)),
+ (25, "Nepal", "Flood survivors seethe as aid lags 100 days on", "AP", (27.72, 85.32)),
+ (26, "Japan", "Jets scrambled over Russian helicopter", "JAPAN TIMES", (25.74, 123.48)),
+ (27, "New Zealand", "Recount confirms Labour seat win", "REUTERS", (-41.29, 174.78)),
+ (28, "Sport", "Ghana 7\u20130, S. Africa 3\u20130 near Women\u2019s WC", "REUTERS", (33.97, -6.85)),
  (29, "UK", "Two men die crossing the Channel", "BBC", (51.13, 1.31)),
  (30, "US", "ICE agent wounds a man in San Antonio", "LE MONDE", (29.42, -98.49)),
- (31, "HONG KONG", "Abby Choi\u2019s ex-husband guilty of murder", "AFP", (22.32, 114.17)),
- (32, "ISRAEL", "Eisenkot nears forming a government", "AFP", (31.77, 35.21)),
-]
-# Unnumbered ALSO one-liners (no story number; not in the 33 tally).
-ALSO_EXTRA = [
- ("N. KOREA", "Kim Jong Un returns home after a China trip", "AFP"),
- ("VATICAN", "Report says nuns were abused by superiors", "AP"),
- ("JAPAN", "Court recognises overseas same-sex marriages", "AFP"),
- ("SPORT", "Man Utd stuck 3.5 hours on a bus", "BBC"),
+ (31, "Hong Kong", "Abby Choi\u2019s ex-husband guilty of murder", "AFP", (22.32, 114.17)),
+ (32, "Israel", "Eisenkot nears forming a government", "AFP", (31.77, 35.21)),
+ (33, "N. Korea", "Kim Jong Un returns home after a China trip", "AFP", (39.02, 125.75)),
+ (34, "Vatican", "Report says nuns were abused by superiors", "AP", (41.90, 12.45)),
+ (35, "Japan", "Court recognises overseas same-sex marriages", "AFP", (35.68, 139.69)),
+ (36, "Sport", "Man Utd stuck 3.5 hours on a bus", "BBC", (53.46, -2.29)),
+ (37, "Cuba", "Leaflet plane over Havana; D\u00edaz-Canel condemns", "BBC", (23.11, -82.37)),
 ]
 # Strip: 6 consensus numbers, each from a PICTURED panel (NI-N13). Lead with 3 (UKMTO confirmed).
 STRIP = [
@@ -178,15 +180,10 @@ STRIP = [
  ("65", "YEARS SINCE LAST US MILITARY EXECUTION", 5),
  ("1,146,474", "REGISTERED VOTERS, GAMBIA", 9),
 ]
-# Timeline: 6 hard-news milestones, verified times only (NI-N14). Two rows of 3.
-TIMELINE = [
- ("04:22", "NYT: AI breach, CIA/FBI/USDA"),
- ("MORNING", "Gambia votes with marbles"),
- ("17:18", "Reko Diq siege ends; 8 hostages dead"),
- ("19:14", "Hasan executed \u2014 13:14 Texas"),
- ("20:46", "Mangione seeks 25-year max"),
- ("EVENING", "IRGC: 5 tankers hit"),
-]
+# v1.3: NO TIMELINE. The winner has no "day in hours" strip; the 6 milestones
+# below live on as dated stories (#15 Artex 04:22, #9 Gambia morning,
+# #2 Reko Diq 17:18, #5 Fort Hood 13:14 Texas, #24 Mangione 20:46,
+# #1 Hormuz evening) and are NOT rendered anywhere else.
 DATE_CHECK = ("Every story on this page happened, or was first reported, on Saturday 5 December 2026. "
  "LEFT OUT AS OTHER DAYS\u2019 NEWS: Papua riots, 62 dead \u2014 Fri 4 Dec \u00b7 Tunisia boat, 23 dead \u2014 Fri 4 Dec \u00b7 "
  "Sarov blast, 5 dead \u2014 Thu 3 Dec \u00b7 US jobs \u22126,000 \u2014 Fri 4 Dec \u00b7 Bolton, 6 months \u2014 Fri 4 Dec \u00b7 "
@@ -247,13 +244,18 @@ CARD_META = {
     13: ("WASHINGTON", "138× NO RECALL", "HEARING 10 DEC"),
 }
 # ALSO per-story tags (same facts as the assert comment in render; drives the
-# winner-style "square = how sure" chips in the ALSO list). Cuba (unnumbered)
-# is CONFIRMED and gets a green square with no number.
+# winner-style "square = how sure" chips in the ALSO list). v1.3 numbers:
+#  CONFIRMED 5 (14 space weapon, 19 Lebanon, 25 Nepal, 28 Ghana, 37 Cuba),
+#  OFFICIAL 4 (20 S. Sudan, 21 Hegseth, 22 Guterres, 23 Pakistan),
+#  REPORTED 15 (15 Artex, 16 encryption, 17 Bitcoin, 18 AfD, 24 Mangione,
+#   26 Japan, 27 NZ, 29 Channel, 30 ICE, 31 Abby Choi, 32 Eisenkot,
+#   33 N. Korea, 34 Vatican, 35 Japan same-sex, 36 Man Utd).
 ALSO_TAG = {14: "CONFIRMED", 15: "REPORTED", 16: "REPORTED", 17: "REPORTED",
             18: "REPORTED", 19: "CONFIRMED", 20: "OFFICIAL", 21: "OFFICIAL",
             22: "OFFICIAL", 23: "OFFICIAL", 24: "REPORTED", 25: "CONFIRMED",
             26: "REPORTED", 27: "REPORTED", 28: "CONFIRMED", 29: "REPORTED",
-            30: "REPORTED", 31: "REPORTED", 32: "REPORTED"}
+            30: "REPORTED", 31: "REPORTED", 32: "REPORTED", 33: "REPORTED",
+            34: "REPORTED", 35: "REPORTED", 36: "REPORTED", 37: "CONFIRMED"}
 TAGCOL = {"CONFIRMED": GREEN, "OFFICIAL": AMBER, "REPORTED": ORANGE, "CLAIM": PILL_CLAIM}
 
 def disc(d, cx, cy, n, r, fill=NAVY, fsize=10):
@@ -262,256 +264,438 @@ def disc(d, cx, cy, n, r, fill=NAVY, fsize=10):
     tw = d.textlength(str(n), font=f)
     d.text((cx - tw / 2, cy - fsize / 2 - 1), str(n), font=f, fill=(255, 255, 255))
 
-def chip(d, x1, y, text, font, bg=(30, 30, 34)):
+def chip(d, x1, y, text, font, bg=RED):  # v1.3: winner chips are red, top-right of scenes
     w = d.textlength(text, font=font) + 12
     d.rounded_rectangle([x1 - w, y, x1, y + 13], radius=3, fill=bg)
     d.text((x1 - w + 6, y + 2), text, font=font, fill=(255, 255, 255))
 
 # ---- scene art (each draws inside box; layered scenes, no empty labels) ----
 def art_hormuz(d, x0, y0, x1, y1):
-    sky(d, (x0, y0, x1, y0 + (y1 - y0) * 0.55), (24, 68, 96), (214, 132, 66))
-    d.ellipse([x1 - 52, y0 + 10, x1 - 22, y0 + 40], fill=(246, 196, 110))  # low sun
-    d.rectangle([x0, y0 + (y1 - y0) * 0.55, x1, y1], fill=(13, 52, 74))   # sea
+    # Winner-style: dusk sky (L1) -> haze + far tanker (L2) -> burning tankers (L3)
+    # -> dark foreground sea + shadows (L4). Box 330x85; all coords fractional.
+    w, hh = x1 - x0, y1 - y0
+    sky(d, (x0, y0, x1, y0 + hh * 0.55), (26, 66, 96), (216, 134, 68))
+    # horizon glow + far tanker silhouette (pale, desaturated)
+    d.rectangle([x0, y0 + hh * 0.44, x1, y0 + hh * 0.56], fill=(232, 172, 108))
+    d.rectangle([x0 + w * 0.54, y0 + hh * 0.46, x0 + w * 0.72, y0 + hh * 0.54], fill=(122, 112, 106))
+    d.rectangle([x0 + w * 0.61, y0 + hh * 0.40, x0 + w * 0.66, y0 + hh * 0.46], fill=(122, 112, 106))
+    # sea + wave highlights
+    d.rectangle([x0, y0 + hh * 0.55, x1, y1], fill=(13, 52, 74))
     for wy in (0.62, 0.72, 0.84):
-        yy = y0 + (y1 - y0) * wy
+        yy = y0 + hh * wy
         for k in range(6):
-            xx = x0 + 12 + k * 55 + (18 if wy > 0.7 else 0)
-            d.line([xx, yy, xx + 26, yy], fill=(70, 130, 160), width=2)
-    # tanker 1 (left, burning)
-    d.rectangle([x0 + 18, y0 + 78, x0 + 150, y0 + 100], fill=(40, 40, 44))
-    d.rectangle([x0 + 108, y0 + 62, x0 + 138, y0 + 78], fill=(58, 58, 62))
-    d.rectangle([x0 + 118, y0 + 48, x0 + 126, y0 + 62], fill=(30, 30, 34))
-    for fx, fh in ((52, 34), (76, 26), (98, 30)):
-        d.polygon([(x0 + fx, y0 + 78), (x0 + fx + 11, y0 + 78 - fh), (x0 + fx + 22, y0 + 78)], fill=(242, 120, 30))
-        d.polygon([(x0 + fx + 5, y0 + 78), (x0 + fx + 11, y0 + 78 - fh + 12), (x0 + fx + 17, y0 + 78)], fill=(250, 200, 60))
-    d.ellipse([x0 + 58, y0 + 18, x0 + 96, y0 + 48], fill=(120, 120, 118))
-    d.ellipse([x0 + 84, y0 + 8, x0 + 118, y0 + 34], fill=(150, 150, 148))
-    # tanker 2 (right, listing, smoke)
-    d.polygon([(x1 - 128, y0 + 96), (x1 - 22, y0 + 88), (x1 - 26, y0 + 106), (x1 - 122, y0 + 110)], fill=(52, 52, 56))
-    d.polygon([(x1 - 96, y0 + 66), (x1 - 88, y0 + 88), (x1 - 80, y0 + 88), (x1 - 74, y0 + 68)], fill=(240, 110, 26))
-    d.ellipse([x1 - 108, y0 + 30, x1 - 76, y0 + 56], fill=(140, 140, 138))
+            xx = x0 + w * 0.04 + k * w * 0.16 + (w * 0.05 if wy > 0.7 else 0)
+            d.line([xx, yy, xx + w * 0.08, yy], fill=(70, 130, 160), width=2)
+    # tanker 1 (left, burning) + its shadow on the water
+    d.ellipse([x0 + w * 0.04, y0 + hh * 0.80, x0 + w * 0.48, y0 + hh * 0.88], fill=(8, 32, 48))
+    d.rectangle([x0 + w * 0.05, y0 + hh * 0.64, x0 + w * 0.45, y0 + hh * 0.78], fill=(40, 40, 44))
+    d.rectangle([x0 + w * 0.33, y0 + hh * 0.52, x0 + w * 0.42, y0 + hh * 0.64], fill=(58, 58, 62))
+    d.rectangle([x0 + w * 0.36, y0 + hh * 0.42, x0 + w * 0.39, y0 + hh * 0.52], fill=(30, 30, 34))
+    for fx, fh in ((0.15, 0.30), (0.23, 0.22), (0.29, 0.26)):
+        d.polygon([(x0 + w * fx, y0 + hh * 0.64), (x0 + w * (fx + 0.03), y0 + hh * (0.64 - fh)),
+                   (x0 + w * (fx + 0.06), y0 + hh * 0.64)], fill=(242, 120, 30))
+        d.polygon([(x0 + w * (fx + 0.015), y0 + hh * 0.64), (x0 + w * (fx + 0.03), y0 + hh * (0.64 - fh + 0.10)),
+                   (x0 + w * (fx + 0.045), y0 + hh * 0.64)], fill=(250, 200, 60))
+    d.ellipse([x0 + w * 0.17, y0 + hh * 0.14, x0 + w * 0.29, y0 + hh * 0.36], fill=(120, 120, 118))
+    d.ellipse([x0 + w * 0.25, y0 + hh * 0.06, x0 + w * 0.36, y0 + hh * 0.26], fill=(150, 150, 148))
+    # tanker 2 (right, listing, smoke) + its shadow
+    d.ellipse([x0 + w * 0.60, y0 + hh * 0.82, x0 + w * 0.96, y0 + hh * 0.90], fill=(8, 32, 48))
+    d.polygon([(x0 + w * 0.62, y0 + hh * 0.74), (x0 + w * 0.94, y0 + hh * 0.68),
+               (x0 + w * 0.93, y0 + hh * 0.80), (x0 + w * 0.63, y0 + hh * 0.82)], fill=(52, 52, 56))
+    d.polygon([(x0 + w * 0.70, y0 + hh * 0.54), (x0 + w * 0.73, y0 + hh * 0.68),
+               (x0 + w * 0.75, y0 + hh * 0.68), (x0 + w * 0.77, y0 + hh * 0.56)], fill=(240, 110, 26))
+    d.ellipse([x0 + w * 0.68, y0 + hh * 0.24, x0 + w * 0.78, y0 + hh * 0.44], fill=(140, 140, 138))
+    # foreground: dark sea band + glint
+    d.rectangle([x0, y0 + hh * 0.88, x1, y1], fill=(9, 38, 56))
+    for k in range(4):
+        yy = y0 + hh * (0.90 + k * 0.03)
+        d.line([x0 + w * (0.10 + k * 0.02), yy, x0 + w * (0.20 + k * 0.02), yy], fill=(120, 170, 195), width=2)
 
 def art_rekodiq(d, x0, y0, x1, y1):
+    # Winner-style: desert sky (L1) -> pale far dunes (L2) -> headframe + camp (L3)
+    # -> dark foreground ground + shadows (L4). Box 330x85; all coords fractional.
+    w, hh = x1 - x0, y1 - y0
     sky(d, (x0, y0, x1, y1), (244, 196, 120), (196, 138, 74))
-    d.ellipse([x0 + 26, y0 + 12, x0 + 56, y0 + 42], fill=(252, 226, 150))
-    d.polygon([(x0, y1), (x0 + 90, y0 + 84), (x0 + 210, y1)], fill=(214, 164, 96))
-    d.polygon([(x0 + 150, y1), (x0 + 250, y0 + 92), (x1, y1)], fill=(186, 138, 74))
-    # mine headframe (dark trestle)
-    hx = x0 + 218
-    d.polygon([(hx, y0 + 34), (hx + 26, y0 + 34), (hx + 20, y0 + 96), (hx + 6, y0 + 96)], fill=(74, 52, 34))
-    d.rectangle([hx + 8, y0 + 26, hx + 18, y0 + 38], fill=(74, 52, 34))
-    d.line([hx, y0 + 34, hx + 26, y0 + 34], fill=(74, 52, 34), width=3)
-    d.line([hx + 4, y0 + 96, hx + 22, y0 + 40], fill=(58, 40, 26), width=2)
-    d.line([hx + 22, y0 + 96, hx + 4, y0 + 40], fill=(58, 40, 26), width=2)
-    # camp huts + truck + dust
-    for bx in (x0 + 30, x0 + 62, x0 + 94):
-        d.rectangle([bx, y0 + 96, bx + 24, y0 + 112], fill=(120, 92, 60))
-        d.polygon([(bx - 2, y0 + 96), (bx + 12, y0 + 86), (bx + 26, y0 + 96)], fill=(96, 70, 44))
-    d.rectangle([x0 + 140, y0 + 100, x0 + 176, y0 + 112], fill=(90, 66, 40))
-    d.rectangle([x0 + 160, y0 + 92, x0 + 176, y0 + 100], fill=(110, 82, 52))
-    d.ellipse([x0 + 146, y0 + 104, x0 + 154, y0 + 112], fill=(40, 40, 40))
-    d.ellipse([x0 + 166, y0 + 104, x0 + 174, y0 + 112], fill=(40, 40, 40))
-    d.ellipse([x0 + 120, y0 + 66, x0 + 150, y0 + 84], fill=(232, 200, 150))
+    d.ellipse([x0 + w * 0.06, y0 + hh * 0.08, x0 + w * 0.16, y0 + hh * 0.30], fill=(252, 226, 150))
+    d.ellipse([x0 + w * 0.03, y0 + hh * 0.02, x0 + w * 0.19, y0 + hh * 0.36], fill=(244, 205, 140))
+    # far dune ridge (pale) + mid dunes
+    d.polygon([(x0, y0 + hh * 0.68), (x0 + w * 0.28, y0 + hh * 0.50), (x0 + w * 0.58, y0 + hh * 0.66),
+               (x1, y0 + hh * 0.56), (x1, y0 + hh * 0.70), (x0, y0 + hh * 0.70)], fill=(232, 196, 140))
+    d.polygon([(x0, y1), (x0 + w * 0.28, y0 + hh * 0.62), (x0 + w * 0.64, y1)], fill=(214, 164, 96))
+    d.polygon([(x0 + w * 0.46, y1), (x0 + w * 0.76, y0 + hh * 0.68), (x1, y1)], fill=(186, 138, 74))
+    # mine headframe (dark trestle) + cross-bracing shading
+    hx = x0 + w * 0.66
+    d.polygon([(hx, y0 + hh * 0.30), (hx + w * 0.08, y0 + hh * 0.30), (hx + w * 0.06, y0 + hh * 0.86),
+               (hx + w * 0.02, y0 + hh * 0.86)], fill=(74, 52, 34))
+    d.rectangle([hx + w * 0.02, y0 + hh * 0.22, hx + w * 0.06, y0 + hh * 0.32], fill=(74, 52, 34))
+    d.line([hx + w * 0.01, y0 + hh * 0.86, hx + w * 0.07, y0 + hh * 0.36], fill=(58, 40, 26), width=2)
+    d.line([hx + w * 0.07, y0 + hh * 0.86, hx + w * 0.01, y0 + hh * 0.36], fill=(58, 40, 26), width=2)
+    # camp huts + truck + dust, with ground shadows
+    for bx in (0.09, 0.19, 0.29):
+        d.ellipse([x0 + w * bx, y0 + hh * 0.88, x0 + w * (bx + 0.09), y0 + hh * 0.94], fill=(146, 104, 58))
+        d.rectangle([x0 + w * bx, y0 + hh * 0.74, x0 + w * (bx + 0.07), y0 + hh * 0.88], fill=(120, 92, 60))
+        d.polygon([(x0 + w * (bx - 0.01), y0 + hh * 0.74), (x0 + w * (bx + 0.035), y0 + hh * 0.64),
+                   (x0 + w * (bx + 0.08), y0 + hh * 0.74)], fill=(96, 70, 44))
+    d.ellipse([x0 + w * 0.42, y0 + hh * 0.88, x0 + w * 0.56, y0 + hh * 0.94], fill=(146, 104, 58))
+    d.rectangle([x0 + w * 0.43, y0 + hh * 0.78, x0 + w * 0.54, y0 + hh * 0.88], fill=(90, 66, 40))
+    d.rectangle([x0 + w * 0.49, y0 + hh * 0.71, x0 + w * 0.54, y0 + hh * 0.78], fill=(110, 82, 52))
+    d.ellipse([x0 + w * 0.45, y0 + hh * 0.82, x0 + w * 0.47, y0 + hh * 0.88], fill=(40, 40, 40))
+    d.ellipse([x0 + w * 0.51, y0 + hh * 0.82, x0 + w * 0.53, y0 + hh * 0.88], fill=(40, 40, 40))
+    d.ellipse([x0 + w * 0.36, y0 + hh * 0.52, x0 + w * 0.45, y0 + hh * 0.64], fill=(232, 200, 150))
+    # foreground: dark ground band
+    d.rectangle([x0, y0 + hh * 0.90, x1, y1], fill=(146, 104, 58))
 
 def art_ukraine(d, x0, y0, x1, y1):
-    sky(d, (x0, y0, x1, y0 + (y1 - y0) * 0.7), (10, 26, 52), (38, 72, 110))
-    for sx, sy in ((30, 14), (90, 26), (150, 10), (210, 22), (270, 12), (310, 30)):
-        d.ellipse([x0 + sx, y0 + sy, x0 + sx + 3, y0 + sy + 3], fill=(255, 255, 255))
-    d.ellipse([x1 - 46, y0 + 12, x1 - 18, y0 + 40], fill=(238, 238, 220))  # moon
+    # Winner-style: night sky + moon (L1) -> pale far skyline (L2) -> lit city +
+    # dam + Christmas tree (L3) -> snow with blue shadow drifts (L4). 330x85.
+    w, hh = x1 - x0, y1 - y0
+    sky(d, (x0, y0, x1, y0 + hh * 0.7), (10, 26, 52), (38, 72, 110))
+    for sx, sy in ((0.09, 0.12), (0.27, 0.22), (0.45, 0.09), (0.64, 0.18), (0.82, 0.10), (0.94, 0.26)):
+        d.ellipse([x0 + w * sx, y0 + hh * sy, x0 + w * sx + 3, y0 + hh * sy + 3], fill=(255, 255, 255))
+    d.ellipse([x0 + w * 0.82, y0 + hh * 0.16, x0 + w * 0.94, y0 + hh * 0.42], fill=(200, 205, 215))
+    d.ellipse([x0 + w * 0.85, y0 + hh * 0.22, x0 + w * 0.91, y0 + hh * 0.38], fill=(238, 238, 220))  # moon (below the top-right chip)
+    # far skyline (pale, no windows) behind the city
+    for bx, bw, bh in ((0.02, 0.12, 0.22), (0.18, 0.10, 0.28), (0.32, 0.14, 0.18), (0.50, 0.09, 0.25)):
+        d.rectangle([x0 + w * bx, y1 - hh * 0.30 - hh * bh, x0 + w * (bx + bw), y1 - hh * 0.30],
+                    fill=(60, 80, 120))
     # city silhouette with lit windows
-    for bx, bw, bh in ((0, 44, 46), (48, 36, 60), (88, 52, 40), (144, 30, 54), (178, 48, 36)):
-        d.rectangle([x0 + bx, y1 - 34 - bh, x0 + bx + bw, y1 - 34], fill=(16, 22, 38))
+    for bx, bw, bh in ((0.0, 0.13, 0.34), (0.15, 0.11, 0.44), (0.27, 0.16, 0.30), (0.44, 0.09, 0.40), (0.55, 0.15, 0.27)):
+        d.rectangle([x0 + w * bx, y1 - hh * 0.30 - hh * bh, x0 + w * (bx + bw), y1 - hh * 0.30], fill=(16, 22, 38))
         for wy in range(3):
             for wx in range(2):
-                if (bx + wy + wx) % 2 == 0:
-                    d.rectangle([x0 + bx + 6 + wx * 14, y1 - 30 - bh + 8 + wy * 13,
-                                 x0 + bx + 11 + wx * 14, y1 - 25 - bh + 8 + wy * 13], fill=(250, 200, 90))
-    # snow ground
-    d.polygon([(x0, y1 - 34), (x1, y1 - 34), (x1, y1), (x0, y1)], fill=(226, 234, 242))
+                if (int(bx * 100) + wy + wx) % 2 == 0:
+                    d.rectangle([x0 + w * bx + 5 + wx * 13, y1 - hh * 0.30 - hh * bh + 6 + wy * 10,
+                                 x0 + w * bx + 10 + wx * 13, y1 - hh * 0.30 - hh * bh + 10 + wy * 10],
+                                fill=(250, 200, 90))
+    # snow ground + blue shadow drifts
+    d.polygon([(x0, y1 - hh * 0.30), (x1, y1 - hh * 0.30), (x1, y1), (x0, y1)], fill=(226, 234, 242))
+    d.polygon([(x0, y1 - hh * 0.10), (x0 + w * 0.30, y1 - hh * 0.18), (x0 + w * 0.55, y1 - hh * 0.08),
+               (x0 + w * 0.55, y1), (x0, y1)], fill=(200, 214, 228))
+    d.polygon([(x0 + w * 0.60, y1 - hh * 0.12), (x0 + w * 0.85, y1 - hh * 0.20), (x1, y1 - hh * 0.10),
+               (x1, y1), (x0 + w * 0.60, y1)], fill=(200, 214, 228))
     # dam (right): concrete wall + spill water
-    d.rectangle([x1 - 92, y0 + 62, x1 - 8, y1 - 34], fill=(120, 126, 134))
-    d.rectangle([x1 - 92, y0 + 62, x1 - 8, y0 + 70], fill=(90, 96, 104))
+    d.rectangle([x0 + w * 0.72, y0 + hh * 0.52, x0 + w * 0.98, y1 - hh * 0.30], fill=(120, 126, 134))
+    d.rectangle([x0 + w * 0.72, y0 + hh * 0.52, x0 + w * 0.98, y0 + hh * 0.58], fill=(90, 96, 104))
     for wx in range(4):
-        d.line([x1 - 84 + wx * 20, y0 + 70, x1 - 88 + wx * 20, y1 - 34], fill=(170, 205, 225), width=3)
-    # Christmas tree with lights (left foreground)
-    tx = x0 + 210
-    d.polygon([(tx, y0 + 66), (tx - 26, y1 - 36), (tx + 26, y1 - 36)], fill=(28, 92, 52))
-    d.polygon([(tx, y0 + 78), (tx - 18, y1 - 52), (tx + 18, y1 - 52)], fill=(36, 112, 62))
-    for lx, ly in ((tx - 8, y0 + 92), (tx + 6, y0 + 100), (tx - 12, y1 - 56), (tx + 10, y1 - 48), (tx, y0 + 84)):
-        d.ellipse([lx - 2, ly - 2, lx + 2, ly + 2], fill=(250, 170, 40))
-    d.polygon([(tx - 4, y1 - 36), (tx + 4, y1 - 36), (tx + 4, y1 - 28), (tx - 4, y1 - 28)], fill=(96, 64, 36))
+        d.line([x0 + w * (0.74 + wx * 0.06), y0 + hh * 0.58, x0 + w * (0.735 + wx * 0.06), y1 - hh * 0.30],
+               fill=(170, 205, 225), width=3)
+    # Christmas tree with lights (left foreground) + its shadow
+    tx = x0 + w * 0.64
+    d.ellipse([tx - w * 0.05, y1 - hh * 0.10, tx + w * 0.05, y1 - hh * 0.04], fill=(190, 205, 220))
+    d.polygon([(tx, y0 + hh * 0.52), (tx - w * 0.075, y1 - hh * 0.32), (tx + w * 0.075, y1 - hh * 0.32)],
+              fill=(28, 92, 52))
+    d.polygon([(tx, y0 + hh * 0.62), (tx - w * 0.05, y1 - hh * 0.44), (tx + w * 0.05, y1 - hh * 0.44)],
+              fill=(36, 112, 62))
+    for lx, ly in ((-0.025, 0.72), (0.02, 0.78), (-0.035, 0.62), (0.03, 0.68), (0.0, 0.58)):
+        d.ellipse([tx + w * lx - 2, y0 + hh * ly - 2, tx + w * lx + 2, y0 + hh * ly + 2], fill=(250, 170, 40))
+    d.polygon([(tx - 3, y1 - hh * 0.32), (tx + 3, y1 - hh * 0.32), (tx + 3, y1 - hh * 0.24),
+               (tx - 3, y1 - hh * 0.24)], fill=(96, 64, 36))
     # drone streak
-    d.line([x0 + 120, y0 + 30, x0 + 190, y0 + 52], fill=(250, 220, 120), width=2)
-    d.ellipse([x0 + 188, y0 + 50, x0 + 194, y0 + 56], fill=(250, 220, 120))
+    d.line([x0 + w * 0.36, y0 + hh * 0.24, x0 + w * 0.58, y0 + hh * 0.40], fill=(250, 220, 120), width=2)
+    d.ellipse([x0 + w * 0.57, y0 + hh * 0.38, x0 + w * 0.59, y0 + hh * 0.42], fill=(250, 220, 120))
 
 def art_fujian(d, x0, y0, x1, y1):
+    # Winner-style: tunnel mouth (L1) -> far-end glow = depth (L2) -> burning
+    # truck + bus (L3) -> dark foreground road (L4). Box 195x49; fractional.
+    w, hh = x1 - x0, y1 - y0
     d.rectangle([x0, y0, x1, y1], fill=(52, 52, 56))
-    d.pieslice([x0 + 8, y0, x1 - 8, y1 + 26], 180, 360, fill=(30, 30, 34))
-    d.arc([x0 + 8, y0, x1 - 8, y1 + 26], 180, 360, fill=(150, 150, 150), width=3)
-    for lx in (24, 60, 96, 132, 168):
-        d.line([x0 + lx, y0 + 8, x0 + lx, y0 + 14], fill=(240, 220, 140), width=2)
+    d.pieslice([x0 + w * 0.04, y0, x1 - w * 0.04, y1 + hh * 0.50], 180, 360, fill=(30, 30, 34))
+    d.arc([x0 + w * 0.04, y0, x1 - w * 0.04, y1 + hh * 0.50], 180, 360, fill=(150, 150, 150), width=3)
+    d.rectangle([x0 + w * 0.44, y0 + hh * 0.30, x0 + w * 0.56, y0 + hh * 0.48], fill=(240, 220, 150))
+    for lx in (0.12, 0.30, 0.48, 0.66, 0.84):
+        d.line([x0 + w * lx, y0 + hh * 0.14, x0 + w * lx, y0 + hh * 0.24], fill=(240, 220, 140), width=2)
+    # two smoke layers (dark + darker, offset)
+    d.ellipse([x0 + w * 0.42, y0 + hh * 0.10, x0 + w * 0.58, y0 + hh * 0.34], fill=(110, 110, 108))
+    d.ellipse([x0 + w * 0.50, y0 + hh * 0.04, x0 + w * 0.62, y0 + hh * 0.24], fill=(140, 140, 138))
     # burning truck + bus silhouette
-    d.rectangle([x0 + 62, y0 + 34, x0 + 118, y0 + 52], fill=(24, 24, 28))
-    d.rectangle([x0 + 118, y0 + 38, x0 + 138, y0 + 52], fill=(24, 24, 28))
-    for fx, fh in ((76, 20), (92, 15), (106, 18)):
-        d.polygon([(x0 + fx, y0 + 34), (x0 + fx + 7, y0 + 34 - fh), (x0 + fx + 14, y0 + 34)], fill=(242, 120, 30))
-    d.ellipse([x0 + 84, y0 + 8, x0 + 112, y0 + 26], fill=(110, 110, 108))
-    d.rectangle([x0 + 20, y0 + 40, x0 + 56, y0 + 52], fill=(70, 70, 74))
-    d.line([x0, y1 - 4, x1, y1 - 4], fill=(200, 160, 60), width=2)
+    d.rectangle([x0 + w * 0.32, y0 + hh * 0.58, x0 + w * 0.62, y0 + hh * 0.78], fill=(24, 24, 28))
+    d.rectangle([x0 + w * 0.62, y0 + hh * 0.64, x0 + w * 0.72, y0 + hh * 0.78], fill=(24, 24, 28))
+    for fx, fh in ((0.38, 0.32), (0.48, 0.24), (0.55, 0.28)):
+        d.polygon([(x0 + w * fx, y0 + hh * 0.58), (x0 + w * (fx + 0.035), y0 + hh * (0.58 - fh)),
+                   (x0 + w * (fx + 0.07), y0 + hh * 0.58)], fill=(242, 120, 30))
+    d.rectangle([x0 + w * 0.10, y0 + hh * 0.66, x0 + w * 0.28, y0 + hh * 0.78], fill=(70, 70, 74))
+    # foreground road + centre line
+    d.rectangle([x0, y0 + hh * 0.86, x1, y1], fill=(24, 24, 28))
+    d.line([x0, y0 + hh * 0.93, x1, y0 + hh * 0.93], fill=(200, 160, 60), width=2)
 
 def art_forthood(d, x0, y0, x1, y1):
+    # Winner-style: dawn sky + sun (L1) -> pale distant building (L2) -> flag +
+    # squad (L3) -> ground + long shadows (L4). Box 195x49; fractional.
+    w, hh = x1 - x0, y1 - y0
     sky(d, (x0, y0, x1, y1), (120, 140, 168), (226, 200, 150))
-    d.ellipse([x0 + 150, y0 + 6, x0 + 176, y0 + 32], fill=(246, 210, 130))
-    d.rectangle([x0, y1 - 16, x1, y1], fill=(96, 110, 88))
-    # flag on pole
-    d.rectangle([x0 + 24, y0 + 8, x0 + 27, y1 - 16], fill=(60, 60, 60))
+    d.ellipse([x0 + w * 0.72, y0, x0 + w * 0.94, y0 + hh * 0.42], fill=(232, 205, 150))
+    d.ellipse([x0 + w * 0.76, y0 + hh * 0.06, x0 + w * 0.90, y0 + hh * 0.34], fill=(246, 210, 130))
+    # distant building (pale) behind the flag
+    d.rectangle([x0 + w * 0.52, y0 + hh * 0.48, x0 + w * 0.78, y0 + hh * 0.80], fill=(150, 160, 175))
+    d.rectangle([x0 + w * 0.52, y0 + hh * 0.48, x0 + w * 0.78, y0 + hh * 0.54], fill=(130, 140, 155))
+    # ground + darker foreground band
+    d.rectangle([x0, y0 + hh * 0.80, x1, y1], fill=(96, 110, 88))
+    d.rectangle([x0, y0 + hh * 0.88, x1, y1], fill=(82, 96, 76))
+    # flag on pole (left)
+    d.rectangle([x0 + w * 0.12, y0 + hh * 0.10, x0 + w * 0.13, y0 + hh * 0.80], fill=(60, 60, 60))
     for i in range(7):
-        d.rectangle([x0 + 27, y0 + 8 + i * 4, x0 + 66, y0 + 12 + i * 4],
+        d.rectangle([x0 + w * 0.13, y0 + hh * (0.10 + i * 0.06), x0 + w * 0.33, y0 + hh * (0.16 + i * 0.06)],
                     fill=(178, 34, 52) if i % 2 == 0 else (240, 240, 240))
-    d.rectangle([x0 + 27, y0 + 8, x0 + 44, y0 + 20], fill=(30, 48, 96))
-    # firing squad silhouettes
-    for rx in (96, 118, 140, 162):
-        d.ellipse([x0 + rx, y0 + 26, x0 + rx + 8, y0 + 34], fill=(30, 30, 34))
-        d.rectangle([x0 + rx + 1, y0 + 34, x0 + rx + 7, y1 - 16], fill=(30, 30, 34))
-        d.line([x0 + rx + 8, y0 + 36, x0 + rx + 20, y0 + 30], fill=(30, 30, 34), width=3)
+    d.rectangle([x0 + w * 0.13, y0 + hh * 0.10, x0 + w * 0.22, y0 + hh * 0.24], fill=(30, 48, 96))
+    # firing squad silhouettes + long shadows stretching left (sun low right)
+    for rx in (0.48, 0.59, 0.70, 0.81):
+        d.polygon([(x0 + w * rx, y0 + hh * 0.80), (x0 + w * (rx - 0.12), y0 + hh * 0.92),
+                   (x0 + w * (rx - 0.09), y0 + hh * 0.92), (x0 + w * (rx + 0.02), y0 + hh * 0.80)],
+                  fill=(70, 80, 64))
+        d.ellipse([x0 + w * rx, y0 + hh * 0.34, x0 + w * (rx + 0.04), y0 + hh * 0.44], fill=(30, 30, 34))
+        d.rectangle([x0 + w * (rx + 0.005), y0 + hh * 0.44, x0 + w * (rx + 0.035), y0 + hh * 0.80], fill=(30, 30, 34))
+        d.line([x0 + w * (rx + 0.04), y0 + hh * 0.46, x0 + w * (rx + 0.10), y0 + hh * 0.40], fill=(30, 30, 34), width=3)
 
 def art_f16(d, x0, y0, x1, y1):
-    sky(d, (x0, y0, x1, y0 + (y1 - y0) * 0.5), (90, 150, 190), (210, 225, 235))
-    d.rectangle([x0, y0 + (y1 - y0) * 0.5, x1, y1], fill=(24, 88, 128))
-    for wy in (0.6, 0.75, 0.9):
-        yy = y0 + (y1 - y0) * wy
+    # Winner-style: sky + clouds (L1) -> diving jet (L2) -> sea + rescue boat (L3)
+    # -> dark foreground sea + boat shadow (L4). Box 195x49; fractional.
+    w, hh = x1 - x0, y1 - y0
+    sky(d, (x0, y0, x1, y0 + hh * 0.5), (90, 150, 190), (210, 225, 235))
+    d.ellipse([x0 + w * 0.08, y0 + hh * 0.12, x0 + w * 0.26, y0 + hh * 0.26], fill=(235, 240, 245))
+    d.ellipse([x0 + w * 0.18, y0 + hh * 0.06, x0 + w * 0.34, y0 + hh * 0.18], fill=(240, 244, 248))
+    # sea + wave highlights
+    d.rectangle([x0, y0 + hh * 0.5, x1, y1], fill=(24, 88, 128))
+    for wy in (0.60, 0.75, 0.90):
+        yy = y0 + hh * wy
         for k in range(5):
-            xx = x0 + 10 + k * 40
-            d.line([xx, yy, xx + 18, yy], fill=(120, 190, 220), width=2)
-    # jet diving (grey delta)
-    d.polygon([(x0 + 120, y0 + 8), (x0 + 150, y0 + 26), (x0 + 128, y0 + 30), (x0 + 112, y0 + 22)], fill=(70, 76, 84))
-    d.polygon([(x0 + 128, y0 + 26), (x0 + 138, y0 + 40), (x0 + 130, y0 + 40)], fill=(70, 76, 84))
-    d.line([x0 + 112, y0 + 20, x0 + 84, y0 + 10], fill=(200, 200, 200), width=2)
-    # rescue boat (orange) with wake
-    d.polygon([(x0 + 36, y0 + 44), (x0 + 84, y0 + 44), (x0 + 78, y0 + 54), (x0 + 42, y0 + 54)], fill=(230, 110, 30))
-    d.rectangle([x0 + 52, y0 + 36, x0 + 68, y0 + 44], fill=(250, 250, 250))
-    d.line([x0 + 30, y0 + 50, x0 + 14, y0 + 52], fill=(255, 255, 255), width=2)
-    d.line([x0 + 88, y0 + 50, x0 + 104, y0 + 52], fill=(255, 255, 255), width=2)
+            xx = x0 + w * 0.05 + k * w * 0.20
+            d.line([xx, yy, xx + w * 0.09, yy], fill=(120, 190, 220), width=2)
+    # jet diving (grey delta) + contrail
+    d.polygon([(x0 + w * 0.60, y0 + hh * 0.10), (x0 + w * 0.76, y0 + hh * 0.30),
+               (x0 + w * 0.64, y0 + hh * 0.34), (x0 + w * 0.56, y0 + hh * 0.24)], fill=(70, 76, 84))
+    d.polygon([(x0 + w * 0.64, y0 + hh * 0.30), (x0 + w * 0.70, y0 + hh * 0.46),
+               (x0 + w * 0.65, y0 + hh * 0.46)], fill=(70, 76, 84))
+    d.line([x0 + w * 0.56, y0 + hh * 0.22, x0 + w * 0.42, y0 + hh * 0.12], fill=(200, 200, 200), width=2)
+    # rescue boat (orange) + shadow on the water + wake
+    d.ellipse([x0 + w * 0.16, y0 + hh * 0.80, x0 + w * 0.46, y0 + hh * 0.88], fill=(10, 50, 80))
+    d.polygon([(x0 + w * 0.18, y0 + hh * 0.64), (x0 + w * 0.43, y0 + hh * 0.64),
+               (x0 + w * 0.40, y0 + hh * 0.78), (x0 + w * 0.21, y0 + hh * 0.78)], fill=(230, 110, 30))
+    d.rectangle([x0 + w * 0.26, y0 + hh * 0.54, x0 + w * 0.35, y0 + hh * 0.64], fill=(250, 250, 250))
+    d.line([x0 + w * 0.14, y0 + hh * 0.72, x0 + w * 0.06, y0 + hh * 0.74], fill=(255, 255, 255), width=2)
+    d.line([x0 + w * 0.46, y0 + hh * 0.72, x0 + w * 0.54, y0 + hh * 0.74], fill=(255, 255, 255), width=2)
+    # foreground: darker sea band
+    d.rectangle([x0, y0 + hh * 0.88, x1, y1], fill=(16, 64, 96))
 
 def art_saudi(d, x0, y0, x1, y1):
+    # Winner-style: night sky + stars (L1) -> pale far skyline (L2) -> Riyadh
+    # towers (L3) -> dark street + tower shadows (L4). Box 195x49; fractional.
+    import math
+    w, hh = x1 - x0, y1 - y0
     sky(d, (x0, y0, x1, y1), (16, 30, 58), (60, 90, 130))
-    for sx, sy in ((20, 10), (70, 18), (120, 8), (170, 16)):
-        d.ellipse([x0 + sx, y0 + sy, x0 + sx + 2, y0 + sy + 2], fill=(255, 255, 255))
-    # Riyadh skyline: Kingdom tower (arch) + blocks
-    d.rectangle([x0 + 12, y0 + 30, x0 + 40, y1 - 8], fill=(24, 34, 52))
-    d.rectangle([x0 + 46, y0 + 22, x0 + 78, y1 - 8], fill=(30, 42, 62))
-    d.polygon([(x0 + 46, y0 + 22), (x0 + 62, y0 + 6), (x0 + 78, y0 + 22)], fill=(30, 42, 62))
-    d.ellipse([x0 + 56, y0 + 10, x0 + 68, y0 + 22], fill=(60, 90, 130))
-    d.rectangle([x0 + 84, y0 + 34, x0 + 112, y1 - 8], fill=(24, 34, 52))
-    d.rectangle([x0 + 118, y0 + 28, x0 + 150, y1 - 8], fill=(30, 42, 62))
-    for bx in (14, 50, 88, 122):
-        for wy in (34, 44):
-            d.rectangle([x0 + bx + 4, y0 + wy, x0 + bx + 10, y0 + wy + 4], fill=(250, 200, 90))
-    # interceptor streak + burst
-    d.line([x0 + 150, y0 + 6, x0 + 178, y0 + 26], fill=(255, 255, 255), width=2)
+    for sx, sy in ((0.10, 0.14), (0.36, 0.22), (0.62, 0.10), (0.88, 0.20)):
+        d.ellipse([x0 + w * sx, y0 + hh * sy, x0 + w * sx + 2, y0 + hh * sy + 2], fill=(255, 255, 255))
+    # far skyline (pale, smaller, hazy)
+    for bx, bw, bh in ((0.08, 0.10, 0.26), (0.24, 0.08, 0.32), (0.86, 0.10, 0.24)):
+        d.rectangle([x0 + w * bx, y1 - hh * 0.18 - hh * bh, x0 + w * (bx + bw), y1 - hh * 0.18],
+                    fill=(70, 95, 135))
+    # Riyadh skyline: Kingdom tower (arch) + blocks, lit windows
+    d.rectangle([x0 + w * 0.06, y0 + hh * 0.52, x0 + w * 0.20, y1 - hh * 0.18], fill=(24, 34, 52))
+    d.rectangle([x0 + w * 0.23, y0 + hh * 0.38, x0 + w * 0.40, y1 - hh * 0.18], fill=(30, 42, 62))
+    d.polygon([(x0 + w * 0.23, y0 + hh * 0.38), (x0 + w * 0.315, y0 + hh * 0.16),
+               (x0 + w * 0.40, y0 + hh * 0.38)], fill=(30, 42, 62))
+    d.ellipse([x0 + w * 0.285, y0 + hh * 0.22, x0 + w * 0.345, y0 + hh * 0.38], fill=(60, 90, 130))
+    d.rectangle([x0 + w * 0.43, y0 + hh * 0.58, x0 + w * 0.57, y1 - hh * 0.18], fill=(24, 34, 52))
+    d.rectangle([x0 + w * 0.60, y0 + hh * 0.48, x0 + w * 0.76, y1 - hh * 0.18], fill=(30, 42, 62))
+    for bx in (0.07, 0.25, 0.45, 0.62):
+        for wy in (0.58, 0.70):
+            d.rectangle([x0 + w * bx + 3, y0 + hh * wy, x0 + w * bx + 8, y0 + hh * wy + 0.06],
+                        fill=(250, 200, 90))
+    # foreground street + tower shadows
+    d.rectangle([x0, y0 + hh * 0.82, x1, y1], fill=(12, 20, 36))
+    d.polygon([(x0 + w * 0.23, y0 + hh * 0.82), (x0 + w * 0.40, y0 + hh * 0.82),
+               (x0 + w * 0.52, y1), (x0 + w * 0.30, y1)], fill=(18, 28, 48))
+    # interceptor streak + burst + glow
+    d.ellipse([x0 + w * 0.86, y0 + hh * 0.30, x0 + w * 0.98, y0 + hh * 0.56], fill=(120, 110, 60))
+    d.line([x0 + w * 0.76, y0 + hh * 0.08, x0 + w * 0.90, y0 + hh * 0.36], fill=(255, 255, 255), width=2)
     for ang in range(8):
-        import math
         a = ang * 3.14159 / 4
-        d.line([x0 + 180 + 6 * math.cos(a), y0 + 28 + 6 * math.sin(a),
-                x0 + 180 + 13 * math.cos(a), y0 + 28 + 13 * math.sin(a)], fill=(250, 200, 60), width=2)
-    d.ellipse([x0 + 176, y0 + 24, x0 + 184, y0 + 32], fill=(250, 220, 120))
+        d.line([x0 + w * 0.91 + 6 * math.cos(a), y0 + hh * 0.42 + 6 * math.sin(a),
+                x0 + w * 0.91 + 13 * math.cos(a), y0 + hh * 0.42 + 13 * math.sin(a)],
+               fill=(250, 200, 60), width=2)
+    d.ellipse([x0 + w * 0.885, y0 + hh * 0.38, x0 + w * 0.935, y0 + hh * 0.48], fill=(250, 220, 120))
 
 def art_gaza(d, x0, y0, x1, y1):
+    # Winner-style: grey storm sky + rain (L1) -> pale distant ridge (L2) ->
+    # tents (L3) -> flood water + reflections (L4). Box 195x49; fractional.
+    w, hh = x1 - x0, y1 - y0
     sky(d, (x0, y0, x1, y1), (96, 110, 124), (170, 180, 190))
     for rx in range(14):
-        xx = x0 + 8 + rx * 14
-        d.line([xx, y0 + 4, xx - 6, y0 + 22], fill=(140, 155, 170), width=1)
-    d.rectangle([x0, y1 - 18, x1, y1], fill=(90, 130, 160))  # flood water
+        xx = x0 + w * 0.04 + rx * w * 0.07
+        d.line([xx, y0 + hh * 0.06, xx - 4, y0 + hh * 0.36], fill=(140, 155, 170), width=1)
+    # distant ridge (pale grey)
+    d.polygon([(x0, y0 + hh * 0.62), (x0 + w * 0.25, y0 + hh * 0.50), (x0 + w * 0.55, y0 + hh * 0.60),
+               (x0 + w * 0.80, y0 + hh * 0.52), (x1, y0 + hh * 0.62), (x1, y0 + hh * 0.68),
+               (x0, y0 + hh * 0.68)], fill=(150, 160, 168))
+    # flood water + wave highlights
+    d.rectangle([x0, y1 - hh * 0.30, x1, y1], fill=(90, 130, 160))
     for wy in (0.78, 0.88):
-        yy = y0 + (y1 - y0) * wy
+        yy = y0 + hh * wy
         for k in range(4):
-            xx = x0 + 16 + k * 48
-            d.line([xx, yy, xx + 20, yy], fill=(190, 220, 235), width=2)
-    # tents (white triangles) half-submerged
-    for tx, tw in ((14, 52), (72, 46), (126, 54)):
-        d.polygon([(x0 + tx, y1 - 18), (x0 + tx + tw // 2, y0 + 26), (x0 + tx + tw, y1 - 18)],
-                  fill=(238, 236, 228))
-        d.line([x0 + tx + tw // 2, y0 + 26, x0 + tx + tw // 2, y1 - 18], fill=(160, 158, 148), width=1)
-        d.polygon([(x0 + tx + tw // 2 - 5, y1 - 18), (x0 + tx + tw // 2, y1 - 30), (x0 + tx + tw // 2 + 5, y1 - 18)],
-                  fill=(60, 60, 64))
+            xx = x0 + w * 0.08 + k * w * 0.24
+            d.line([xx, yy, xx + w * 0.10, yy], fill=(190, 220, 235), width=2)
+    # tents (white triangles) half-submerged, shaded right side + reflections
+    for tx, tw in ((0.07, 0.26), (0.37, 0.23), (0.65, 0.27)):
+        d.polygon([(x0 + w * tx, y1 - hh * 0.30), (x0 + w * (tx + tw / 2), y0 + hh * 0.42),
+                   (x0 + w * (tx + tw), y1 - hh * 0.30)], fill=(238, 236, 228))
+        d.polygon([(x0 + w * (tx + tw / 2), y0 + hh * 0.42), (x0 + w * (tx + tw), y1 - hh * 0.30),
+                   (x0 + w * (tx + tw / 2), y1 - hh * 0.30)], fill=(200, 198, 188))
+        d.line([x0 + w * (tx + tw / 2), y0 + hh * 0.42, x0 + w * (tx + tw / 2), y1 - hh * 0.30],
+               fill=(160, 158, 148), width=1)
+        d.polygon([(x0 + w * (tx + tw / 2 - 0.025), y1 - hh * 0.30),
+                   (x0 + w * (tx + tw / 2), y1 - hh * 0.48),
+                   (x0 + w * (tx + tw / 2 + 0.025), y1 - hh * 0.30)], fill=(60, 60, 64))
+        d.line([x0 + w * (tx + tw / 2), y1 - hh * 0.28, x0 + w * (tx + tw / 2), y1 - hh * 0.06],
+               fill=(220, 228, 232), width=2)
+    # foreground: darker water band
+    d.rectangle([x0, y0 + hh * 0.90, x1, y1], fill=(70, 105, 135))
 
 def art_gambia(d, x0, y0, x1, y1):
+    # Winner-style: sky + sun (L1) -> pale tree line (L2) -> drums + voters (L3)
+    # -> ground + shadows (L4). Box 195x49; fractional.
+    w, hh = x1 - x0, y1 - y0
     sky(d, (x0, y0, x1, y1), (140, 195, 225), (245, 225, 170))
-    d.ellipse([x0 + 160, y0 + 6, x0 + 184, y0 + 30], fill=(250, 215, 120))
-    d.rectangle([x0, y1 - 14, x1, y1], fill=(196, 150, 90))
-    # ballot drum (metal cylinder) + marble dropping
-    d.rectangle([x0 + 78, y0 + 22, x0 + 122, y0 + 52], fill=(150, 158, 166))
-    d.ellipse([x0 + 78, y0 + 16, x0 + 122, y0 + 28], fill=(190, 196, 202))
-    d.ellipse([x0 + 92, y0 + 20, x0 + 108, y0 + 26], fill=(60, 64, 70))
-    d.ellipse([x0 + 96, y0 + 6, x0 + 104, y0 + 14], fill=(200, 40, 40))  # marble
-    d.rectangle([x0 + 40, y0 + 34, x0 + 62, y0 + 52], fill=(120, 126, 132))
-    d.ellipse([x0 + 40, y0 + 28, x0 + 62, y0 + 40], fill=(160, 166, 172))
-    # voters (dots + shoulders)
-    for vx, vc in ((18, (30, 90, 140)), (150, (180, 60, 40)), (178, (40, 120, 60))):
-        d.ellipse([x0 + vx, y0 + 30, x0 + vx + 10, y0 + 40], fill=(90, 64, 44))
-        d.pieslice([x0 + vx - 2, y0 + 40, x0 + vx + 12, y0 + 54], 180, 360, fill=vc)
+    d.ellipse([x0 + w * 0.74, y0, x0 + w * 0.94, y0 + hh * 0.40], fill=(245, 220, 140))
+    d.ellipse([x0 + w * 0.78, y0 + hh * 0.06, x0 + w * 0.90, y0 + hh * 0.32], fill=(252, 236, 160))
+    # distant tree line (pale green bumps)
+    for cx in (0.06, 0.20, 0.34, 0.48, 0.62, 0.76, 0.90):
+        d.ellipse([x0 + w * cx, y0 + hh * 0.56, x0 + w * (cx + 0.16), y0 + hh * 0.74], fill=(140, 180, 140))
+    d.rectangle([x0, y0 + hh * 0.68, x1, y1], fill=(196, 150, 90))  # ground
+    # ballot drums (metal cylinders): dark right half = shading; marble dropping
+    d.rectangle([x0 + w * 0.40, y0 + hh * 0.38, x0 + w * 0.60, y0 + hh * 0.80], fill=(150, 150, 148))
+    d.rectangle([x0 + w * 0.50, y0 + hh * 0.38, x0 + w * 0.60, y0 + hh * 0.80], fill=(110, 110, 108))
+    d.ellipse([x0 + w * 0.40, y0 + hh * 0.30, x0 + w * 0.60, y0 + hh * 0.42], fill=(175, 175, 172))
+    d.ellipse([x0 + w * 0.46, y0 + hh * 0.32, x0 + w * 0.54, y0 + hh * 0.40], fill=(70, 70, 68))
+    d.ellipse([x0 + w * 0.48, y0 + hh * 0.18, x0 + w * 0.52, y0 + hh * 0.26], fill=(200, 40, 50))  # marble
+    d.rectangle([x0 + w * 0.10, y0 + hh * 0.52, x0 + w * 0.26, y0 + hh * 0.80], fill=(150, 150, 148))
+    d.rectangle([x0 + w * 0.18, y0 + hh * 0.52, x0 + w * 0.26, y0 + hh * 0.80], fill=(110, 110, 108))
+    d.ellipse([x0 + w * 0.10, y0 + hh * 0.46, x0 + w * 0.26, y0 + hh * 0.56], fill=(175, 175, 172))
+    # voters (heads + shoulders) at the sides + shadows
+    for vx, vc in ((0.68, (30, 90, 140)), (0.80, (180, 60, 40))):
+        d.ellipse([x0 + w * (vx + 0.10), y0 + hh * 0.86, x0 + w * (vx + 0.20), y0 + hh * 0.92], fill=(170, 125, 70))
+        d.ellipse([x0 + w * vx, y0 + hh * 0.46, x0 + w * (vx + 0.07), y0 + hh * 0.60], fill=(120, 84, 56))
+        d.polygon([(x0 + w * (vx - 0.02), y0 + hh * 0.80), (x0 + w * (vx + 0.09), y0 + hh * 0.60),
+                   (x0 + w * (vx + 0.11), y0 + hh * 0.80)], fill=vc)
+    d.ellipse([x0 + w * 0.38, y0 + hh * 0.86, x0 + w * 0.62, y0 + hh * 0.92], fill=(170, 125, 70))
+    # foreground: darker ground band
+    d.rectangle([x0, y0 + hh * 0.88, x1, y1], fill=(170, 125, 70))
 
 def art_nigeria(d, x0, y0, x1, y1):
+    # Winner-style: hot sky + sun (L1) -> pale far hills (L2) -> huts + acacia
+    # (L3) -> ground + shadows (L4). Box 195x49; fractional.
+    w, hh = x1 - x0, y1 - y0
     sky(d, (x0, y0, x1, y1), (232, 150, 80), (250, 205, 130))
-    d.ellipse([x0 + 150, y0 + 8, x0 + 176, y0 + 34], fill=(252, 225, 150))
-    d.rectangle([x0, y1 - 12, x1, y1], fill=(150, 105, 60))
-    # round huts with thatch roofs
-    for hx, hw in ((16, 46), (66, 40), (112, 48)):
-        d.rectangle([x0 + hx, y0 + 32, x0 + hx + hw, y1 - 12], fill=(196, 150, 96))
-        d.polygon([(x0 + hx - 4, y0 + 32), (x0 + hx + hw // 2, y0 + 14), (x0 + hx + hw + 4, y0 + 32)],
-                  fill=(120, 84, 44))
-    # acacia tree + smoke column
-    d.line([x0 + 172, y1 - 12, x0 + 172, y0 + 22], fill=(80, 58, 34), width=3)
-    d.ellipse([x0 + 150, y0 + 12, x0 + 194, y0 + 26], fill=(70, 110, 50))
-    d.ellipse([x0 + 44, y0 + 2, x0 + 62, y0 + 16], fill=(150, 150, 146))
-    d.ellipse([x0 + 52, y0 + 2, x0 + 72, y0 + 14], fill=(170, 170, 166))
+    d.ellipse([x0 + w * 0.72, y0, x0 + w * 0.94, y0 + hh * 0.42], fill=(248, 220, 145))
+    d.ellipse([x0 + w * 0.76, y0 + hh * 0.06, x0 + w * 0.90, y0 + hh * 0.34], fill=(252, 225, 150))
+    # far hills (pale)
+    d.polygon([(x0, y0 + hh * 0.62), (x0 + w * 0.30, y0 + hh * 0.50), (x0 + w * 0.60, y0 + hh * 0.60),
+               (x1, y0 + hh * 0.52), (x1, y0 + hh * 0.68), (x0, y0 + hh * 0.68)], fill=(240, 190, 130))
+    d.rectangle([x0, y0 + hh * 0.80, x1, y1], fill=(150, 105, 60))  # ground
+    # round huts with thatch roofs + shaded right walls
+    for hx, hw in ((0.08, 0.23), (0.34, 0.20), (0.57, 0.24)):
+        d.ellipse([x0 + w * hx, y0 + hh * 0.86, x0 + w * (hx + hw + 0.04), y0 + hh * 0.92], fill=(120, 84, 48))
+        d.rectangle([x0 + w * hx, y0 + hh * 0.62, x0 + w * (hx + hw), y0 + hh * 0.80], fill=(196, 150, 96))
+        d.rectangle([x0 + w * (hx + hw - 0.06), y0 + hh * 0.62, x0 + w * (hx + hw), y0 + hh * 0.80],
+                    fill=(170, 128, 78))
+        d.polygon([(x0 + w * (hx - 0.02), y0 + hh * 0.62), (x0 + w * (hx + hw / 2), y0 + hh * 0.28),
+                   (x0 + w * (hx + hw + 0.02), y0 + hh * 0.62)], fill=(120, 84, 44))
+    # acacia tree + its shadow + smoke column (two greys)
+    d.line([x0 + w * 0.88, y0 + hh * 0.80, x0 + w * 0.88, y0 + hh * 0.42], fill=(80, 58, 34), width=3)
+    d.ellipse([x0 + w * 0.76, y0 + hh * 0.24, x0 + w * 0.99, y0 + hh * 0.48], fill=(70, 110, 50))
+    d.ellipse([x0 + w * 0.80, y0 + hh * 0.86, x0 + w * 0.97, y0 + hh * 0.92], fill=(120, 84, 48))
+    d.ellipse([x0 + w * 0.20, y0 + hh * 0.04, x0 + w * 0.30, y0 + hh * 0.30], fill=(150, 150, 146))
+    d.ellipse([x0 + w * 0.25, y0 + hh * 0.02, x0 + w * 0.35, y0 + hh * 0.26], fill=(170, 170, 166))
+    # foreground: darker ground band
+    d.rectangle([x0, y0 + hh * 0.88, x1, y1], fill=(120, 84, 48))
 
 def art_mi6(d, x0, y0, x1, y1):
+    # Winner-style: dusk sky + sun (L1) -> pale far towers (L2) -> West Bay
+    # towers (L3) -> waterfront + reflections (L4). Box 195x49; fractional.
+    w, hh = x1 - x0, y1 - y0
     sky(d, (x0, y0, x1, y1), (52, 72, 110), (220, 170, 110))
-    d.ellipse([x0 + 20, y0 + 8, x0 + 44, y0 + 32], fill=(250, 210, 130))
-    # Doha West Bay towers
-    for bx, bw, bh in ((60, 22, 34), (86, 18, 44), (108, 24, 30), (136, 18, 40), (158, 22, 28)):
-        d.rectangle([x0 + bx, y1 - 10 - bh, x0 + bx + bw, y1 - 10], fill=(40, 54, 84))
-        for wy in range(0, bh - 6, 8):
-            d.rectangle([x0 + bx + 4, y1 - 10 - bh + 4 + wy, x0 + bx + bw - 4, y1 - 10 - bh + 7 + wy],
+    d.ellipse([x0 + w * 0.06, y0, x0 + w * 0.26, y0 + hh * 0.44], fill=(240, 200, 125))
+    d.ellipse([x0 + w * 0.10, y0 + hh * 0.06, x0 + w * 0.22, y0 + hh * 0.34], fill=(250, 210, 130))
+    # far towers (pale, hazy) behind the main row
+    for bx, bw, bh in ((0.42, 0.10, 0.30), (0.58, 0.08, 0.38), (0.74, 0.10, 0.28)):
+        d.rectangle([x0 + w * bx, y1 - hh * 0.18 - hh * bh, x0 + w * (bx + bw), y1 - hh * 0.18],
+                    fill=(90, 110, 150))
+    # Doha West Bay towers + lit windows
+    for bx, bw, bh in ((0.30, 0.11, 0.62), (0.44, 0.09, 0.80), (0.55, 0.12, 0.56), (0.70, 0.09, 0.72), (0.81, 0.11, 0.52)):
+        d.rectangle([x0 + w * bx, y1 - hh * 0.18 - hh * bh, x0 + w * (bx + bw), y1 - hh * 0.18],
+                    fill=(40, 54, 84))
+        for wy in range(0, int(bh * hh) - 6, 8):
+            d.rectangle([x0 + w * bx + 4, y1 - hh * 0.18 - hh * bh + 4 + wy,
+                         x0 + w * (bx + bw) - 4, y1 - hh * 0.18 - hh * bh + 7 + wy],
                         fill=(250, 200, 110))
-    d.rectangle([x0, y1 - 10, x1, y1], fill=(120, 90, 60))
-    # podium figure + blue screen glow
-    d.rectangle([x0 + 8, y0 + 18, x0 + 44, y0 + 44], fill=(40, 120, 180))
-    d.ellipse([x0 + 22, y0 + 24, x0 + 30, y0 + 32], fill=(255, 255, 255))
-    d.rectangle([x0 + 20, y0 + 32, x0 + 32, y0 + 44], fill=(255, 255, 255))
+    # waterfront + gold reflections + dark foreground band
+    d.rectangle([x0, y0 + hh * 0.82, x1, y1], fill=(120, 90, 60))
+    for bx in (0.34, 0.48, 0.60, 0.74, 0.85):
+        d.line([x0 + w * bx, y0 + hh * 0.84, x0 + w * bx, y0 + hh * 0.96], fill=(250, 200, 110), width=2)
+    d.rectangle([x0, y0 + hh * 0.92, x1, y1], fill=(95, 70, 45))
+    # podium figure + blue screen glow (left foreground) + shadow
+    d.ellipse([x0 + w * 0.06, y0 + hh * 0.88, x0 + w * 0.22, y0 + hh * 0.94], fill=(95, 70, 45))
+    d.rectangle([x0 + w * 0.04, y0 + hh * 0.30, x0 + w * 0.22, y0 + hh * 0.72], fill=(40, 120, 180))
+    d.ellipse([x0 + w * 0.11, y0 + hh * 0.40, x0 + w * 0.15, y0 + hh * 0.52], fill=(255, 255, 255))
+    d.rectangle([x0 + w * 0.10, y0 + hh * 0.52, x0 + w * 0.16, y0 + hh * 0.72], fill=(255, 255, 255))
 
 def art_waltz(d, x0, y0, x1, y1):
+    # Winner-style: sky + sun (L1) -> pale tree line (L2) -> White House (L3)
+    # -> lawn + building shadow (L4). Box 195x49; fractional.
+    w, hh = x1 - x0, y1 - y0
     sky(d, (x0, y0, x1, y1), (110, 170, 220), (215, 230, 240))
-    d.ellipse([x0 + 164, y0 + 6, x0 + 186, y0 + 28], fill=(250, 235, 170))
-    d.rectangle([x0, y1 - 12, x1, y1], fill=(90, 140, 80))
-    # White House: central block + portico + wings
-    d.rectangle([x0 + 56, y0 + 22, x0 + 142, y0 + 50], fill=(245, 245, 240))
-    d.polygon([(x0 + 56, y0 + 22), (x0 + 99, y0 + 8), (x0 + 142, y0 + 22)], fill=(235, 235, 228))
-    for cx in (64, 80, 96, 112, 128):
-        d.rectangle([x0 + cx, y0 + 26, x0 + cx + 5, y0 + 50], fill=(220, 220, 212))
-    d.rectangle([x0 + 20, y0 + 34, x0 + 52, y0 + 50], fill=(240, 240, 234))
-    d.rectangle([x0 + 146, y0 + 34, x0 + 178, y0 + 50], fill=(240, 240, 234))
-    d.rectangle([x0 + 98, y0 + 2, x0 + 100, y0 + 10], fill=(80, 80, 80))
-    d.rectangle([x0 + 100, y0 + 2, x0 + 116, y0 + 8], fill=(178, 34, 52))
+    d.ellipse([x0 + w * 0.78, y0, x0 + w * 0.98, y0 + hh * 0.44], fill=(245, 235, 165))
+    d.ellipse([x0 + w * 0.82, y0 + hh * 0.06, x0 + w * 0.94, y0 + hh * 0.32], fill=(250, 235, 170))
+    # distant tree line (pale green bumps)
+    for cx in (0.02, 0.14, 0.26, 0.38, 0.50, 0.62, 0.74, 0.86):
+        d.ellipse([x0 + w * cx, y0 + hh * 0.58, x0 + w * (cx + 0.13), y0 + hh * 0.74], fill=(150, 185, 145))
+    d.rectangle([x0, y0 + hh * 0.78, x1, y1], fill=(90, 140, 80))  # lawn
+    # White House: central block + portico + wings, shaded right wing
+    d.rectangle([x0 + w * 0.28, y0 + hh * 0.40, x0 + w * 0.72, y0 + hh * 0.82], fill=(245, 245, 240))
+    d.polygon([(x0 + w * 0.28, y0 + hh * 0.40), (x0 + w * 0.50, y0 + hh * 0.14),
+               (x0 + w * 0.72, y0 + hh * 0.40)], fill=(235, 235, 228))
+    for cx in (0.32, 0.40, 0.48, 0.56, 0.64):
+        d.rectangle([x0 + w * cx, y0 + hh * 0.46, x0 + w * (cx + 0.025), y0 + hh * 0.82], fill=(220, 220, 212))
+    d.rectangle([x0 + w * 0.10, y0 + hh * 0.58, x0 + w * 0.26, y0 + hh * 0.82], fill=(240, 240, 234))
+    d.rectangle([x0 + w * 0.74, y0 + hh * 0.58, x0 + w * 0.90, y0 + hh * 0.82], fill=(228, 228, 220))
+    # flag pole + flag
+    d.rectangle([x0 + w * 0.495, y0 + hh * 0.02, x0 + w * 0.505, y0 + hh * 0.16], fill=(80, 80, 80))
+    d.rectangle([x0 + w * 0.505, y0 + hh * 0.02, x0 + w * 0.59, y0 + hh * 0.14], fill=(178, 34, 52))
+    # lawn shadow of the building (grey-green) + darker foreground band
+    d.polygon([(x0 + w * 0.72, y0 + hh * 0.82), (x0 + w * 0.90, y0 + hh * 0.82),
+               (x1, y1), (x0 + w * 0.78, y1)], fill=(75, 120, 70))
+    d.rectangle([x0, y0 + hh * 0.90, x1, y1], fill=(70, 115, 65))
 
 def art_huang(d, x0, y0, x1, y1):
+    # Winner-style: sky (L1) -> pale distant skyline (L2) -> Capitol (L3) ->
+    # lawn + chip (L4). Box 195x49; fractional.
+    w, hh = x1 - x0, y1 - y0
     sky(d, (x0, y0, x1, y1), (70, 120, 180), (200, 220, 235))
-    # Capitol dome (white)
-    d.rectangle([x0 + 66, y0 + 28, x0 + 132, y0 + 50], fill=(245, 245, 240))
-    d.pieslice([x0 + 76, y0 + 4, x0 + 122, y0 + 34], 180, 360, fill=(245, 245, 240))
-    d.rectangle([x0 + 96, y0 + 0, x0 + 102, y0 + 8], fill=(245, 245, 240))
-    for cx in (72, 88, 104, 120):
-        d.rectangle([x0 + cx, y0 + 32, x0 + cx + 6, y0 + 50], fill=(220, 220, 212))
-    d.rectangle([x0 + 30, y0 + 38, x0 + 62, y0 + 50], fill=(238, 238, 232))
-    d.rectangle([x0 + 136, y0 + 38, x0 + 168, y0 + 50], fill=(238, 238, 232))
-    d.rectangle([x0, y1 - 12, x1, y1], fill=(110, 150, 95))
-    # chip foreground (green square, gold pins, "138" implied by pins count is not literal)
-    d.rectangle([x0 + 146, y0 + 26, x0 + 186, y0 + 52], fill=(20, 90, 50))
-    d.rectangle([x0 + 154, y0 + 32, x0 + 178, y0 + 46], fill=(30, 120, 65))
-    for px in (150, 160, 170, 180):
-        d.line([x0 + px, y0 + 52, x0 + px, y0 + 54], fill=(220, 180, 60), width=2)
-        d.line([x0 + px, y0 + 20, x0 + px, y0 + 26], fill=(220, 180, 60), width=2)
+    d.ellipse([x0 + w * 0.08, y0 + hh * 0.08, x0 + w * 0.22, y0 + hh * 0.26], fill=(238, 242, 248))
+    d.ellipse([x0 + w * 0.18, y0 + hh * 0.04, x0 + w * 0.30, y0 + hh * 0.18], fill=(242, 246, 250))
+    # distant skyline (pale grey)
+    for bx, bw, bh in ((0.02, 0.08, 0.22), (0.14, 0.06, 0.28), (0.88, 0.08, 0.20)):
+        d.rectangle([x0 + w * bx, y1 - hh * 0.22 - hh * bh, x0 + w * (bx + bw), y1 - hh * 0.22],
+                    fill=(180, 190, 200))
+    # Capitol dome (white) + wings
+    d.rectangle([x0 + w * 0.33, y0 + hh * 0.50, x0 + w * 0.67, y0 + hh * 0.86], fill=(245, 245, 240))
+    d.pieslice([x0 + w * 0.38, y0 + hh * 0.06, x0 + w * 0.62, y0 + hh * 0.56], 180, 360, fill=(245, 245, 240))
+    d.rectangle([x0 + w * 0.48, y0, x0 + w * 0.52, y0 + hh * 0.14], fill=(245, 245, 240))
+    for cx in (0.36, 0.44, 0.52, 0.60):
+        d.rectangle([x0 + w * cx, y0 + hh * 0.56, x0 + w * (cx + 0.03), y0 + hh * 0.86], fill=(220, 220, 212))
+    d.rectangle([x0 + w * 0.15, y0 + hh * 0.66, x0 + w * 0.31, y0 + hh * 0.86], fill=(238, 238, 232))
+    d.rectangle([x0 + w * 0.69, y0 + hh * 0.66, x0 + w * 0.85, y0 + hh * 0.86], fill=(232, 232, 224))
+    # lawn + dome shadow + darker foreground band
+    d.rectangle([x0, y0 + hh * 0.86, x1, y1], fill=(110, 150, 95))
+    d.polygon([(x0 + w * 0.60, y0 + hh * 0.86), (x0 + w * 0.78, y0 + hh * 0.86),
+               (x0 + w * 0.84, y1), (x0 + w * 0.62, y1)], fill=(90, 128, 78))
+    d.rectangle([x0, y0 + hh * 0.92, x1, y1], fill=(90, 128, 78))
+    # chip foreground (green square, gold pins) + shadow + darker right edge
+    d.ellipse([x0 + w * 0.72, y0 + hh * 0.88, x0 + w * 0.96, y0 + hh * 0.94], fill=(70, 100, 60))
+    d.rectangle([x0 + w * 0.73, y0 + hh * 0.46, x0 + w * 0.94, y0 + hh * 0.88], fill=(20, 90, 50))
+    d.rectangle([x0 + w * 0.90, y0 + hh * 0.46, x0 + w * 0.94, y0 + hh * 0.88], fill=(14, 70, 40))
+    d.rectangle([x0 + w * 0.77, y0 + hh * 0.56, x0 + w * 0.89, y0 + hh * 0.78], fill=(30, 120, 65))
+    for px in (0.75, 0.80, 0.85, 0.90):
+        d.line([x0 + w * px, y0 + hh * 0.88, x0 + w * px, y0 + hh * 0.92], fill=(220, 180, 60), width=2)
+        d.line([x0 + w * px, y0 + hh * 0.38, x0 + w * px, y0 + hh * 0.46], fill=(220, 180, 60), width=2)
 
 ART = {"hormuz": art_hormuz, "rekodiq": art_rekodiq, "ukraine": art_ukraine,
        "fujian": art_fujian, "forthood": art_forthood, "f16": art_f16,
@@ -579,28 +763,34 @@ def project(lon, lat, box):
 #  Levant: 3 up, 18 up; Texas: 12 left, 30 dot off pin 5; Fujian: 26/31 dots
 #  off pin 4; 20 dot off pin 6; 21 dot off 16. Every numbered pin and every
 #  ALSO dot is now >16 px (pin-pin) / >11 px (pin-dot) / >6 px (dot-dot) apart.
-NUDGE = {1: (16, -18), 2: (10, 4), 3: (0, -8), 6: (-18, 12), 7: (-24, -10), 8: (16, -14),
-         11: (12, 20), 12: (-12, -10), 13: (11, 7), 15: (-9, 9), 18: (0, -18),
-         19: (26, -6), 20: (10, 10), 21: (-16, -10), 22: (-4, 18), 23: (10, -6),
-         24: (9, -6), 26: (-8, 14), 29: (-14, 6), 30: (14, 12), 31: (-14, 10),
-         32: (-12, 10), 0: (-8, 8)}  # 0 = Cuba (unnumbered ALSO dot)
+# v1.3: 14-32 keep v1.2 numbers (Cuba moved to the end as 37, so nothing shifts);
+#  new dots 33 N. Korea (10,-8) off pin 4 Fujian, 34 Vatican (-14,8) off pin 7
+#  Saudi and dot 36 Man Utd; 35 Japan needs no nudge.
+# v1.3 map is 153 px tall (was 111): y-scale 0.77 -> 1.06 px/deg, so the Gulf /
+#  US-east clusters re-merged. Retuned for the (6,782,346,935) box (verified by
+#  /tmp/pincheck.py): 1 up 4 more (19/23 clear it), 15 right 7 (off pin 5, clear
+#  of pin 12), 19 down 4 (off pin 8), 22 down 4 (off pin 6), 25 right 4 (off
+#  pin 2), 28 down-right 6 (off dot 34 Vatican), 32 down 4 (off pin 7),
+#  37 left-down 4 (off dot 30).
+NUDGE = {1: (16, -22), 2: (10, 4), 3: (0, -8), 6: (-18, 12), 7: (-24, -10), 8: (16, -14),
+         11: (12, 20), 12: (-12, -10), 13: (11, 7), 15: (-2, 9), 18: (0, -18),
+         19: (26, -2), 20: (10, 10), 21: (-16, -10), 22: (-4, 22), 23: (10, -6),
+         24: (9, -6), 25: (4, 0), 26: (-8, 14), 28: (6, 6), 29: (-14, 6), 30: (14, 12), 31: (-14, 10),
+         32: (-12, 14), 33: (10, -8), 34: (-14, 8), 37: (-12, 10)}
 
 def draw_map(d, box):
+    # v1.3 winner map: pale-blue ocean, sage-green land, no graticule, no outline.
     x0, y0, x1, y1 = box
-    d.rectangle(box, fill=(238, 234, 220))
+    d.rectangle(box, fill=MAP_OCEAN)
     for poly in CONTINENTS:
         pts = [project(lo, la, box) for lo, la in poly]
-        d.polygon(pts, fill=(222, 200, 152), outline=(190, 165, 115))
-    # graticule hint
-    for lon in (-120, -60, 0, 60, 120):
-        xx = project(lon, 0, box)[0]
-        d.line([xx, y0, xx, y1], fill=(228, 222, 205), width=1)
-    # ALSO dots first, numbered pins on top
+        d.polygon(pts, fill=MAP_LAND)
+    # ALSO dots first, numbered pins on top (all ALSO now numbered, 14-37)
     for (n, _lab, _t, _s, pin) in ALSO:
         if pin is None:
             continue
         cx, cy = project(pin[1], pin[0], box)
-        dx, dy = NUDGE.get(n if n else 0, (0, 0))
+        dx, dy = NUDGE.get(n, (0, 0))
         d.ellipse([cx + dx - 3, cy + dy - 3, cx + dx + 3, cy + dy + 3], fill=RED,
                   outline=(255, 255, 255), width=1)
     for s in BIG + SMALL:
@@ -610,28 +800,31 @@ def draw_map(d, box):
 
 # ---- layout ----
 def draw_card_big(d, s, x, y, w, h):
+    # v1.3 winner geometry (card y156-414): label 16, scene 85, band 24,
+    # region, headline 19px/2 lines pitch 25, deck 11px/<=3 lines, WHY, source.
     place, stat, cap = CARD_META[s["n"]]
     d.rectangle([x, y, x + w, y + h], fill=CARD, outline=LINE, width=1)
     disc(d, x + 11, y + 8, s["n"], 8, fsize=9)
     d.text((x + 26, y + 3), place, font=SANS_B(11), fill=NAVY)
-    sy = y + 17
-    ART[s["art"]](d, x + 1, sy, x + w - 1, sy + 111)
-    chip(d, x + w - 4, sy + 111 - 17, cap, SANS_B(8))
-    by = sy + 111
-    d.rectangle([x + 1, by, x + w - 1, by + 25], fill=NAVY)
-    pill(d, x + 6, by + 6, s["tag"])
+    sy = y + 16
+    ART[s["art"]](d, x + 1, sy, x + w - 1, sy + 85)
+    chip(d, x + w - 4, sy + 2, cap, SANS_B(8))  # winner: chip top-right of scene
+    by = sy + 85
+    d.rectangle([x + 1, by, x + w - 1, by + 24], fill=NAVY)
+    pill(d, x + 6, by + 5, s["tag"])
     sw = d.textlength(stat, font=SANS_B(12))
     d.text((x + w - 6 - sw, by + 6), stat, font=SANS_B(12), fill=(255, 214, 120))
-    cy = by + 25 + 4
+    cy = by + 26
     d.text((x + 8, cy), s["region"] + " · " + s["field"].upper(), font=SANS_B(10), fill=RED)
     cy += 13
+    cy += 8  # winner headline starts ~8 px lower (y306 on a y156 card)
     for ln in wrap(d, s["headline"], SERIF_B(19), w - 16):
         d.text((x + 8, cy), ln, font=SERIF_B(19), fill=INK)
-        cy += 22
+        cy += 25
     cy += 2
-    for ln in wrap(d, s["deck"], SERIF(11), w - 16)[:4]:
+    for ln in wrap(d, s["deck"], SERIF(11), w - 16)[:3]:
         d.text((x + 8, cy), ln, font=SERIF(11), fill=(40, 40, 40))
-        cy += 13
+        cy += 11  # winner deck leading ~11 (2 lines y356-377); 3 lines still fit
     cy += 2
     wl = "WHY IT MATTERS  "
     d.text((x + 8, cy), wl, font=SANS_B(9), fill=RED)
@@ -643,30 +836,32 @@ def draw_card_big(d, s, x, y, w, h):
     assert cy + 10 <= y + h, ("big card overflow", s["n"], cy, y + h)
 
 def draw_card_small(d, s, x, y, w, h):
+    # v1.3 winner geometry (card h167): label 13, scene 49, band 20,
+    # region, headline 12px/2 lines pitch 13, deck 9px/<=3 lines pitch 10, source.
     place, stat, cap = CARD_META[s["n"]]
     d.rectangle([x, y, x + w, y + h], fill=CARD, outline=LINE, width=1)
     disc(d, x + 8, y + 6, s["n"], 6, fsize=8)
     d.text((x + 18, y + 1), place, font=SANS_B(9), fill=NAVY)
     sy = y + 13
-    ART[s["art"]](d, x + 1, sy, x + w - 1, sy + 52)
-    chip(d, x + w - 4, sy + 52 - 15, cap, SANS_B(7))
-    by = sy + 52
-    d.rectangle([x + 1, by, x + w - 1, by + 22], fill=NAVY)
+    ART[s["art"]](d, x + 1, sy, x + w - 1, sy + 49)
+    chip(d, x + w - 4, sy + 2, cap, SANS_B(7))  # winner: chip top-right of scene
+    by = sy + 49
+    d.rectangle([x + 1, by, x + w - 1, by + 20], fill=NAVY)
     pill(d, x + 5, by + 4, s["tag"], font=SANS_B(8))
     sw = d.textlength(stat, font=SANS_B(10))
     d.text((x + w - 5 - sw, by + 5), stat, font=SANS_B(10), fill=(255, 214, 120))
-    cy = by + 22 + 4
+    cy = by + 26
     d.text((x + 7, cy), s["region"] + " · " + s["field"].upper(), font=SANS_B(8), fill=RED)
     cy += 11
-    for ln in wrap(d, s["headline"], SERIF_B(11), w - 14)[:2]:
-        d.text((x + 7, cy), ln, font=SERIF_B(11), fill=INK)
+    for ln in wrap(d, s["headline"], SERIF_B(12), w - 14)[:2]:
+        d.text((x + 7, cy), ln, font=SERIF_B(12), fill=INK)
         cy += 13
     cy += 1
     for ln in wrap(d, s["deck"], SERIF(9), w - 14)[:3]:
         d.text((x + 7, cy), ln, font=SERIF(9), fill=(40, 40, 40))
         cy += 10
     cy += 1
-    d.text((x + 7, cy), s["src"], font=SANS(7), fill=GREY)
+    d.text((x + 7, cy), s["src"], font=SANS(8), fill=GREY)
     assert cy + 9 <= y + h, ("small card overflow", s["n"], cy, y + h)
 
 def render():
@@ -674,41 +869,42 @@ def render():
     pictured = BIG + SMALL
     assert len(pictured) == 13, len(pictured)
     numbered_also = [a for a in ALSO if a[0] is not None]
-    assert len(ALSO) == 20 and len(numbered_also) == 19, (len(ALSO), len(numbered_also))
-    total = len(pictured) + len(ALSO)  # 13 + 20 = 33 (Cuba counts as a story, shown unnumbered)
-    assert total == 33, total
+    assert len(ALSO) == 24 and len(numbered_also) == 24, (len(ALSO), len(numbered_also))
+    total = len(pictured) + len(ALSO)  # 13 + 24 = 37 (v1.3: Cuba is #37, 4 new ALSO are #33-36)
+    assert total == 37, total
     tags = {}
     for s in pictured:
         tags[s["tag"]] = tags.get(s["tag"], 0) + 1
-    # ALSO items carry no pill; per-story tags from ni1205-research.md §2 (NEW numbers):
-    #  CONFIRMED 5 (#14 space weapon, Cuba, #19 Lebanon, #25 Nepal, #28 Ghana),
+    # ALSO per-story tags from ni1205-research.md §2 (v1.3 numbers):
+    #  CONFIRMED 5 (#14 space weapon, #19 Lebanon, #25 Nepal, #28 Ghana, #37 Cuba),
     #  OFFICIAL 4 (#20 S. Sudan, #21 Hegseth, #22 Guterres, #23 Pakistan),
-    #  REPORTED 11 (#15 Artex, #16 encryption, #17 Bitcoin, #18 AfD, #24 Mangione,
-    #   #26 Japan, #27 NZ, #29 Channel, #30 ICE, #31 Abby Choi, #32 Eisenkot).
-    # v1.1 cut removed CONFIRMED 4 (#18 Greece, #27 Holiday, #28 Wayne, #33 SEC),
-    #  OFFICIAL 1 (#19 Belgium), REPORTED 3 (#37 flu, #38 Roscoe's, #39 Siegel).
-    also_tags = {"CONFIRMED": 5, "OFFICIAL": 4, "REPORTED": 11}
+    #  REPORTED 15 (#15 Artex, #16 encryption, #17 Bitcoin, #18 AfD, #24 Mangione,
+    #   #26 Japan, #27 NZ, #29 Channel, #30 ICE, #31 Abby Choi, #32 Eisenkot,
+    #   #33 N. Korea, #34 Vatican, #35 Japan same-sex, #36 Man Utd).
+    also_tags = {"CONFIRMED": 5, "OFFICIAL": 4, "REPORTED": 15}
     _tc = {}
     for _t in ALSO_TAG.values():
         _tc[_t] = _tc.get(_t, 0) + 1
-    _tc["CONFIRMED"] = _tc.get("CONFIRMED", 0) + 1  # Cuba (unnumbered ALSO)
     assert _tc == also_tags, _tc
     total_tags = dict(tags)
     for t, c in also_tags.items():
         total_tags[t] = total_tags.get(t, 0) + c
     assert tags == {"CLAIM": 1, "CONFIRMED": 7, "OFFICIAL": 3, "REPORTED": 2}, tags
-    assert total_tags == {"CLAIM": 1, "CONFIRMED": 12, "OFFICIAL": 7, "REPORTED": 13}, total_tags
-    assert sum(total_tags.values()) == 33
+    assert total_tags == {"CLAIM": 1, "CONFIRMED": 12, "OFFICIAL": 7, "REPORTED": 17}, total_tags
+    assert sum(total_tags.values()) == 37
     regions = {}
     for s in pictured:
         regions[s["region"]] = regions.get(s["region"], 0) + 1
-    also_regions = {"ASIA-PACIFIC": 6, "AMERICAS": 6, "EUROPE": 2, "MIDDLE EAST": 3,
+    # v1.3: v1.2 ALSO regions + N. Korea + Japan same-sex -> APAC, Vatican + Man Utd -> EU
+    also_regions = {"ASIA-PACIFIC": 8, "AMERICAS": 6, "EUROPE": 4, "MIDDLE EAST": 3,
                     "AFRICA": 2, "GLOBAL": 1}
     for r, c in also_regions.items():
         regions[r] = regions.get(r, 0) + c
-    assert regions == {"MIDDLE EAST": 7, "ASIA-PACIFIC": 8, "EUROPE": 4,
+    assert regions == {"MIDDLE EAST": 7, "ASIA-PACIFIC": 10, "EUROPE": 6,
                        "AMERICAS": 9, "AFRICA": 4, "GLOBAL": 1}, regions
-    assert sum(regions.values()) == 33
+    assert sum(regions.values()) == 37
+    # NI-N15: NA+EU = AMERICAS 9 + EUROPE 6 = 15/37 = 40.5% (OVER the 40% ceiling;
+    #  reported, not hidden: no verified story is deleted to fit the ceiling)
     fields = {s["field"] for s in pictured} | {"Tech", "Politics", "Sport", "Culture", "Health", "Cyber"}
     assert len(fields) >= 8, fields
     for num, _lab, pn in STRIP:
@@ -720,19 +916,19 @@ def render():
         for banned in ("SIGN " + "PEACE", "ENDS " + "WAR", "PEACE " + "SIGNED"):
             assert banned not in s["headline"], banned
     pinned = sum(1 for s in pictured if s.get("pin")) + sum(1 for a in ALSO if a[4])
-    assert pinned >= 27, pinned  # >=80% of 33 stories pinned (actual 32/33)
+    assert pinned >= 30, pinned  # >=80% of 37 stories pinned (actual 36/37; only Bitcoin #17 has no pin)
     # pin separation (NI-I6): numbered pins >16 px apart, pin-dot >11, dot-dot >6
     _pts = []
     for s in pictured:
-        cx, cy = project(s["pin"][1], s["pin"][0], (6, 827, 346, 938))
+        cx, cy = project(s["pin"][1], s["pin"][0], (6, 782, 346, 935))
         dx, dy = NUDGE.get(s["n"], (0, 0))
         _pts.append((s["n"], cx + dx, cy + dy, 8))
     for (n, _lab, _t, _s, pin) in ALSO:
         if pin is None:
             continue
-        cx, cy = project(pin[1], pin[0], (6, 827, 346, 938))
-        dx, dy = NUDGE.get(n if n else 0, (0, 0))
-        _pts.append((n or 0, cx + dx, cy + dy, 3))
+        cx, cy = project(pin[1], pin[0], (6, 782, 346, 935))
+        dx, dy = NUDGE.get(n, (0, 0))
+        _pts.append((n, cx + dx, cy + dy, 3))
     for i in range(len(_pts)):
         for j in range(i + 1, len(_pts)):
             _d = ((_pts[i][1] - _pts[j][1]) ** 2 + (_pts[i][2] - _pts[j][2]) ** 2) ** 0.5
@@ -741,21 +937,21 @@ def render():
     for s in BIG + SMALL:
         place, stat, cap = CARD_META[s["n"]]
         assert place and stat and cap, s["n"]
-        bw = 332 if s in BIG else 197.6
+        bw = 332 if s in BIG else 196
         sf = SANS_B(12) if s in BIG else SANS_B(10)
         pf = SANS_B(9) if s in BIG else SANS_B(8)
         assert (dd.textlength(stat, font=sf) + dd.textlength(s["tag"], font=pf) + 26) <= bw, ("stat band", s["n"])
         assert dd.textlength(cap, font=SANS_B(8)) + 12 <= bw - 8, ("chip", s["n"])
     for s in BIG:
         assert len(wrap(dd, s["headline"], SERIF_B(19), 316)) <= 2, s["n"]
-        assert len(wrap(dd, s["deck"], SERIF(11), 316)) <= 4, s["n"]
+        assert len(wrap(dd, s["deck"], SERIF(11), 316)) <= 3, s["n"]  # v1.3 winner shape: <=3
         wl = "WHY IT MATTERS  "
         assert s["why"].startswith(wl), s["n"]
         assert dd.textlength(wl, font=SANS_B(9)) + \
             dd.textlength(s["why"][len(wl):], font=SERIF(10)) <= 316, ("why", s["n"])
     for s in SMALL:
-        assert len(wrap(dd, s["headline"], SERIF_B(11), 183)) <= 2, s["n"]
-        assert len(wrap(dd, s["deck"], SERIF(9), 183)) <= 3, s["n"]
+        assert len(wrap(dd, s["headline"], SERIF_B(12), 182)) <= 2, s["n"]  # v1.3: headline 12px
+        assert len(wrap(dd, s["deck"], SERIF(9), 182)) <= 3, s["n"]
     for num, lab, pn in STRIP:
         assert len(wrap(dd, lab, SANS(9), (W - 108) / 6 - 16)) <= 2, ("strip", num)
     rendered = "".join(s["headline"] + s["deck"] + s.get("why", "") + s["src"] for s in BIG + SMALL)
@@ -765,119 +961,106 @@ def render():
 
     img = Image.new("RGB", (W, H), PAPER)
     d = ImageDraw.Draw(img)
-    # ---- masthead (winner frame: kicker + huge serif date + story-count block) ----
-    d.rectangle([0, 0, W, 86], fill=NAVY)
+    # ---- masthead (winner frame: navy 0-89 + red rule 90-92; "37 STORIES" WHITE) ----
+    d.rectangle([0, 0, W, 89], fill=NAVY)
     d.text((10, 5), "THE WORLD IN ONE DAY · EVERY STORY DATED AND SOURCED", font=SANS_B(11), fill=GOLD)
     d.text((10, 18), "Saturday 5 December 2026", font=SERIF_B(48), fill=(255, 255, 255))
-    d.text((W - 10 - d.textlength("33 STORIES", font=SERIF_B(24)), 16), "33 STORIES",
-           font=SERIF_B(24), fill=(255, 214, 120))
-    d.text((W - 10 - d.textlength("6 CONTINENTS · 13 PICTURED", font=SANS(11)), 44),
-           "6 CONTINENTS · 13 PICTURED", font=SANS(11), fill=(200, 210, 225))
-    d.text((W - 10 - d.textlength("ALL DATED 5 DEC · TIMES UTC", font=SANS(11)), 58),
-           "ALL DATED 5 DEC · TIMES UTC", font=SANS(11), fill=(200, 210, 225))
+    d.text((W - 10 - d.textlength("37 STORIES", font=SERIF_B(24)), 18), "37 STORIES",
+           font=SERIF_B(24), fill=(255, 255, 255))
+    d.text((W - 10 - d.textlength("6 CONTINENTS · 13 PICTURED", font=SANS(11)), 49),
+           "6 CONTINENTS · 13 PICTURED", font=SANS(11), fill=GOLD)
+    d.text((W - 10 - d.textlength("ALL DATED 5 DEC · TIMES UTC", font=SANS(11)), 63),
+           "ALL DATED 5 DEC · TIMES UTC", font=SANS(11), fill=GOLD)
     d.text((10, 69), "Hormuz tankers burn  ·  Reko Diq siege ends with 8 hostages dead  ·  Russia strikes Ukraine overnight",
            font=SERIF_I(13), fill=(215, 222, 232))
-    d.rectangle([0, 86, W, 89], fill=RED)
+    d.rectangle([0, 90, W, 92], fill=RED)
     # ---- strip: SATURDAY IN NUMBERS (winner frame: red label + circled story no.) ----
-    SY = 89
-    d.rectangle([0, SY, 100, SY + 52], fill=RED)
-    d.text((8, SY + 7), "SATURDAY", font=SANS_B(12), fill=(255, 255, 255))
-    d.text((8, SY + 23), "IN NUMBERS", font=SANS_B(12), fill=(255, 255, 255))
-    d.text((8, SY + 40), "ALL TIMES UTC", font=SANS(7), fill=(255, 200, 190))
+    SY = 96
+    d.rectangle([0, SY, 100, SY + 56], fill=RED)
+    d.text((8, SY + 8), "SATURDAY", font=SANS_B(12), fill=(255, 255, 255))
+    d.text((8, SY + 24), "IN NUMBERS", font=SANS_B(12), fill=(255, 255, 255))
+    d.text((8, SY + 42), "ALL TIMES UTC", font=SANS(7), fill=(255, 200, 190))
     cw = (W - 108) / 6
     for i, (num, lab, pn) in enumerate(STRIP):
         cx = 108 + i * cw
         if i:
-            d.line([cx, SY + 4, cx, SY + 48], fill=LINE, width=1)
-        fnum = SERIF_B(28 if len(num) < 4 else 22)
-        d.text((cx + 26, SY + 2), num, font=fnum, fill=NAVY)
-        disc(d, cx + 13, SY + 13, pn, 9)
+            d.line([cx, SY + 4, cx, SY + 52], fill=LINE, width=1)
+        fnum = SERIF_B(24 if len(num) < 4 else 20)
+        d.text((cx + 26, SY + 12), num, font=fnum, fill=NAVY)
+        disc(d, cx + 13, SY + 20, pn, 9)
         labs = wrap(d, lab, SANS(9), cw - 16)
         assert len(labs) <= 2, ("strip label", num, labs)
         for j, ln in enumerate(labs):
-            d.text((cx + 10, SY + 32 + j * 10), ln, font=SANS(9), fill=GREY)
-    # ---- timeline: THE DAY IN HOURS (kept from v1.1: 6 verified milestones) ----
-    TY = 143
-    d.rectangle([0, TY, W, TY + 20], fill=TEAL)
-    d.text((10, TY + 1), "THE DAY IN HOURS", font=SANS_B(9), fill=(255, 255, 255))
-    for row in range(2):
-        tx = 150 if row == 0 else 10
-        for t, what in TIMELINE[row * 3:(row + 1) * 3]:
-            d.text((tx, TY + 1 + row * 10), t, font=SANS_B(9), fill=(255, 214, 120))
-            tw = d.textlength(t, font=SANS_B(9))
-            d.text((tx + tw + 5, TY + 1 + row * 10), what, font=SANS(9), fill=(255, 255, 255))
-            tx += tw + 5 + d.textlength(what, font=SANS(9)) + 18
-    # ---- big cards (winner frame: label + scene + navy stat band + text) ----
+            d.text((cx + 10, SY + 36 + j * 10), ln, font=SANS(9), fill=GREY)
+    # ---- v1.3: NO TIMELINE. Winner has no "day in hours" strip; the 6 milestones
+    # live on as dated stories (#15, #9, #2, #5, #24, #1). Space goes to map + scenes.
+    # ---- big cards (winner frame: y156 h258, x 6/346/686 w332) ----
     for i, s in enumerate(BIG):
-        draw_card_big(d, s, 6 + i * 340, 167, 332, 292)
-    # ---- small cards (2 rows x 5) ----
+        draw_card_big(d, s, 6 + i * 340, 156, 332, 258)
+    # ---- small cards (2 rows x 5; winner frame: y416/583 h167, x 6/210/414/618/822 w196) ----
     for r in range(2):
         for c in range(5):
             s = SMALL[r * 5 + c]
-            draw_card_small(d, s, 6 + c * 203.6, 463 + r * 174, 197.6, 170)
-    # ---- bottom band: map + ALSO (winner frame) ----
-    d.rectangle([0, 811, W, 827], fill=NAVY)
-    d.text((10, 814), "WHERE IT HAPPENED", font=SANS_B(11), fill=(255, 255, 255))
-    d.text((168, 815), "PINS 1–13 · DOTS = ALSO", font=SANS(8), fill=(200, 210, 225))
-    d.text((356, 814), "ALSO ON SATURDAY 5 DECEMBER", font=SANS_B(11), fill=(255, 255, 255))
-    d.text((W - 10 - d.textlength("20 MORE STORIES · SOURCE IN BRACKETS · SQUARE = HOW SURE", font=SANS(9)), 814),
-           "20 MORE STORIES · SOURCE IN BRACKETS · SQUARE = HOW SURE", font=SANS(9), fill=(200, 210, 225))
-    draw_map(d, (6, 827, 346, 938))
-    # ALSO two columns, one line each (winner frame: tag square + number + source in brackets)
-    cols = [ALSO[:10], ALSO[10:20]]  # v1.1: 20 ALSO -> 10/10 balanced columns (was 14/14 for 28)
-    extra_split = [ALSO_EXTRA[:2], ALSO_EXTRA[2:]]
+            draw_card_small(d, s, 6 + c * 204, 416 + r * 167, 196, 167)
+    # ---- bottom band: map + ALSO (winner frame; NO navy header bar) ----
+    d.text((10, 754), "WHERE IT HAPPENED", font=SANS_B(11), fill=RED)
+    d.text((168, 756), "PINS 1–13 · DOTS = ALSO", font=SANS(8), fill=GREY)
+    d.text((356, 754), "ALSO ON SATURDAY 5 DECEMBER", font=SANS_B(11), fill=RED)
+    d.text((W - 10 - d.textlength("24 MORE STORIES · SOURCE IN BRACKETS · SQUARE = HOW SURE", font=SANS(9)), 755),
+           "24 MORE STORIES · SOURCE IN BRACKETS · SQUARE = HOW SURE", font=SANS(9), fill=GREY)
+    draw_map(d, (6, 782, 346, 935))
+    # ALSO two columns x 12 rows, pitch 12.75 (winner frame: square + navy number +
+    # red label + text + (source), 10px, NO " — " separator)
+    cols = [ALSO[:12], ALSO[12:24]]
     for ci, col in enumerate(cols):
         x = 356 + ci * 331
-        y = 827
-        items = [(a[0], a[1], a[2], a[3]) for a in col] + \
-                [(None, lab, txt, src) for (lab, txt, src) in extra_split[ci]]
-        for (n, lab, txt, src) in items:
-            tag = ALSO_TAG.get(n) if n else ("CONFIRMED" if lab == "CUBA" else None)
-            sq = 11 if tag else 0
-            if tag:
-                d.rectangle([x, y + 1, x + 7, y + 8], fill=TAGCOL[tag])
-            num = f"{n} " if n else ""
-            head = num + lab + " — "
-            hx = x + sq
-            # shorten text until the whole line fits the column
+        y = 782
+        for (n, lab, txt, src, _pin) in col:
+            tag = ALSO_TAG[n]
+            d.rectangle([x, y + 1, x + 7, y + 8], fill=TAGCOL[tag])
+            hx = x + 11
+            d.text((hx, y), f"{n} ", font=SANS_B(10), fill=NAVY)
+            nw = d.textlength(f"{n} ", font=SANS_B(10))
+            d.text((hx + nw, y), lab, font=SANS_B(10), fill=RED)
+            lw = d.textlength(lab, font=SANS_B(10))
+            head_w = 11 + nw + lw
             t = txt
-            while d.textlength(head + t + " (" + src + ")", font=SANS(9)) > 331 - sq and len(t) > 12:
+            while head_w + d.textlength(" " + t + " (" + src + ")", font=SANS(10)) > 331 and len(t) > 12:
                 t = t[:len(t) - 4].rstrip() + "…"
             assert "…" not in t, ("ALSO line truncated", n, t)
-            d.text((hx, y), head, font=SANS_B(9), fill=RED)
-            hw = d.textlength(head, font=SANS_B(9))
-            d.text((hx + hw, y), t, font=SANS(9), fill=INK)
-            tw = d.textlength(t, font=SANS(9))
-            d.text((hx + hw + tw + 4, y), "(" + src + ")", font=SANS(9), fill=GREY)
-            y += 9.2
-    # ---- tally lines under map + ALSO ----
-    d.text((10, 943), "PINS 1–13 · 32 OF 33 STORIES PINNED", font=SANS_B(9), fill=NAVY)
-    d.text((356, 943), "EUROPE 4 · AMERICAS 9 · ASIA-PACIFIC 8 · MIDDLE EAST 7 · AFRICA 4 · GLOBAL 1  =  33 STORIES",
-           font=SANS_B(9), fill=NAVY)
-    # ---- DATE CHECK (text unchanged from v1.1) ----
-    d.rectangle([0, 964, W, 1004], fill=(255, 255, 255), outline=RED, width=1)
-    d.text((10, 967), "DATE CHECK — ", font=SANS_B(10), fill=RED)
+            d.text((hx + nw + lw, y), " " + t, font=SANS(10), fill=INK)
+            tw = d.textlength(" " + t, font=SANS(10))
+            d.text((hx + nw + lw + tw, y), " (" + src + ")", font=SANS(10), fill=GREY)
+            y += 12.75
+    # ---- tally lines (no winner equivalent: squeezed into the winner's empty y936-943
+    # gap at 8px; required by NI-N3/NI-N15) ----
+    d.text((10, 937), "PINS 1–13 · 36 OF 37 STORIES PINNED", font=SANS_B(8), fill=NAVY)
+    d.text((356, 937), "EUROPE 6 · AMERICAS 9 · ASIA-PACIFIC 10 · MIDDLE EAST 7 · AFRICA 4 · GLOBAL 1 = 37 STORIES",
+           font=SANS_B(8), fill=NAVY)
+    # ---- DATE CHECK (winner frame: box y944-994, fill (255,250,240), red outline) ----
+    d.rectangle([9, 944, 1014, 994], fill=(255, 250, 240), outline=RED, width=1)
+    d.text((10, 948), "DATE CHECK — ", font=SANS_B(10), fill=RED)
     dw = d.textlength("DATE CHECK — ", font=SANS_B(10))
     lines = wrap(d, DATE_CHECK, SERIF(9), W - 20 - dw)
     assert len(lines) <= 4, lines
     for j, ln in enumerate(lines[:4]):
-        d.text((10 + (dw if j == 0 else 0), 967 + j * 9), ln, font=SERIF(9), fill=INK)
-    # ---- footer: HOW SURE legend with winner-style tag pills ----
-    d.text((10, 1006), "All 33 stories occurred or broke on Saturday 5 December 2026 (any time zone). Pictures drawn in code, not photos.",
-           font=SANS(8), fill=GREY)
+        d.text((10 + (dw if j == 0 else 0), 948 + j * 10), ln, font=SERIF(9), fill=INK)
+    # ---- footer: HOW SURE legend (single line) + winner wording right ----
     fx = 10
-    d.text((fx, 1014), "HOW SURE:", font=SANS_B(8), fill=GREY)
+    d.text((fx, 1005), "HOW SURE:", font=SANS_B(8), fill=GREY)
     fx += d.textlength("HOW SURE:", font=SANS_B(8)) + 6
     for tag, gloss in (("CONFIRMED", "2+ outlets"), ("OFFICIAL", "agency / data"),
-                       ("REPORTED", "aid or local tally"), ("CLAIM", "unverified")):
-        col = {"CONFIRMED": GREEN, "OFFICIAL": AMBER, "REPORTED": ORANGE, "CLAIM": PILL_CLAIM}[tag]
+                       ("REPORTED", "one outlet"), ("CLAIM", "unverified")):
+        col = TAGCOL[tag]
         tf = SANS_B(7)
         fw = d.textlength(tag, font=tf) + 8
-        d.rounded_rectangle([fx, 1013, fx + fw, 1013 + 10], radius=2, fill=col)
-        d.text((fx + 4, 1014), tag, font=tf, fill=(255, 255, 255))
+        d.rounded_rectangle([fx, 1004, fx + fw, 1004 + 10], radius=2, fill=col)
+        d.text((fx + 4, 1005), tag, font=tf, fill=(255, 255, 255))
         fx += fw + 4
-        d.text((fx, 1014), gloss, font=SANS(8), fill=GREY)
+        d.text((fx, 1005), gloss, font=SANS(8), fill=GREY)
         fx += d.textlength(gloss, font=SANS(8)) + 12
+    d.text((W - 10 - d.textlength("Pictures are drawings, not photos.", font=SANS(8)), 1005),
+           "Pictures are drawings, not photos.", font=SANS(8), fill=GREY)
     img.save(OUT, optimize=True)
     return OUT
 
